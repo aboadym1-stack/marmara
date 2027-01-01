@@ -255,7 +255,7 @@
       background: rgba(6, 16, 31, 0.55); border: 1px solid rgba(45, 212, 191, 0.3);
       display: flex; align-items: center; justify-content: center;
     }
-    .cf-media img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+    .cf-media img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
     .cf-card h3 { font-size: 17px; font-weight: 700; text-align: center; color: var(--white); margin-bottom: 4px; }
     .cf-card p { font-size: 13px; color: #CBD5E1; text-align: center; line-height: 1.6; }
     .cf-foot { text-align: center; font-size: 12px; color: #5EEAD4; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px; }
@@ -574,7 +574,7 @@
         <div class="section-head reveal">
           <div class="section-num"><span>3D</span> المميزات والكادر والأوائل</div>
           <h2>عرض تفاعلي لبرامج المؤسسة ومعلميها ومتفوقيها</h2>
-          <p>تتقنّب البطاقات تلقائياً (ويتوقف التقليب مؤقتاً عند اللمس أو الماوس). انقر على الصورة لتكبيرها.</p>
+          <p>تدور البطاقات تلقائياً كل 3 ثوانٍ (ويتوقف الدوران مؤقتاً عند اللمس أو الماوس). انقر على أي صورة لتكبيرها.</p>
         </div>
 
         <div class="coverflow-tabs" role="tablist">
@@ -750,41 +750,42 @@
     const DEFAULT_LOGO = 'https://drive.google.com/thumbnail?id=1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24&sz=w1000';
     const ROTATING_WORDS = ['تُبني الأساس', 'تُلهم المتفوقين', 'تُعدّ للشهادتين', 'تُعزّز اللغات'];
 
+    // روابط صور مباشرة وثابتة لتظهر فوراً حتى قبل رفع صورك الخاصة إلى GitHub
     const SLIDES = [
-      { url: 'images/gallery/1798841211454.jpeg', caption: 'تكريم وتخرج طلاب مؤسسة مرمرة التعليمية' },
-      { url: 'images/gallery/1798841187726.jpeg', caption: 'تخرج أطفال الروضة والفئات التأسيسية' },
-      { url: 'images/gallery/IMG_20260706_170158_065.jpg', caption: 'متابعة صفية وتكريم للمتفوقين' }
+      { url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80', caption: 'بيئة تعليمية منضبطة من الروضة حتى البكالوريا' },
+      { url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80', caption: 'متابعة صفية وتكريم للمتفوقين' },
+      { url: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80', caption: 'قاعات دراسية مهيأة للأفواج الصباحية والمسائية' }
     ];
 
     const GALLERY = [
-      { title: 'تكريم الطلاب والشهادات', tag: 'حفلات التكريم', url: 'images/gallery/IMG_20260706_170158_065.jpg' },
-      { title: 'تخرج أطفال الروضة', tag: 'رياض الأطفال', url: 'images/gallery/1798841187726.jpeg' },
-      { title: 'لحظات التخرج والتكريم', tag: 'مؤسسة مرمرة', url: 'images/gallery/1798841202615.jpeg' },
-      { title: 'دفعة الخريجين', tag: 'المراحل الدراسية', url: 'images/gallery/1798841211454.jpeg' },
-      { title: 'احتفال الفئات التأسيسية', tag: 'الروضة', url: 'images/gallery/1002525379.jpg' },
-      { title: 'فعالية 2023', tag: 'الأنشطة المدرسية', url: 'images/gallery/1002525383.jpg' }
+      { title: 'تكريم الطلاب والشهادات', tag: 'حفلات التكريم', url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=75' },
+      { title: 'تخرج أطفال الروضة', tag: 'رياض الأطفال', url: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=75' },
+      { title: 'لحظات التخرج والتكريم', tag: 'مؤسسة مرمرة', url: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1000&q=75' },
+      { title: 'دفعة الخريجين', tag: 'المراحل الدراسية', url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=75' },
+      { title: 'الأنشطة والفعاليات', tag: 'حياة المدرسة', url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=75' },
+      { title: 'قاعات دراسية منظّمة', tag: 'فوج صباحي ومسائي', url: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1000&q=75' }
     ];
 
     const CF_DATA = {
       features: [
-        { badge: '01 • نظام الدوام', title: 'فوجان صباحي ومسائي', desc: 'تنظيم دقيق للشُعب الدراسية لتناسب ظروف الأسر.', foot: 'السبت – الخميس', photo: 'images/gallery/1798841211454.jpeg' },
-        { badge: '02 • الشهادات', title: 'تقوية التاسع والبكالوريا', desc: 'متابعة مكثفة، سبر دوري، ونماذج تدريبية.', foot: 'برامج مساندة', photo: 'images/gallery/IMG_20260706_170158_065.jpg' },
-        { badge: '03 • التأسيس', title: 'رياض الأطفال والابتدائي', desc: 'تأسيس متدرّج من الفئات الثلاث وحتى السادس.', foot: 'الروضة – السادس', photo: 'images/gallery/1798841187726.jpeg' },
-        { badge: '04 • الدفع', title: 'تحويل عبر شام كاش', desc: 'نسخ رمز الحساب أو مسح الباركود وإرسال الإيصال.', foot: 'تثبيت سريع', photo: 'images/gallery/1798841202615.jpeg' }
+        { badge: '01 • نظام الدوام', title: 'فوجان صباحي ومسائي', desc: 'تنظيم دقيق للشُعب الدراسية لتناسب ظروف الأسر.', foot: 'السبت – الخميس', photo: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=75' },
+        { badge: '02 • الشهادات', title: 'تقوية التاسع والبكالوريا', desc: 'متابعة مكثفة، سبر دوري، ونماذج تدريبية.', foot: 'برامج مساندة', photo: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=75' },
+        { badge: '03 • التأسيس', title: 'رياض الأطفال والابتدائي', desc: 'تأسيس متدرّج من الفئات الثلاث وحتى السادس.', foot: 'الروضة – السادس', photo: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=75' },
+        { badge: '04 • الدفع', title: 'تحويل عبر شام كاش', desc: 'نسخ رمز الحساب أو مسح الباركود وإرسال الإيصال.', foot: 'تثبيت سريع', photo: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=75' }
       ],
       teachers: [
-        { badge: 'اللغة الإنكليزية', title: 'مبدعو اللغة الإنكليزية', desc: 'بأقلامهم تضاء دروب العلم وتُفتح آفاق المستقبل.', foot: 'ثانوية مرمرة الخاصة', photo: 'images/teachers/FB_IMG_1798840587306.jpg' },
-        { badge: 'العلوم والفيزياء', title: 'قادة العلوم والفيزياء', desc: 'خبرة علمية راسخة وتبسيط للمفاهيم العلمية.', foot: 'ثانوية مرمرة الخاصة', photo: 'images/teachers/FB_IMG_1798840591676.jpg' },
-        { badge: 'التاريخ والجغرافيا', title: 'أساطير التاريخ والجغرافيا', desc: 'فهم عميق للأحداث والخرائط والمنهاج.', foot: 'ثانوية مرمرة الخاصة', photo: 'images/teachers/FB_IMG_1798840596541.jpg' },
-        { badge: 'اللغة العربية', title: 'مبدعو اللغة العربية', desc: 'إتقان البلاغة والأدب وقواعد اللغة.', foot: 'ثانوية مرمرة الخاصة', photo: 'images/teachers/FB_IMG_1798840598840.jpg' },
-        { badge: 'الرياضيات', title: 'عباقرة الرياضيات', desc: 'تحويل الأرقام إلى تفوق ومنهجية دقيقة.', foot: 'ثانوية مرمرة الخاصة', photo: 'images/teachers/FB_IMG_1798840606838.jpg' }
+        { badge: 'اللغة الإنكليزية', title: 'مبدعو اللغة الإنكليزية', desc: 'بأقلامهم تضاء دروب العلم وتُفتح آفاق المستقبل.', foot: 'ثانوية مرمرة الخاصة', photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=75' },
+        { badge: 'العلوم والفيزياء', title: 'قادة العلوم والفيزياء', desc: 'خبرة علمية راسخة وتبسيط للمفاهيم العلمية.', foot: 'ثانوية مرمرة الخاصة', photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=75' },
+        { badge: 'التاريخ والجغرافيا', title: 'أساطير التاريخ والجغرافيا', desc: 'فهم عميق للأحداث والخرائط والمنهاج.', foot: 'ثانوية مرمرة الخاصة', photo: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=75' },
+        { badge: 'اللغة العربية', title: 'مبدعو اللغة العربية', desc: 'إتقان البلاغة والأدب وقواعد اللغة.', foot: 'ثانوية مرمرة الخاصة', photo: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=75' },
+        { badge: 'الرياضيات', title: 'عباقرة الرياضيات', desc: 'تحويل الأرقام إلى تفوق ومنهجية دقيقة.', foot: 'ثانوية مرمرة الخاصة', photo: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=75' }
       ],
       honors: [
-        { badge: 'القبولات الطبية', title: 'قبولات الطب والصيدلة والأسنان', desc: 'إنجازات طلاب مؤسسة مرمرة التعليمية في الكليات الطبية.', foot: 'مارع – مقابل حديقة الخطيب', photo: 'images/honors/1798841231820.jpeg' },
-        { badge: 'الأوائل والمتميزون', title: 'أوائل ثانوية مرمرة', desc: 'قائمة المتفوقين والمتميزين في الشهادات.', foot: 'لوحة الشرف', photo: 'images/honors/1798841238465.jpeg' },
-        { badge: 'المركز الأول', title: 'عبدالله شادي علي – 97.5%', desc: 'الأول على ثانوية مرمرة الخاصة.', foot: 'تكريم التفوق', photo: 'images/honors/1002525399.jpg' },
-        { badge: 'بكالوريا 2026', title: 'أوائل الفرع الأدبي', desc: 'كوكبة المتفوقين في الفرع الأدبي.', foot: '2026', photo: 'images/honors/1002525398.jpg' },
-        { badge: 'الفرع العلمي', title: 'متفوقو الفرع العلمي', desc: 'أعلى المعدلات والنتائج المتميزة.', foot: 'مؤسسة مرمرة', photo: 'images/honors/1002525397.jpg' }
+        { badge: 'القبولات الطبية', title: 'قبولات الطب والصيدلة والأسنان', desc: 'إنجازات طلاب مؤسسة مرمرة التعليمية في الكليات الطبية.', foot: 'مارع – مقابل حديقة الخطيب', photo: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=75' },
+        { badge: 'الأوائل والمتميزون', title: 'أوائل ثانوية مرمرة', desc: 'قائمة المتفوقين والمتميزين في الشهادات.', foot: 'لوحة الشرف', photo: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=75' },
+        { badge: 'المركز الأول', title: 'عبدالله شادي علي – 97.5%', desc: 'الأول على ثانوية مرمرة الخاصة.', foot: 'تكريم التفوق', photo: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=75' },
+        { badge: 'بكالوريا 2026', title: 'أوائل الفرع الأدبي', desc: 'كوكبة المتفوقين في الفرع الأدبي.', foot: '2026', photo: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=75' },
+        { badge: 'الفرع العلمي', title: 'متفوقو الفرع العلمي', desc: 'أعلى المعدلات والنتائج المتميزة.', foot: 'مؤسسة مرمرة', photo: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=75' }
       ]
     };
 
@@ -806,7 +807,7 @@
       ]
     };
 
-    const CACHE_KEY = 'marmara_studio_v11';
+    const CACHE_KEY = 'marmara_studio_v12';
     let appData = DEFAULT_DATA, activeStage = '', activeGradeId = '', isLiveSynced = false, slideIdx = 0, wordIdx = 0, cfMode = 'features', cfIndex = 0, cfTimer = null, cfPaused = false;
 
     const ICONS = {
@@ -848,7 +849,7 @@
 
     function startCoverflowAutoPlay() {
       clearInterval(cfTimer);
-      cfTimer = setInterval(function() { if (!cfPaused) moveCoverflow(1); }, 3600);
+      cfTimer = setInterval(function() { if (!cfPaused) moveCoverflow(1); }, 3000);
     }
 
     function switchCoverflow(mode, btn) {
@@ -1065,6 +1066,7 @@
     function toggleMobileMenu() { document.getElementById('mobileDrawer').classList.toggle('open'); }
     function closeMobileMenu() { document.getElementById('mobileDrawer').classList.remove('open'); }
     function openPreview(title, src) { document.getElementById('modalTitle').textContent = title; document.getElementById('modalImg').src = src; document.getElementById('previewModal').classList.add('open'); }
+    function openQrModal() { const src = document.getElementById('shamQrImg').src; openPreview('باركود شام كاش – ' + (appData.settings.orgName || 'مؤسسة مرمرة التعليمية'), src); }
     function closeModal() { document.getElementById('previewModal').classList.remove('open'); }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(function() { t.classList.remove('show'); }, 2200); }
 
