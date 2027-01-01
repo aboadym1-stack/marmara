@@ -78,7 +78,6 @@
     .nav-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 
     .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; flex-shrink: 0; }
-    /* إصلاح عرض اللوغو الداكن ليبقى واضحاً ومضيئاً */
     .brand-crest {
       width: 48px; height: 48px; border-radius: 12px;
       background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
@@ -91,7 +90,7 @@
     .brand-text strong { display: block; font-size: 16.5px; font-weight: 700; color: var(--navy-900); line-height: 1.2; }
     .brand-text small { display: block; font-size: 10px; font-weight: 600; letter-spacing: 1px; color: var(--turq-700); text-transform: uppercase; margin-top: 2px; }
 
-    .nav-links { list-style: none; display: flex; align-items: center; gap: 22px; }
+    .nav-links { list-style: none; display: flex; align-items: center; gap: 20px; }
     .nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--ink-2); position: relative; padding: 6px 0; transition: color 0.2s ease; }
     .nav-links a::after { content: ""; position: absolute; right: 0; bottom: 0; width: 0; height: 2px; background-color: var(--turq-600); transition: width 0.25s var(--ease); }
     .nav-links a:hover { color: var(--navy-900); }
@@ -128,13 +127,8 @@
     .hero h1 { font-size: clamp(2rem, 4vw, 3.05rem); font-weight: 700; line-height: 1.28; margin-bottom: 12px; letter-spacing: -0.4px; }
     .hero h1 span { color: #2DD4BF; }
 
-    /* الكلمات المتبدّلة في الرئيسية */
     .rotating-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: clamp(1.1rem, 2.2vw, 1.35rem); font-weight: 600; color: #E2E8F0; margin-bottom: 16px; }
-    .rotating-word {
-      display: inline-block; color: #2DD4BF; background: rgba(20, 184, 166, 0.14);
-      border: 1px solid rgba(20, 184, 166, 0.35); padding: 2px 14px; border-radius: 8px;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
+    .rotating-word { display: inline-block; color: #2DD4BF; background: rgba(20, 184, 166, 0.14); border: 1px solid rgba(20, 184, 166, 0.35); padding: 2px 14px; border-radius: 8px; transition: opacity 0.3s ease, transform 0.3s ease; }
     .rotating-word.fade { opacity: 0; transform: translateY(-6px); }
 
     .hero-lead { font-size: 16px; color: #DCE6F2; line-height: 1.8; margin-bottom: 24px; max-width: 580px; }
@@ -195,6 +189,7 @@
     .section-head p { font-size: 15.5px; color: var(--ink-2); }
     .section-navy .section-head p { color: #CBD5E1; }
 
+    /* الدليل الأكاديمي */
     .stage-nav-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
     .stage-card-btn { background-color: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 16px; text-align: right; font-family: inherit; cursor: pointer; transition: all 0.22s var(--ease); display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
     .stage-card-btn:hover { border-color: var(--turq-600); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
@@ -237,6 +232,40 @@
     .prospectus-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .live-indicator { font-size: 12px; color: var(--ink-3); }
 
+    /* 3D Coverflow للمميزات والكادر التعليمي */
+    .coverflow-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .cf-tab { background: var(--white); border: 1.5px solid var(--border); color: var(--navy-900); padding: 9px 18px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .cf-tab.active { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+
+    .coverflow-stage { position: relative; min-height: 356px; display: flex; align-items: center; justify-content: center; perspective: 1200px; overflow: hidden; padding: 14px 0; }
+    .coverflow-track { position: relative; width: 100%; height: 336px; display: flex; align-items: center; justify-content: center; }
+
+    .cf-card {
+      position: absolute; width: min(320px, 84vw); height: 318px; border-radius: 20px;
+      background: linear-gradient(160deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      border: 1.5px solid rgba(20, 184, 166, 0.45); color: var(--white);
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: var(--shadow-lg); cursor: pointer;
+      transition: transform 0.55s var(--ease), opacity 0.45s ease;
+      user-select: none;
+    }
+    .cf-badge { font-size: 11.5px; font-weight: 700; color: #5EEAD4; background: rgba(20, 184, 166, 0.16); padding: 3px 10px; border-radius: 999px; display: inline-block; }
+    .cf-avatar {
+      width: 78px; height: 78px; border-radius: 16px; margin: 10px auto;
+      background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(45, 212, 191, 0.45);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 28px; font-weight: 700; color: #2DD4BF;
+    }
+    .cf-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .cf-card h3 { font-size: 18.5px; font-weight: 700; text-align: center; color: var(--white); margin-bottom: 6px; }
+    .cf-card p { font-size: 13.5px; color: #CBD5E1; text-align: center; line-height: 1.65; }
+    .cf-foot { text-align: center; font-size: 12px; color: #5EEAD4; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 10px; }
+
+    .coverflow-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 18px; flex-wrap: wrap; }
+    .cf-dots { display: flex; gap: 7px; }
+    .cf-dot { width: 9px; height: 9px; border-radius: 50%; border: none; background: var(--border-2); cursor: pointer; }
+    .cf-dot.active { width: 24px; border-radius: 999px; background: var(--turq-600); }
+
+    /* معرض حياة المدرسة */
     .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .gallery-card { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); aspect-ratio: 16 / 10; cursor: pointer; background: var(--navy-900); }
     .gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
@@ -245,6 +274,7 @@
     .gallery-cap strong { display: block; font-size: 14.5px; font-weight: 700; }
     .gallery-cap span { font-size: 12px; color: #5EEAD4; }
 
+    /* منهجية القبول */
     .process-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .process-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px; }
     .process-num { font-size: 26px; font-weight: 700; color: var(--turq-600); line-height: 1; margin-bottom: 10px; display: block; }
@@ -404,8 +434,8 @@
 
       <ul class="nav-links">
         <li><a href="#academics">01. الدليل</a></li>
+        <li><a href="#showcase-3d">3D الكادر</a></li>
         <li><a href="#gallery">02. المعرض</a></li>
-        <li><a href="#pillars">03. المعايير</a></li>
         <li><a href="#admissions">04. التسجيل</a></li>
         <li><a href="#payment">05. شام كاش</a></li>
         <li><a href="#campus">06. التواصل</a></li>
@@ -422,6 +452,7 @@
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="قائمة الجوال">
       <ul>
         <li><a href="#academics" onclick="closeMobileMenu()">01. الدليل الأكاديمي والصفوف</a></li>
+        <li><a href="#showcase-3d" onclick="closeMobileMenu()">3D. المميزات والكادر التعليمي</a></li>
         <li><a href="#gallery" onclick="closeMobileMenu()">02. معرض حياة المدرسة</a></li>
         <li><a href="#pillars" onclick="closeMobileMenu()">03. معايير المؤسسة</a></li>
         <li><a href="#admissions" onclick="closeMobileMenu()">04. القبول والتسجيل المبدئي</a></li>
@@ -538,7 +569,33 @@
       </div>
     </section>
 
-    <section class="section section-surface" id="gallery">
+    <!-- قسم 3D Coverflow: المميزات والكادر التعليمي -->
+    <section class="section section-surface" id="showcase-3d">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-num"><span>3D</span> المميزات والكادر التعليمي</div>
+          <h2>عرض تفاعلي لبرامج المؤسسة ومعلميها</h2>
+          <p>انقر على أي بطاقة أو استخدم الأسهم للتنقل بين المميزات والكادر التعليمي.</p>
+        </div>
+
+        <div class="coverflow-tabs" role="tablist">
+          <button class="cf-tab active" type="button" onclick="switchCoverflow('features', this)">مميزات المؤسسة</button>
+          <button class="cf-tab" type="button" onclick="switchCoverflow('teachers', this)">الكادر التعليمي</button>
+        </div>
+
+        <div class="coverflow-stage">
+          <div class="coverflow-track" id="coverflowTrack"></div>
+        </div>
+
+        <div class="coverflow-nav">
+          <button class="btn btn-outline-navy" type="button" onclick="moveCoverflow(-1)">← السابق</button>
+          <div class="cf-dots" id="coverflowDots"></div>
+          <button class="btn btn-turq" type="button" onclick="moveCoverflow(1)">التالي →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-num"><span>02</span> البيئة التعليمية</div>
@@ -675,7 +732,7 @@
       <div class="footer-grid">
         <div class="footer-col"><h4 id="footerOrgName">مؤسسة مرمرة التعليمية</h4><p>مؤسسة تعليمية وتربوية متكاملة تقدم التعليم النظامي من رياض الأطفال وحتى البكالوريا، إضافة إلى دورات تقوية الشهادتين وتعليم اللغات.</p><p style="margin-top:10px;color:#E2E8F0;" id="footerAddress">مارع – مقابل حديقة الخطيب</p></div>
         <div class="footer-col"><h4>المراحل الأكاديمية</h4><ul><li><a href="#academics" onclick="jumpToStage('رياض الأطفال')">رياض الأطفال (3 فئات)</a></li><li><a href="#academics" onclick="jumpToStage('المرحلة الابتدائية')">المرحلة الابتدائية (1 – 6)</a></li><li><a href="#academics" onclick="jumpToStage('المرحلة الإعدادية')">المرحلة الإعدادية (7 – 9)</a></li><li><a href="#academics" onclick="jumpToStage('المرحلة الثانوية')">المرحلة الثانوية (10 – بكالوريا)</a></li><li><a href="#academics" onclick="jumpToStage('دورات التقوية واللغات')">دورات التقوية وتعليم اللغات</a></li></ul></div>
-        <div class="footer-col"><h4>روابط رسمية</h4><ul><li><a href="#admissions">القبول والتسجيل المبدئي</a></li><li><a href="#payment">الدفع الإلكتروني (شام كاش)</a></li><li><a href="#gallery">معرض حياة المدرسة</a></li><li><a href="#campus">الخريطة وقنوات التواصل</a></li></ul></div>
+        <div class="footer-col"><h4>روابط رسمية</h4><ul><li><a href="#admissions">القبول والتسجيل المبدئي</a></li><li><a href="#payment">الدفع الإلكتروني (شام كاش)</a></li><li><a href="#showcase-3d">3D المميزات والكادر</a></li><li><a href="#campus">الخريطة وقنوات التواصل</a></li></ul></div>
       </div>
       <div class="footer-bottom"><span id="footerCopy">© 2027 مؤسسة مرمرة التعليمية — جميع الحقوق محفوظة.</span><span id="footerOrgEn">MARMARA EDUCATIONAL INSTITUTION</span></div>
     </div>
@@ -703,6 +760,19 @@
       { title: 'دورات التقوية للشهادتين', tag: 'التاسع والبكالوريا', url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=75' },
       { title: 'برامج اللغات والمتابعة', tag: 'فوجان صباحي ومسائي', url: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1000&q=75' }
     ];
+    const CF_DATA = {
+      features: [
+        { badge: '01 • نظام الدوام', title: 'فوجان صباحي ومسائي', desc: 'تنظيم دقيق للشُعب الدراسية لتناسب ظروف الأسر وتوفّر بيئة صفية مريحة.', foot: 'السبت – الخميس' },
+        { badge: '02 • الشهادات', title: 'تقوية التاسع والبكالوريا', desc: 'متابعة مكثفة، سبر دوري، ونماذج تدريبية لرفع الجاهزية قبل الامتحانات.', foot: 'برامج مساندة' },
+        { badge: '03 • اللغات', title: 'تطوير المهارات اللغوية', desc: 'مسارات تعليمية متدرّجة بإشراف مختصين لترسيخ القراءة والتعبير.', foot: 'جميع المراحل' },
+        { badge: '04 • الدفع', title: 'تحويل عبر شام كاش', desc: 'نسخ رمز الحساب أو مسح الباركود وإرسال الإيصال مباشرة لواتساب الإدارة.', foot: 'تثبيت سريع' }
+      ],
+      teachers: [
+        { badge: 'الكادر التعليمي', title: 'أ. مدرس المرحلة الابتدائية', desc: 'تأسيس القراءة والكتابة والرياضيات والعلوم بمتابعة يومية للواجبات.', foot: 'الصفوف 1 – 6' },
+        { badge: 'الكادر التعليمي', title: 'أ. مدرس العلوم والفيزياء', desc: 'تبسيط المفاهيم العلمية والتجريبية لطلاب الإعدادي والثانوي.', foot: 'الإعدادي والثانوي' },
+        { badge: 'الكادر التعليمي', title: 'مربّية رياض الأطفال', desc: 'رعاية تربوية وتنمية المهارات الحسية واللغوية للفئات الثلاث.', foot: 'الروضة' }
+      ]
+    };
     const DEFAULT_DATA = {
       settings: { orgName: 'مؤسسة مرمرة التعليمية', orgNameEn: 'MARMARA EDUCATIONAL INSTITUTION', address: 'مارع – مقابل حديقة الخطيب', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A7%D8%B1%D8%B9+%D8%AD%D8%AF%D9%8A%D9%82%D8%A9+%D8%A7%D9%84%D8%AE%D8%B7%D9%8A%D8%A8', whatsappDisplay: '00905526999650', phone: '0980298183', shamCashCode: '014e4fd42f8001b28b3286c7621b1508', logoUrl: DEFAULT_LOGO, workDays: 'السبت – الخميس', announcement: '' },
       grades: [
@@ -721,8 +791,8 @@
       ]
     };
 
-    const CACHE_KEY = 'marmara_studio_v9';
-    let appData = DEFAULT_DATA, activeStage = '', activeGradeId = '', isLiveSynced = false, slideIdx = 0, wordIdx = 0;
+    const CACHE_KEY = 'marmara_studio_v10';
+    let appData = DEFAULT_DATA, activeStage = '', activeGradeId = '', isLiveSynced = false, slideIdx = 0, wordIdx = 0, cfMode = 'features', cfIndex = 0;
 
     const ICONS = {
       calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
@@ -742,11 +812,7 @@
       if (!el) return;
       setInterval(function() {
         el.classList.add('fade');
-        setTimeout(function() {
-          wordIdx = (wordIdx + 1) % ROTATING_WORDS.length;
-          el.textContent = ROTATING_WORDS[wordIdx];
-          el.classList.remove('fade');
-        }, 280);
+        setTimeout(function() { wordIdx = (wordIdx + 1) % ROTATING_WORDS.length; el.textContent = ROTATING_WORDS[wordIdx]; el.classList.remove('fade'); }, 280);
       }, 2400);
     }
 
@@ -763,6 +829,38 @@
       document.querySelectorAll('.slide-dot').forEach(function(el, idx) { el.classList.toggle('active', idx === i); });
       const cap = document.getElementById('slideCaption');
       if (cap && SLIDES[i]) cap.textContent = SLIDES[i].caption;
+    }
+
+    function switchCoverflow(mode, btn) {
+      cfMode = mode; cfIndex = 0;
+      document.querySelectorAll('.cf-tab').forEach(function(b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      renderCoverflow();
+    }
+
+    function moveCoverflow(dir) {
+      const list = CF_DATA[cfMode];
+      cfIndex = (cfIndex + dir + list.length) % list.length;
+      renderCoverflow();
+    }
+
+    function renderCoverflow() {
+      const list = CF_DATA[cfMode], track = document.getElementById('coverflowTrack'), dots = document.getElementById('coverflowDots');
+      if (!track || !dots) return;
+      track.innerHTML = list.map(function(item, i) {
+        let offset = i - cfIndex;
+        if (offset > list.length / 2) offset -= list.length;
+        if (offset < -list.length / 2) offset += list.length;
+        const abs = Math.abs(offset);
+        const scale = offset === 0 ? 1 : (abs === 1 ? 0.84 : 0.7);
+        const opacity = abs > 2 ? 0 : (offset === 0 ? 1 : (abs === 1 ? 0.72 : 0.35));
+        const zIndex = 20 - abs * 5;
+        const translateX = offset * (window.innerWidth < 640 ? 120 : 240);
+        const rotateY = offset * -14;
+        const avatarHtml = item.photo ? '<img src="' + item.photo + '" alt="' + item.title + '">' : item.title.replace(/^أ\.\s*/, '').charAt(0);
+        return '<article class="cf-card" onclick="cfIndex=' + i + ';renderCoverflow();" style="transform:translateX(' + translateX + 'px) scale(' + scale + ') rotateY(' + rotateY + 'deg);opacity:' + opacity + ';z-index:' + zIndex + ';pointer-events:' + (abs > 2 ? 'none' : 'auto') + ';"><span class="cf-badge">' + item.badge + '</span><div class="cf-avatar">' + avatarHtml + '</div><div><h3>' + item.title + '</h3><p>' + item.desc + '</p></div><div class="cf-foot">' + item.foot + '</div></article>';
+      }).join('');
+      dots.innerHTML = list.map(function(_, i) { return '<button class="cf-dot' + (i === cfIndex ? ' active' : '') + '" type="button" onclick="cfIndex=' + i + ';renderCoverflow();"></button>'; }).join('');
     }
 
     function renderGallery() {
@@ -951,8 +1049,10 @@
       document.getElementById('scrollProgress').style.width = Math.min(100, Math.max(0, pct)) + '%';
     });
 
+    window.addEventListener('resize', renderCoverflow);
+
     document.addEventListener('DOMContentLoaded', function() {
-      loadCache(); initRotatingWords(); initSlideshow(); renderGallery(); applySettings(); renderAcademicExplorer(); populateFormStages(); animateCounters(); initReveal(); fetchLiveData();
+      loadCache(); initRotatingWords(); initSlideshow(); renderCoverflow(); renderGallery(); applySettings(); renderAcademicExplorer(); populateFormStages(); animateCounters(); initReveal(); fetchLiveData();
     });
   </script>
 </body>
