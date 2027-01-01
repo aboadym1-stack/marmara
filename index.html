@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مؤسسة مرمرة التعليمية | البوابة الرقمية الرسمية</title>
+  <title>مؤسسة مرمرة التعليمية | MARMARA EDUCATIONAL INSTITUTION</title>
   <meta name="description" content="مؤسسة مرمرة التعليمية في مارع – مقابل حديقة الخطيب. تعليم نظامي من الروضة حتى البكالوريا، دورات تقوية للشهادتين، وتعليم اللغات.">
   <meta name="theme-color" content="#0A192F">
 
-  <!-- أيقونة المتصفح ومعاينة واتساب بالشعار الرسمي -->
-  <link rel="icon" href="https://drive.google.com/thumbnail?id=1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24&sz=w400">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="مؤسسة مرمرة التعليمية | الدليل الرسمي">
-  <meta property="og:description" content="من الروضة حتى البكالوريا • دورات تقوية للشهادتين • تعليم اللغات • مارع مقابل حديقة الخطيب">
-  <meta property="og:image" content="https://drive.google.com/thumbnail?id=1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24&sz=w1000">
+  <meta property="og:title" content="مؤسسة مرمرة التعليمية">
+  <meta property="og:description" content="الدليل الأكاديمي الرسمي • من الروضة حتى البكالوريا • دورات التقوية واللغات • مارع مقابل حديقة الخطيب">
   <meta property="og:url" content="https://aboadym1-stack.github.io/marmara/">
+  <meta property="og:image" content="https://drive.google.com/thumbnail?id=1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24&sz=w1000">
+  <link rel="icon" href="https://drive.google.com/thumbnail?id=1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24&sz=w400">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +27,6 @@
       --turq-700: #0F766E;
       --turq-600: #0D9488;
       --turq-500: #14B8A6;
-      --turq-400: #2DD4BF;
       --turq-100: #CCFBF1;
       --turq-50:  #F0FDFA;
       --white:    #FFFFFF;
@@ -38,15 +36,14 @@
       --ink-3:    #64748B;
       --border:   #E2E8F0;
       --border-2: #CBD5E1;
-      --whatsapp: #16A34A;
       --shadow-xs: 0 1px 3px rgba(10, 25, 47, 0.05);
-      --shadow-sm: 0 6px 18px rgba(10, 25, 47, 0.06);
-      --shadow-md: 0 16px 38px rgba(10, 25, 47, 0.09);
-      --shadow-lg: 0 28px 64px rgba(6, 16, 31, 0.24);
+      --shadow-sm: 0 4px 14px rgba(10, 25, 47, 0.06);
+      --shadow-md: 0 14px 34px rgba(10, 25, 47, 0.09);
+      --shadow-lg: 0 24px 54px rgba(10, 25, 47, 0.16);
       --container: 1200px;
-      --radius-sm: 9px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -60,22 +57,43 @@
       font-size: 16px;
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
+      overflow-x: hidden;
+      padding-bottom: 64px;
     }
+
+    @media (min-width: 861px) { body { padding-bottom: 0; } }
 
     section[id], header[id] { scroll-margin-top: 84px; }
     img { max-width: 100%; display: block; }
     .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
 
-    /* حركات الظهور الهادئة */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
     }
     .reveal.in { opacity: 1; transform: translateY(0); }
 
-    /* شريط الإعلان العاجل (يظهر فقط عند تعبئته في الجدول) */
+    /* شريط علوي تنفيذي (بإيقاع الاستوديو) */
+    .topbar {
+      background-color: var(--navy-950);
+      color: #CBD5E1;
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .topbar-row {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 6px 0;
+    }
+    .topbar-group { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .topbar-item { color: #CBD5E1; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .topbar-item:hover { color: #2DD4BF; }
+
     .announcement-strip {
       display: none;
       background-color: var(--turq-600);
@@ -87,35 +105,34 @@
     }
     .announcement-strip.visible { display: block; }
 
-    /* ================= الشريط العلوي ================= */
+    /* الشريط العلوي */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background-color: rgba(255, 255, 255, 0.92);
+      background-color: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       transition: box-shadow 0.25s ease;
     }
-    .site-header.scrolled { box-shadow: 0 10px 30px rgba(10, 25, 47, 0.08); }
-    .nav-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .site-header.scrolled { box-shadow: 0 8px 28px rgba(10, 25, 47, 0.08); }
+    .nav-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; flex-shrink: 0; }
     .brand-crest {
-      width: 46px; height: 46px; border-radius: 12px;
-      background-color: var(--white);
-      border: 1.5px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; padding: 3px; flex-shrink: 0;
-      box-shadow: var(--shadow-xs);
+      width: 46px; height: 46px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      border: 1.5px solid var(--turq-500);
+      color: var(--white); display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    .brand-crest img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
-    .brand-text strong { display: block; font-size: 16px; font-weight: 700; color: var(--navy-900); line-height: 1.2; }
-    .brand-text small { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: 0.9px; color: var(--turq-700); text-transform: uppercase; margin-top: 2px; }
+    .brand-crest.has-img { background: var(--white); padding: 3px; }
+    .brand-crest img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-text strong { display: block; font-size: 16.5px; font-weight: 700; color: var(--navy-900); line-height: 1.2; }
+    .brand-text small { display: block; font-size: 10px; font-weight: 600; letter-spacing: 1px; color: var(--turq-700); text-transform: uppercase; margin-top: 2px; }
 
     .nav-links { list-style: none; display: flex; align-items: center; gap: 24px; }
     .nav-links a {
-      text-decoration: none; font-size: 14px; font-weight: 500; color: var(--ink-2);
+      text-decoration: none; font-size: 14.5px; font-weight: 500; color: var(--ink-2);
       position: relative; padding: 6px 0; transition: color 0.2s ease;
     }
     .nav-links a::after {
@@ -127,10 +144,9 @@
 
     .nav-actions { display: flex; align-items: center; gap: 10px; }
 
-    /* الأزرار */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 22px; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 600;
+      padding: 11px 22px; border-radius: 9px; font-family: inherit; font-size: 14px; font-weight: 600;
       text-decoration: none; cursor: pointer; border: 1.5px solid transparent;
       transition: all 0.2s var(--ease); white-space: nowrap;
     }
@@ -138,14 +154,14 @@
     .btn-navy { background-color: var(--navy-900); color: var(--white); }
     .btn-navy:hover { background-color: var(--navy-800); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
     .btn-turq { background-color: var(--turq-600); color: var(--white); }
-    .btn-turq:hover { background-color: var(--turq-700); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(13, 148, 136, 0.28); }
-    .btn-outline-light { background-color: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.26); color: var(--white); }
-    .btn-outline-light:hover { background-color: rgba(255, 255, 255, 0.14); border-color: var(--turq-400); }
+    .btn-turq:hover { background-color: var(--turq-700); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25); }
+    .btn-outline-light { background-color: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.3); color: var(--white); }
+    .btn-outline-light:hover { background-color: rgba(255, 255, 255, 0.16); border-color: var(--turq-500); }
     .btn-outline-navy { background-color: var(--white); border-color: var(--border-2); color: var(--navy-900); }
     .btn-outline-navy:hover { border-color: var(--navy-900); background-color: var(--surface); }
 
     .menu-toggle {
-      display: none; width: 42px; height: 42px; border-radius: 10px;
+      display: none; width: 42px; height: 42px; border-radius: 9px;
       border: 1px solid var(--border); background: var(--white); color: var(--navy-900);
       align-items: center; justify-content: center; cursor: pointer;
     }
@@ -156,212 +172,155 @@
     .mobile-drawer a { display: block; padding: 11px 0; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--navy-900); border-bottom: 1px solid var(--surface); }
     .mobile-drawer li:last-child a { border-bottom: none; }
 
-    /* ================= القسم الرئيسي (إيقاع الاستوديو العصري + نموذج الهاتف التفاعلي) ================= */
+    /* الواجهة الرئيسية المتحركة (Slideshow) */
     .hero {
       position: relative;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.2) 0%, transparent 46%),
-        radial-gradient(circle at 85% 80%, rgba(13, 148, 136, 0.15) 0%, transparent 45%),
-        linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      background-color: var(--navy-950);
       color: var(--white);
-      padding: 76px 0 84px;
+      padding: 84px 0 118px;
       overflow: hidden;
+    }
+
+    .hero-slides { position: absolute; inset: 0; z-index: 0; }
+    .hero-slide {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 1.15s ease, transform 7s ease-out;
+    }
+    .hero-slide.active { opacity: 1; transform: scale(1); }
+
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(to left, rgba(6, 16, 31, 0.94) 0%, rgba(10, 25, 47, 0.84) 56%, rgba(10, 25, 47, 0.5) 100%),
+        radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.22) 0%, transparent 45%);
     }
 
     .hero-grid {
       position: relative; z-index: 2;
-      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-      gap: 48px; align-items: center;
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 44px; align-items: center;
     }
 
-    .status-chip {
-      display: inline-flex; align-items: center; gap: 9px;
-      background-color: rgba(20, 184, 166, 0.12);
-      border: 1px solid rgba(45, 212, 191, 0.34);
-      color: #99F6E4;
-      font-size: 12.5px; font-weight: 600;
-      padding: 6px 15px; border-radius: 999px; margin-bottom: 22px;
-    }
-    .status-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background-color: var(--turq-400);
-      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.2);
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: rgba(20, 184, 166, 0.14); border: 1px solid rgba(20, 184, 166, 0.38);
+      color: #5EEAD4; font-size: 12.5px; font-weight: 600;
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.1vw, 3.25rem);
-      font-weight: 700;
-      line-height: 1.24;
-      margin-bottom: 18px;
-      letter-spacing: -0.4px;
+      font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 700;
+      line-height: 1.24; margin-bottom: 16px; letter-spacing: -0.4px;
     }
-
-    .word-rotator {
-      display: inline-block;
-      color: var(--turq-400);
-      border-bottom: 3px solid rgba(45, 212, 191, 0.45);
-      padding-bottom: 2px;
-      transition: opacity 0.28s ease, transform 0.28s var(--ease);
-    }
-    .word-rotator.fade { opacity: 0; transform: translateY(8px); }
+    .hero h1 span { color: #2DD4BF; }
 
     .hero-lead {
-      font-size: 16px; color: #CBD5E1; line-height: 1.85;
-      margin-bottom: 30px; max-width: 560px;
+      font-size: 16.5px; color: #DCE6F2; line-height: 1.8;
+      margin-bottom: 26px; max-width: 580px;
     }
 
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 38px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
     .hero-actions .btn { padding: 13px 26px; font-size: 15px; }
 
-    /* إحصائيات Hero المباشرة مثل موقع أيمن */
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px; padding-top: 26px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      max-width: 520px;
+    .slide-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .slide-dot {
+      width: 26px; height: 5px; border-radius: 999px; border: none;
+      background: rgba(255, 255, 255, 0.28); cursor: pointer; transition: all 0.25s ease;
     }
-    .hero-stat strong { display: block; font-size: 26px; font-weight: 700; color: var(--white); line-height: 1.2; }
-    .hero-stat strong span { color: var(--turq-400); }
-    .hero-stat small { font-size: 12.5px; color: #94A3B8; }
+    .slide-dot.active { width: 44px; background: var(--turq-500); }
+    .slide-caption { font-size: 12.5px; color: #CBD5E1; margin-right: 4px; }
 
-    /* نموذج الهاتف التفاعلي للبوابة الرقمية */
-    .mockup-stage {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      padding: 10px 0;
+    .hero-card {
+      background-color: rgba(10, 25, 47, 0.78); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-top: 3px solid var(--turq-500);
+      border-radius: var(--radius-lg); padding: 26px;
     }
-
-    .phone-frame {
-      width: 100%;
-      max-width: 340px;
-      background: linear-gradient(165deg, #162E52 0%, #091629 100%);
-      border: 1.5px solid rgba(45, 212, 191, 0.3);
-      border-radius: 34px;
-      padding: 14px;
-      box-shadow: var(--shadow-lg), 0 0 0 8px rgba(255, 255, 255, 0.03);
-      position: relative;
-    }
-
-    .phone-screen {
-      background-color: var(--surface);
-      color: var(--ink);
-      border-radius: 24px;
-      overflow: hidden;
-      padding: 16px;
-    }
-
-    .phone-status {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 11px; font-weight: 600; color: var(--ink-3);
-      margin-bottom: 12px; padding: 0 4px;
-    }
-
-    .phone-brand-card {
-      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
-      color: var(--white);
-      border-radius: 16px;
-      padding: 14px;
+    .hero-card-head {
       display: flex; align-items: center; gap: 12px;
-      margin-bottom: 14px;
+      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .phone-brand-logo {
-      width: 44px; height: 44px; border-radius: 11px;
-      background: var(--white); padding: 3px; flex-shrink: 0; overflow: hidden;
+    .hero-card-logo {
+      width: 46px; height: 46px; border-radius: 10px; background: var(--white);
+      border: 1.5px solid var(--turq-500); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; padding: 3px;
     }
-    .phone-brand-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
-    .phone-brand-card strong { display: block; font-size: 14px; font-weight: 700; line-height: 1.25; }
-    .phone-brand-card span { display: block; font-size: 11px; color: #5EEAD4; }
+    .hero-card-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .hero-card-title { font-size: 14px; font-weight: 700; color: #5EEAD4; }
+    .hero-card-sub { font-size: 12px; color: #CBD5E1; }
+    .hero-meta-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+    .hero-meta-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; font-size: 14px; }
+    .hero-meta-list span { color: #94A3B8; flex-shrink: 0; }
+    .hero-meta-list strong { color: var(--white); font-weight: 600; text-align: left; }
 
-    .phone-tiles {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;
+    /* شريط الإحصاءات العائم مع عدّاد تصاعدي */
+    .trust-bar-wrap { position: relative; z-index: 5; margin-top: -54px; }
+    .trust-bar {
+      background-color: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+      display: grid; grid-template-columns: repeat(4, 1fr); overflow: hidden;
     }
-    .phone-tile {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 11px;
-      text-align: right; cursor: pointer; font-family: inherit;
-      transition: all 0.18s ease;
-    }
-    .phone-tile:hover { border-color: var(--turq-600); transform: translateY(-2px); box-shadow: var(--shadow-xs); }
-    .phone-tile b { display: block; font-size: 12.5px; color: var(--navy-900); line-height: 1.3; }
-    .phone-tile small { display: block; font-size: 11px; color: var(--turq-700); margin-top: 2px; }
+    .trust-cell { padding: 22px 24px; border-left: 1px solid var(--border); }
+    .trust-cell:last-child { border-left: none; }
+    .trust-cell strong { display: block; font-size: 22px; font-weight: 700; color: var(--navy-900); line-height: 1.25; }
+    .trust-cell span { font-size: 13px; color: var(--ink-3); }
 
-    .phone-bottom-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--turq-50); border: 1px solid var(--turq-100);
-      border-radius: 12px; padding: 9px 12px; font-size: 11.5px; color: var(--navy-900); font-weight: 600;
-    }
-    .phone-bottom-bar a { color: var(--turq-700); text-decoration: none; font-weight: 700; }
-
-    /* ================= الشريط المتحرك (Marquee) ================= */
-    .marquee-wrap {
-      background-color: var(--navy-950);
-      border-top: 1px solid rgba(45, 212, 191, 0.18);
-      border-bottom: 1px solid rgba(45, 212, 191, 0.18);
-      padding: 15px 0;
+    /* شريط كلمات متحرك (Marquee) */
+    .marquee-band {
+      background-color: var(--navy-900);
+      color: #E2E8F0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      direction: ltr;
+      padding: 13px 0;
+      margin-top: 32px;
     }
     .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 32s linear infinite;
+      display: flex; gap: 32px; width: max-content;
+      animation: marqueeScroll 28s linear infinite;
     }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-    .marquee-group {
-      display: flex; align-items: center; gap: 28px; padding-right: 28px;
-    }
-    .marquee-item {
-      font-size: 14px; font-weight: 600; color: #E2E8F0; white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 28px;
-    }
-    .marquee-item::after { content: "✦"; color: var(--turq-400); font-size: 12px; }
-
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-item { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+    .marquee-item i { width: 6px; height: 6px; border-radius: 50%; background: var(--turq-500); display: inline-block; }
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      100% { transform: translateX(50%); }
     }
 
-    /* ================= ترويسة الأقسام المرقّمة (01 - 06) ================= */
-    .section { padding: 86px 0; }
+    /* الأقسام المرقّمة */
+    .section { padding: 78px 0; }
     .section-surface { background-color: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .section-navy { background-color: var(--navy-900); color: var(--white); }
 
-    .sec-head { max-width: 680px; margin-bottom: 44px; }
-    .sec-eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      margin-bottom: 12px;
+    .section-head { max-width: 680px; margin-bottom: 38px; }
+    .section-num {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 700; color: var(--turq-700); margin-bottom: 10px;
     }
-    .sec-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px; font-weight: 700;
-      color: var(--white); background-color: var(--navy-900);
-      padding: 3px 10px; border-radius: 6px;
+    .section-num span {
+      background: var(--navy-900); color: #2DD4BF;
+      padding: 2px 9px; border-radius: 6px; font-size: 12px; letter-spacing: 0.5px;
     }
-    .section-navy .sec-num { background-color: var(--turq-600); color: var(--white); }
-    .sec-kicker { font-size: 13.5px; font-weight: 700; color: var(--turq-700); }
-    .section-navy .sec-kicker { color: var(--turq-400); }
+    .section-navy .section-num { color: #5EEAD4; }
+    .section-navy .section-num span { background: rgba(20, 184, 166, 0.2); }
+    .section-head h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 700; color: var(--navy-900); line-height: 1.3; margin-bottom: 10px; }
+    .section-navy .section-head h2 { color: var(--white); }
+    .section-head p { font-size: 15.5px; color: var(--ink-2); }
+    .section-navy .section-head p { color: #CBD5E1; }
 
-    .sec-head h2 {
-      font-size: clamp(1.65rem, 2.9vw, 2.3rem);
-      font-weight: 700; color: var(--navy-900); line-height: 1.3; margin-bottom: 10px;
-    }
-    .section-navy .sec-head h2 { color: var(--white); }
-    .sec-head p { font-size: 15.5px; color: var(--ink-2); }
-    .section-navy .sec-head p { color: #CBD5E1; }
-
-    /* ================= 01. الدليل الأكاديمي التفاعلي ================= */
-    .stage-nav-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    /* الدليل الأكاديمي التفاعلي */
+    .stage-nav-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
     .stage-card-btn {
       background-color: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius-md);
       padding: 16px; text-align: right; font-family: inherit; cursor: pointer;
-      transition: all 0.2s var(--ease); display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      transition: all 0.22s var(--ease); display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
     }
     .stage-card-btn:hover { border-color: var(--turq-600); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
     .stage-card-btn.active { background-color: var(--navy-900); border-color: var(--navy-900); color: var(--white); box-shadow: var(--shadow-md); }
     .stage-card-num { font-size: 11px; font-weight: 700; color: var(--turq-600); letter-spacing: 0.8px; }
-    .stage-card-btn.active .stage-card-num { color: var(--turq-400); }
+    .stage-card-btn.active .stage-card-num { color: #2DD4BF; }
     .stage-card-name { font-size: 15px; font-weight: 700; color: var(--navy-900); line-height: 1.35; }
     .stage-card-btn.active .stage-card-name { color: var(--white); }
     .stage-card-count { font-size: 12px; color: var(--ink-3); }
@@ -375,7 +334,7 @@
     .sidebar-caption { font-size: 12px; font-weight: 700; color: var(--ink-3); padding: 0 12px 12px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
     .grade-menu { display: flex; flex-direction: column; gap: 6px; }
     .grade-menu-btn {
-      width: 100%; background: transparent; border: 1px solid transparent; border-radius: 10px;
+      width: 100%; background: transparent; border: 1px solid transparent; border-radius: 9px;
       padding: 12px 14px; font-family: inherit; font-size: 14.5px; font-weight: 500; color: var(--ink-2);
       text-align: right; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
@@ -408,208 +367,115 @@
     .prospectus-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .live-indicator { font-size: 12px; color: var(--ink-3); }
 
-    /* ================= 02. بطاقات الخدمات والبرامج (مثل قسم خدماتنا عند أيمن) ================= */
-    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .service-card {
-      background-color: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-      transition: transform 0.22s var(--ease), border-color 0.22s ease, box-shadow 0.22s ease;
+    /* معرض حياة المدرسة */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .gallery-card {
+      position: relative; border-radius: var(--radius-md); overflow: hidden;
+      border: 1px solid var(--border); aspect-ratio: 16 / 10; cursor: pointer; background: var(--navy-900);
     }
-    .service-card:hover { transform: translateY(-4px); border-color: var(--turq-500); box-shadow: var(--shadow-md); }
-    .service-icon {
-      width: 46px; height: 46px; border-radius: 12px;
-      background-color: var(--turq-50); color: var(--turq-700);
-      display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .gallery-card:hover img { transform: scale(1.06); }
+    .gallery-cap {
+      position: absolute; inset: auto 0 0 0; padding: 18px 16px 14px;
+      background: linear-gradient(to top, rgba(6, 16, 31, 0.88), transparent);
+      color: var(--white);
     }
-    .service-card h3 { font-size: 17.5px; font-weight: 700; color: var(--navy-900); margin-bottom: 8px; }
-    .service-card p { font-size: 14px; color: var(--ink-2); line-height: 1.75; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 14px; border-top: 1px solid var(--surface); }
-    .tag-pill {
-      font-size: 11.5px; font-weight: 600; color: var(--navy-900);
-      background-color: var(--surface); border: 1px solid var(--border);
-      padding: 3px 10px; border-radius: 999px;
-    }
+    .gallery-cap strong { display: block; font-size: 14.5px; font-weight: 700; }
+    .gallery-cap span { font-size: 12px; color: #5EEAD4; }
 
-    /* ================= 03. منهجية العمل التربوي (01 - 04) ================= */
-    .method-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-    .method-card {
-      background-color: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-top: 3px solid var(--turq-500);
-      border-radius: var(--radius-md);
-      padding: 26px 22px;
-      transition: transform 0.22s var(--ease), background-color 0.22s ease;
-    }
-    .method-card:hover { transform: translateY(-4px); background-color: rgba(255, 255, 255, 0.07); }
-    .method-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 28px; font-weight: 700; color: var(--turq-400); line-height: 1; margin-bottom: 14px; display: block;
-    }
-    .method-card h3 { font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
-    .method-card p { font-size: 14px; color: #CBD5E1; line-height: 1.75; }
+    /* معايير المؤسسة */
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .pillar-box { background-color: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-top: 3px solid var(--turq-500); border-radius: var(--radius-md); padding: 28px 26px; }
+    .pillar-num { font-size: 12px; font-weight: 700; color: #2DD4BF; letter-spacing: 0.8px; margin-bottom: 10px; display: block; }
+    .pillar-box h3 { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .pillar-box p { font-size: 14.5px; color: #CBD5E1; line-height: 1.75; }
 
-    /* ================= 04. من نحن ومعاييرنا ================= */
-    .about-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 36px; align-items: start; }
-    .about-profile {
-      background-color: var(--navy-900); color: var(--white);
-      border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-md);
-    }
-    .about-profile-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-    .about-logo {
-      width: 64px; height: 64px; border-radius: 16px; background: var(--white);
-      border: 2px solid var(--turq-500); padding: 5px; flex-shrink: 0; overflow: hidden;
-    }
-    .about-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
-    .about-profile-head h3 { font-size: 18.5px; font-weight: 700; }
-    .about-profile-head span { font-size: 12.5px; color: #5EEAD4; }
-    .about-profile p { font-size: 14.5px; color: #CBD5E1; margin-bottom: 20px; line-height: 1.8; }
-    .about-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .about-tag {
-      font-size: 12px; font-weight: 600; color: #E2E8F0;
-      background-color: rgba(20, 184, 166, 0.16); border: 1px solid rgba(45, 212, 191, 0.3);
-      padding: 4px 12px; border-radius: 999px;
-    }
+    /* التسجيل */
+    .admissions-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; align-items: start; }
+    .timeline { list-style: none; margin-top: 26px; display: flex; flex-direction: column; gap: 20px; }
+    .timeline li { display: flex; gap: 15px; align-items: flex-start; }
+    .timeline-dot { width: 32px; height: 32px; border-radius: 50%; background-color: var(--navy-900); color: var(--white); font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .timeline strong { display: block; font-size: 15.5px; color: var(--navy-900); margin-bottom: 2px; }
+    .timeline span { font-size: 14px; color: var(--ink-2); }
 
-    .values-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .value-card {
-      background-color: var(--white); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 22px;
-    }
-    .value-card h4 { font-size: 16px; font-weight: 700; color: var(--navy-900); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-    .value-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--turq-600); flex-shrink: 0; }
-    .value-card p { font-size: 14px; color: var(--ink-2); }
+    .form-panel { background-color: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-md); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13.5px; font-weight: 600; color: var(--navy-900); }
+    .field input, .field select, .field textarea { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border-2); border-radius: 9px; font-family: inherit; font-size: 14.5px; color: var(--ink); background-color: var(--white); }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--turq-600); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14); }
+    .form-result { display: none; margin-top: 16px; padding: 15px 18px; border-radius: 10px; background-color: var(--turq-50); border: 1px solid var(--turq-100); color: var(--turq-700); font-size: 14px; line-height: 1.75; }
+    .form-result.show { display: block; }
 
-    /* ================= 05. الدفع الإلكتروني (شام كاش) ================= */
-    .finance-card {
-      background-color: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md); overflow: hidden;
-      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    }
+    /* شام كاش */
+    .finance-card { background-color: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
     .finance-copy { padding: 38px; display: flex; flex-direction: column; justify-content: center; }
     .finance-steps { list-style: none; margin: 18px 0 22px; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; color: var(--ink-2); }
-    .finance-steps li::before { content: "✦"; color: var(--turq-600); margin-left: 10px; font-size: 12px; }
-    .account-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background-color: var(--surface); border: 1.5px solid var(--border-2);
-      border-radius: 10px; padding: 9px 12px; margin-bottom: 18px;
-    }
-    .account-bar code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13.5px; font-weight: 700; color: var(--navy-900);
-      direction: ltr; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; user-select: all;
-    }
-    .finance-qr {
-      background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 100%);
-      color: var(--white); padding: 36px 28px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    }
+    .finance-steps li::before { content: "•"; color: var(--turq-600); font-weight: 700; margin-left: 10px; }
+    .account-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background-color: var(--surface); border: 1.5px solid var(--border-2); border-radius: 10px; padding: 9px 12px; margin-bottom: 18px; }
+    .account-bar code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; font-weight: 700; color: var(--navy-900); direction: ltr; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; user-select: all; }
+    .finance-qr { background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 100%); color: var(--white); padding: 36px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
     .qr-frame { background-color: var(--white); padding: 14px; border-radius: 14px; margin-bottom: 14px; cursor: pointer; transition: transform 0.2s var(--ease); }
     .qr-frame:hover { transform: scale(1.03); }
     .qr-frame img { width: 196px; height: 196px; }
     .finance-qr span { font-size: 13px; color: #CBD5E1; }
 
-    /* ================= 06. القبول والتسجيل والتواصل ================= */
-    .contact-split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 36px; align-items: start; }
+    /* الموقع والتواصل */
+    .campus-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 30px; align-items: stretch; }
+    .map-shell { background-color: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+    .map-shell iframe { width: 100%; height: 320px; border: 0; flex: 1; }
+    .map-footer { padding: 16px 22px; background-color: var(--white); border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .map-footer strong { font-size: 15px; color: var(--navy-900); }
 
-    .contact-stack { display: flex; flex-direction: column; gap: 16px; }
-    .contact-card {
-      background-color: var(--white); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 18px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    a.contact-card:hover { border-color: var(--turq-600); transform: translateX(-3px); }
-    .contact-card small { display: block; font-size: 12px; color: var(--ink-3); }
-    .contact-card strong { display: block; font-size: 15.5px; font-weight: 700; color: var(--navy-900); }
-    .contact-pill { font-size: 12.5px; font-weight: 600; color: var(--turq-700); background: var(--turq-50); padding: 5px 12px; border-radius: 8px; }
+    .directory-card { background-color: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .dir-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--border); text-decoration: none; }
+    .dir-row:first-child { padding-top: 0; }
+    .dir-row:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .dir-row small { display: block; font-size: 12.5px; color: var(--ink-3); }
+    .dir-row strong { display: block; font-size: 16px; font-weight: 700; color: var(--navy-900); }
+    .dir-action { font-size: 13px; font-weight: 600; color: var(--turq-700); padding: 5px 12px; border-radius: 7px; background-color: var(--turq-50); }
     .ltr { direction: ltr; text-align: right; }
+    .dir-utils { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 16px; border-top: 1px solid var(--border); }
 
-    .map-shell {
-      background-color: var(--white); border: 1px solid var(--border);
-      border-radius: var(--radius-md); overflow: hidden;
-    }
-    .map-shell iframe { width: 100%; height: 220px; border: 0; display: block; }
-    .map-footer { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--border); }
-    .map-footer strong { font-size: 14px; color: var(--navy-900); }
-
-    .form-panel {
-      background-color: var(--white); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-md);
-    }
-    .form-panel h3 { font-size: 19px; font-weight: 700; color: var(--navy-900); margin-bottom: 4px; }
-    .form-panel .form-sub { font-size: 14px; color: var(--ink-3); margin-bottom: 22px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { font-size: 13.5px; font-weight: 600; color: var(--navy-900); }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border-2); border-radius: 9px;
-      font-family: inherit; font-size: 14.5px; color: var(--ink); background-color: var(--white);
-    }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none; border-color: var(--turq-600); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
-    }
-    .form-result { display: none; margin-top: 16px; padding: 15px 18px; border-radius: 10px; background-color: var(--turq-50); border: 1px solid var(--turq-100); color: var(--turq-700); font-size: 14px; line-height: 1.75; }
-    .form-result.show { display: block; }
-
-    /* ================= التذييل + العلامة المائية العريضة ================= */
-    .site-footer {
-      position: relative;
-      background-color: var(--navy-950);
-      color: #94A3B8;
-      padding: 64px 0 34px;
-      border-top: 3px solid var(--turq-500);
-      overflow: hidden;
-    }
-    .footer-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 38px; padding-bottom: 36px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    /* التذييل */
+    .site-footer { background-color: var(--navy-950); color: #94A3B8; padding: 60px 0 30px; border-top: 3px solid var(--turq-500); }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; padding-bottom: 34px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .footer-col h4 { color: var(--white); font-size: 15.5px; font-weight: 700; margin-bottom: 14px; }
     .footer-col p { font-size: 14px; line-height: 1.8; }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
     .footer-col a { color: #CBD5E1; text-decoration: none; font-size: 14px; }
-    .footer-col a:hover { color: var(--turq-400); }
-    .footer-watermark {
-      position: relative; z-index: 1;
-      text-align: center; font-size: clamp(3rem, 11vw, 7.5rem); font-weight: 700;
-      letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.035);
-      line-height: 1; margin: 20px 0 10px; user-select: none;
-    }
-    .footer-bottom { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: #64748B; }
+    .footer-col a:hover { color: #2DD4BF; }
+    .footer-bottom { padding-top: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: #64748B; }
 
-    /* ================= شريط التنقل السفلي للموبايل فقط (مثل موقع أيمن) ================= */
-    .mobile-dock {
-      display: none;
-      position: fixed; bottom: 0; right: 0; left: 0; z-index: 70;
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      box-shadow: 0 -6px 20px rgba(10, 25, 47, 0.07);
+    /* شريط تنقل سفلي للجوال */
+    .bottom-dock {
+      display: none; position: fixed; inset: auto 0 0 0; z-index: 70;
+      background: rgba(10, 25, 47, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      grid-template-columns: repeat(4, 1fr);
     }
-    .dock-btn {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      text-decoration: none; background: transparent; border: none; font-family: inherit;
-      color: var(--ink-2); font-size: 11px; font-weight: 600; padding: 4px 2px; cursor: pointer;
+    @media (max-width: 860px) { .bottom-dock { display: grid; } }
+    .bottom-dock a, .bottom-dock button {
+      background: transparent; border: none; color: #E2E8F0; text-decoration: none;
+      font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 10px 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
     }
-    .dock-btn svg { width: 19px; height: 19px; color: var(--navy-900); }
-    .dock-btn.wa svg { color: var(--whatsapp); }
+    .bottom-dock a.wa-dock { color: #2DD4BF; }
 
-    /* نافذة تكبير QR والتنبيه */
+    /* النوافذ والتنبيه */
     .modal { position: fixed; inset: 0; background-color: rgba(6, 16, 31, 0.82); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
     .modal.open { display: flex; }
-    .modal-dialog { background: var(--white); border-radius: 16px; padding: 26px; max-width: 360px; width: 100%; text-align: center; box-shadow: var(--shadow-lg); }
-    .modal-dialog h3 { font-size: 16px; color: var(--navy-900); margin-bottom: 16px; }
-    .modal-dialog img { width: 240px; height: 240px; margin: 0 auto 18px; }
+    .modal-dialog { background: var(--white); border-radius: 14px; padding: 24px; max-width: 560px; width: 100%; text-align: center; box-shadow: var(--shadow-lg); }
+    .modal-dialog h3 { font-size: 16px; color: var(--navy-900); margin-bottom: 14px; }
+    .modal-dialog img { max-height: 360px; width: auto; margin: 0 auto 16px; border-radius: 10px; }
 
-    .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background-color: var(--navy-900); color: var(--white); padding: 11px 22px; border-radius: 10px; font-size: 13.5px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 120; white-space: nowrap; box-shadow: var(--shadow-lg); }
+    .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); background-color: var(--navy-900); color: var(--white); padding: 11px 22px; border-radius: 8px; font-size: 13.5px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 120; white-space: nowrap; box-shadow: var(--shadow-lg); }
+    @media (min-width: 861px) { .toast { bottom: 24px; } }
     .toast.show { opacity: 1; }
 
-    /* ================= التجاوب ================= */
-    @media (max-width: 1040px) {
-      .hero-grid, .about-grid, .finance-card, .contact-split, .footer-grid { grid-template-columns: 1fr; }
-      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 1020px) {
+      .hero-grid, .gallery-grid, .pillars-grid, .admissions-grid, .finance-card, .campus-grid, .footer-grid { grid-template-columns: 1fr; }
       .stage-nav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .prospectus-shell { grid-template-columns: 1fr; }
       .grade-sidebar { border-left: none; border-bottom: 1px solid var(--border); padding: 16px 20px; }
@@ -619,35 +485,48 @@
       .grade-menu-arrow { display: none; }
     }
 
-    @media (max-width: 820px) {
-      .nav-links, .nav-actions .btn { display: none; }
+    @media (max-width: 860px) {
+      .topbar, .nav-links, .nav-actions .btn { display: none; }
       .menu-toggle { display: inline-flex; }
-      .mobile-dock { display: grid; }
-      .site-footer { padding-bottom: 92px; }
+      .trust-bar { grid-template-columns: repeat(2, 1fr); }
+      .trust-cell { border-bottom: 1px solid var(--border); }
     }
 
     @media (max-width: 640px) {
       .container { padding: 0 18px; }
-      .hero { padding: 48px 0 60px; }
+      .hero { padding: 54px 0 92px; }
       .hero-actions .btn, .prospectus-actions .btn { width: 100%; }
-      .section { padding: 58px 0; }
+      .trust-bar { grid-template-columns: 1fr; }
+      .trust-cell { border-left: none; padding: 16px 20px; }
+      .section { padding: 56px 0; }
       .stage-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .services-grid, .method-grid, .values-grid, .details-grid, .form-grid { grid-template-columns: 1fr; }
       .prospectus-body, .form-panel, .finance-copy { padding: 22px 18px; }
+      .details-grid, .form-grid, .dir-utils { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- شريط الإعلان العاجل (يظهر تلقائياً عند وجود نص في جدول Google Sheets) -->
+  <div class="topbar">
+    <div class="container topbar-row">
+      <div class="topbar-group">
+        <span class="topbar-item" id="topbarAddress">مارع – مقابل حديقة الخطيب</span>
+        <span class="topbar-item" id="topbarHours">السبت – الخميس | صباحي ومسائي</span>
+      </div>
+      <div class="topbar-group">
+        <a class="topbar-item ltr" id="topbarPhone" href="tel:0980298183">0980298183</a>
+        <a class="topbar-item" href="#payment">شام كاش</a>
+      </div>
+    </div>
+  </div>
+
   <div class="announcement-strip" id="announcementStrip"></div>
 
-  <!-- الشريط العلوي -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-row">
       <a class="brand" href="#home">
         <span class="brand-crest" id="brandCrest">
-          <img id="headerLogoImg" src="https://drive.google.com/thumbnail?id=1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24&sz=w1000" alt="شعار مؤسسة مرمرة التعليمية">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
         </span>
         <span class="brand-text">
           <strong id="headerOrgName">مؤسسة مرمرة التعليمية</strong>
@@ -656,16 +535,16 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#academics">الدليل الأكاديمي</a></li>
-        <li><a href="#programs">برامجنا</a></li>
-        <li><a href="#methodology">منهجيتنا</a></li>
-        <li><a href="#about">من نحن</a></li>
-        <li><a href="#payment">شام كاش</a></li>
-        <li><a href="#contact">التسجيل والتواصل</a></li>
+        <li><a href="#academics">01. الدليل</a></li>
+        <li><a href="#gallery">02. المعرض</a></li>
+        <li><a href="#pillars">03. المعايير</a></li>
+        <li><a href="#admissions">04. التسجيل</a></li>
+        <li><a href="#payment">05. شام كاش</a></li>
+        <li><a href="#campus">06. التواصل</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a class="btn btn-navy" href="#contact">ابدأ التسجيل</a>
+        <a class="btn btn-navy" href="#admissions">تقديم طلب تسجيل</a>
         <button class="menu-toggle" type="button" aria-label="القائمة" onclick="toggleMobileMenu()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
         </button>
@@ -674,150 +553,98 @@
 
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="قائمة الجوال">
       <ul>
-        <li><a href="#academics" onclick="closeMobileMenu()">01 · الدليل الأكاديمي والصفوف</a></li>
-        <li><a href="#programs" onclick="closeMobileMenu()">02 · البرامج والخدمات</a></li>
-        <li><a href="#methodology" onclick="closeMobileMenu()">03 · منهجية التعليم</a></li>
-        <li><a href="#about" onclick="closeMobileMenu()">04 · من نحن</a></li>
-        <li><a href="#payment" onclick="closeMobileMenu()">05 · الدفع عبر شام كاش</a></li>
-        <li><a href="#contact" onclick="closeMobileMenu()">06 · التسجيل والتواصل</a></li>
+        <li><a href="#academics" onclick="closeMobileMenu()">01. الدليل الأكاديمي والصفوف</a></li>
+        <li><a href="#gallery" onclick="closeMobileMenu()">02. معرض حياة المدرسة</a></li>
+        <li><a href="#pillars" onclick="closeMobileMenu()">03. معايير المؤسسة</a></li>
+        <li><a href="#admissions" onclick="closeMobileMenu()">04. القبول والتسجيل المبدئي</a></li>
+        <li><a href="#payment" onclick="closeMobileMenu()">05. الدفع الإلكتروني (شام كاش)</a></li>
+        <li><a href="#campus" onclick="closeMobileMenu()">06. الموقع والتواصل</a></li>
       </ul>
-      <a class="btn btn-navy" href="#contact" onclick="closeMobileMenu()" style="width:100%;">ابدأ التسجيل الآن</a>
+      <a class="btn btn-navy" href="#admissions" onclick="closeMobileMenu()" style="width:100%;">تقديم طلب تسجيل</a>
     </nav>
   </header>
 
-  <!-- القسم الرئيسي -->
+  <!-- الواجهة الرئيسية المتحركة -->
   <section class="hero" id="home">
+    <div class="hero-slides" id="heroSlides"></div>
+    <div class="hero-scrim"></div>
+
     <div class="container hero-grid">
       <div>
-        <div class="status-chip">
-          <span class="status-dot"></span>
-          <span>التسجيل مفتوح للعام الدراسي · 2026–2027</span>
-        </div>
-
-        <h1>
-          مؤسسة تعليمية <span class="word-rotator" id="rotatingWord">تؤسّس</span><br>
-          جيل المستقبل من الروضة للبكالوريا
-        </h1>
-
+        <span class="hero-kicker">العام الدراسي 2026 – 2027م</span>
+        <h1>مسار تعليمي متكامل من <span>الروضة</span> وحتى <span>البكالوريا</span></h1>
         <p class="hero-lead">
-          في <strong id="heroOrgInline" style="color:#FFFFFF;">مؤسسة مرمرة التعليمية</strong> نجمع بين المنهج الأكاديمي المنضبط، المتابعة التربوية الدقيقة، والوضوح الكامل مع أولياء الأمور في تفاصيل كل مرحلة وصف وشعبة.
+          في <strong id="heroOrgInline" style="color:#FFFFFF;">مؤسسة مرمرة التعليمية</strong> نجمع بين المنهج الأكاديمي المنضبط، الكادر التدريسي المختص، والشفافية الكاملة مع أولياء الأمور في تفاصيل كل مرحلة وصف.
         </p>
-
         <div class="hero-actions">
-          <a class="btn btn-turq" href="#academics">استكشف تفاصيل الصفوف</a>
-          <a class="btn btn-outline-light" href="#contact">طلب تسجيل مبدئي</a>
+          <a class="btn btn-turq" href="#academics">استعراض تفاصيل الصفوف</a>
+          <a class="btn btn-outline-light" href="#admissions">حجز مقعد للعام الجديد</a>
           <a class="btn btn-outline-light" id="heroWaLink" href="https://wa.me/905526999650" target="_blank" rel="noopener">واتساب الإدارة</a>
         </div>
-
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <strong>4<span>+</span></strong>
-            <small>مراحل تعليمية متكاملة</small>
-          </div>
-          <div class="hero-stat">
-            <strong>15</strong>
-            <small>صفاً وفئة دراسية</small>
-          </div>
-          <div class="hero-stat">
-            <strong>فوجان</strong>
-            <small>دوام صباحي ومسائي</small>
-          </div>
-        </div>
+        <div class="slide-controls" id="slideControls"></div>
       </div>
 
-      <!-- نموذج الهاتف التفاعلي للبوابة الرقمية -->
-      <div class="mockup-stage">
-        <div class="phone-frame">
-          <div class="phone-screen">
-            <div class="phone-status">
-              <span>بوابة مرمرة الرقمية</span>
-              <span>2026–2027</span>
-            </div>
-
-            <div class="phone-brand-card">
-              <div class="phone-brand-logo">
-                <img id="phoneLogoImg" src="https://drive.google.com/thumbnail?id=1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24&sz=w1000" alt="شعار مرمرة">
-              </div>
-              <div>
-                <strong id="phoneOrgName">مؤسسة مرمرة التعليمية</strong>
-                <span id="phoneAddress">مارع – مقابل حديقة الخطيب</span>
-              </div>
-            </div>
-
-            <div class="phone-tiles">
-              <button class="phone-tile" type="button" onclick="quickOpenStage('رياض الأطفال')">
-                <b>رياض الأطفال</b>
-                <small>3 فئات عمرية</small>
-              </button>
-              <button class="phone-tile" type="button" onclick="quickOpenStage('المرحلة الابتدائية')">
-                <b>الابتدائية</b>
-                <small>الصفوف 1 – 6</small>
-              </button>
-              <button class="phone-tile" type="button" onclick="quickOpenStage('المرحلة الإعدادية')">
-                <b>الإعدادية</b>
-                <small>الصفوف 7 – 9</small>
-              </button>
-              <button class="phone-tile" type="button" onclick="quickOpenStage('المرحلة الثانوية')">
-                <b>الثانوية</b>
-                <small>العاشر – البكالوريا</small>
-              </button>
-              <button class="phone-tile" type="button" onclick="quickOpenStage('دورات التقوية واللغات')">
-                <b>التقوية واللغات</b>
-                <small>تاسع · بكالوريا · لغات</small>
-              </button>
-              <button class="phone-tile" type="button" onclick="document.getElementById('payment').scrollIntoView({behavior:'smooth'})">
-                <b>شام كاش</b>
-                <small>دفع إلكتروني معتمد</small>
-              </button>
-            </div>
-
-            <div class="phone-bottom-bar">
-              <span>تحديث حي من جدول الإدارة</span>
-              <a href="#contact">سجّل الآن ←</a>
-            </div>
+      <aside class="hero-card">
+        <div class="hero-card-head">
+          <div class="hero-card-logo" id="heroCardLogo">
+            <span style="color:#0A192F;font-weight:700;">M</span>
+          </div>
+          <div>
+            <div class="hero-card-title">بطاقة المؤسسة الرسمية</div>
+            <div class="hero-card-sub" id="heroCardSub">مارع – مقابل حديقة الخطيب</div>
           </div>
         </div>
-      </div>
+        <ul class="hero-meta-list">
+          <li><span>الموقع</span><strong id="heroCardAddress">مارع – مقابل حديقة الخطيب</strong></li>
+          <li><span>أيام الدوام</span><strong id="heroCardWorkDays">السبت – الخميس</strong></li>
+          <li><span>الأفواج</span><strong>فوج صباحي وفوج مسائي</strong></li>
+          <li><span>الهاتف المباشر</span><strong class="ltr" id="heroCardPhone">0980298183</strong></li>
+          <li><span>الدفع الإلكتروني</span><strong>شام كاش معتمد</strong></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
-  <!-- الشريط المتحرك (Marquee) -->
-  <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-group">
-        <span class="marquee-item">رياض الأطفال (3 فئات)</span>
-        <span class="marquee-item">المرحلة الابتدائية (1 – 6)</span>
-        <span class="marquee-item">المرحلة الإعدادية (7 – 9)</span>
-        <span class="marquee-item">المرحلة الثانوية (العاشر – البكالوريا)</span>
-        <span class="marquee-item">دورات تقوية الشهادتين</span>
-        <span class="marquee-item">تعليم اللغات</span>
-        <span class="marquee-item">فوج صباحي ومسائي</span>
-        <span class="marquee-item">مارع – مقابل حديقة الخطيب</span>
-      </div>
-      <div class="marquee-group">
-        <span class="marquee-item">رياض الأطفال (3 فئات)</span>
-        <span class="marquee-item">المرحلة الابتدائية (1 – 6)</span>
-        <span class="marquee-item">المرحلة الإعدادية (7 – 9)</span>
-        <span class="marquee-item">المرحلة الثانوية (العاشر – البكالوريا)</span>
-        <span class="marquee-item">دورات تقوية الشهادتين</span>
-        <span class="marquee-item">تعليم اللغات</span>
-        <span class="marquee-item">فوج صباحي ومسائي</span>
-        <span class="marquee-item">مارع – مقابل حديقة الخطيب</span>
+  <!-- شريط الإحصاءات العائم -->
+  <div class="trust-bar-wrap">
+    <div class="container">
+      <div class="trust-bar" id="trustBar">
+        <div class="trust-cell"><strong data-count="4">0</strong><span>مراحل تعليمية متكاملة</span></div>
+        <div class="trust-cell"><strong data-count="15">0</strong><span>صفاً وفئة دراسية منظّمة</span></div>
+        <div class="trust-cell"><strong data-count="2">0</strong><span>فوج صباحي ومسائي</span></div>
+        <div class="trust-cell"><strong data-count="3">0</strong><span>برامج تقوية ولغات</span></div>
       </div>
     </div>
   </div>
 
+  <!-- شريط كلمات متحرك -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><i></i>رياض الأطفال (3 فئات)</span>
+      <span class="marquee-item"><i></i>المرحلة الابتدائية (1 – 6)</span>
+      <span class="marquee-item"><i></i>المرحلة الإعدادية (7 – 9)</span>
+      <span class="marquee-item"><i></i>المرحلة الثانوية (10 – بكالوريا)</span>
+      <span class="marquee-item"><i></i>دورات تقوية الشهادتين</span>
+      <span class="marquee-item"><i></i>تعليم اللغات</span>
+      <span class="marquee-item"><i></i>مارع – مقابل حديقة الخطيب</span>
+      <span class="marquee-item"><i></i>رياض الأطفال (3 فئات)</span>
+      <span class="marquee-item"><i></i>المرحلة الابتدائية (1 – 6)</span>
+      <span class="marquee-item"><i></i>المرحلة الإعدادية (7 – 9)</span>
+      <span class="marquee-item"><i></i>المرحلة الثانوية (10 – بكالوريا)</span>
+      <span class="marquee-item"><i></i>دورات تقوية الشهادتين</span>
+      <span class="marquee-item"><i></i>تعليم اللغات</span>
+      <span class="marquee-item"><i></i>مارع – مقابل حديقة الخطيب</span>
+    </div>
+  </div>
+
   <main>
-    <!-- 01. الدليل الأكاديمي التفاعلي المربوط بـ Google Sheets -->
+    <!-- 01. الدليل الأكاديمي التفاعلي -->
     <section class="section" id="academics">
       <div class="container">
-        <div class="sec-head reveal">
-          <div class="sec-eyebrow">
-            <span class="sec-num">01</span>
-            <span class="sec-kicker">الدليل الأكاديمي الشامل</span>
-          </div>
-          <h2>كل تفاصيل صفّ ابنك في نقرتين</h2>
-          <p>اختر المرحلة ثم الصف للاطلاع مباشرة على المواليد المعتمدة، المواد، أوقات الفوجين الصباحي والمسائي، الأقساط، والأوراق المطلوبة.</p>
+        <div class="section-head reveal">
+          <div class="section-num"><span>01</span> الدليل الأكاديمي الشامل</div>
+          <h2>تفاصيل المراحل الدراسية والصفوف والبرامج</h2>
+          <p>اختر المرحلة ثم الصف المطلوب للاطلاع على جدول المواليد المعتمد، المواد الدراسية، أوقات الفوجين الصباحي والمسائي، الأقساط، والأوراق المطلوبة.</p>
         </div>
 
         <div class="stage-nav-grid reveal" id="stageNavGrid" role="tablist"></div>
@@ -832,310 +659,179 @@
       </div>
     </section>
 
-    <!-- 02. برامجنا وخدماتنا التعليمية -->
-    <section class="section section-surface" id="programs">
+    <!-- 02. معرض حياة المدرسة -->
+    <section class="section section-surface" id="gallery">
       <div class="container">
-        <div class="sec-head reveal">
-          <div class="sec-eyebrow">
-            <span class="sec-num">02</span>
-            <span class="sec-kicker">برامجنا التعليمية</span>
-          </div>
-          <h2>ماذا نقدّم لأبنائكم؟</h2>
-          <p>منظومة تعليمية متدرّجة تغطّي جميع المراحل النظامية والبرامج التخصصية المساندة تحت إشراف كادر مختص.</p>
+        <div class="section-head reveal">
+          <div class="section-num"><span>02</span> البيئة التعليمية</div>
+          <h2>لمحات من حياة المدرسة وبرامجها</h2>
+          <p>اضغط على أي صورة لعرضها مكبّرة — ويمكنك استبدال هذه الصور بصور مؤسستك الحقيقية في أي وقت.</p>
+        </div>
+        <div class="gallery-grid reveal" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 03. معايير المؤسسة -->
+    <section class="section section-navy" id="pillars">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-num"><span>03</span> الهوية التربوية</div>
+          <h2>منظومة عمل مؤسسية تضع الطالب أولاً</h2>
+          <p>نعتمد معايير واضحة في التدريس والمتابعة والتواصل مع الأسر لضمان أعلى مستويات التحصيل والانضباط.</p>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card reveal">
-            <div>
-              <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg></div>
-              <h3>رياض الأطفال (الروضة)</h3>
-              <p>تأسيس تربوي ولغوي وحسي في بيئة آمنة ومحببة تُعدّ الطفل نفسياً ومعرفياً لدخول المدرسة بثقة.</p>
-            </div>
-            <div class="tag-row"><span class="tag-pill">فئة أولى</span><span class="tag-pill">فئة ثانية</span><span class="tag-pill">فئة ثالثة</span></div>
+        <div class="pillars-grid">
+          <article class="pillar-box reveal">
+            <span class="pillar-num">01 / المنهج والتأسيس</span>
+            <h3>تدرّج أكاديمي مترابط</h3>
+            <p>مسار متكامل يبدأ بتأسيس الطفل تربوياً في فئات الروضة الثلاث، ويبني مهاراته العلمية حتى اجتياز الشهادتين الإعدادية والثانوية بتفوق.</p>
           </article>
-
-          <article class="service-card reveal">
-            <div>
-              <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-              <h3>المرحلة الابتدائية</h3>
-              <p>بناء أساس متين في القراءة والكتابة والرياضيات والعلوم مع متابعة يومية للواجبات وتقويم مستمر.</p>
-            </div>
-            <div class="tag-row"><span class="tag-pill">الصفوف 1 – 6</span><span class="tag-pill">تأسيس شامل</span><span class="tag-pill">فوجان</span></div>
+          <article class="pillar-box reveal">
+            <span class="pillar-num">02 / التقييم المستمر</span>
+            <h3>قياس دوري وتحليل للمستوى</h3>
+            <p>اختبارات ومذاكرات منتظمة، إلى جانب سبر وزاري مخصّص لصفوف الشهادتين لمعالجة نقاط الضعف وتعزيز الثقة قبل الامتحانات الرسمية.</p>
           </article>
-
-          <article class="service-card reveal">
-            <div>
-              <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-              <h3>المرحلة الإعدادية</h3>
-              <p>تعميق الفهم المنهجي في الرياضيات والفيزياء والكيمياء واللغات، وإعداد مكثف لشهادة التعليم الأساسي.</p>
-            </div>
-            <div class="tag-row"><span class="tag-pill">السابع</span><span class="tag-pill">الثامن</span><span class="tag-pill">الشهادة الإعدادية</span></div>
-          </article>
-
-          <article class="service-card reveal">
-            <div>
-              <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-              <h3>المرحلة الثانوية</h3>
-              <p>إعداد أكاديمي رفيع المستوى، اختبارات تحاكي النماذج الوزارية، ومتابعة فردية حتى يوم الامتحان.</p>
-            </div>
-            <div class="tag-row"><span class="tag-pill">العاشر</span><span class="tag-pill">الحادي عشر</span><span class="tag-pill">البكالوريا</span></div>
-          </article>
-
-          <article class="service-card reveal">
-            <div>
-              <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-              <h3>دورات تقوية الشهادتين</h3>
-              <p>معسكرات مراجعة، حل دورات ونماذج وزارية، ومعالجة دقيقة لنقاط الضعف لطلاب التاسع والبكالوريا.</p>
-            </div>
-            <div class="tag-row"><span class="tag-pill">تقوية التاسع</span><span class="tag-pill">تقوية البكالوريا</span><span class="tag-pill">سبر دوري</span></div>
-          </article>
-
-          <article class="service-card reveal">
-            <div>
-              <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-              <h3>تعليم اللغات</h3>
-              <p>برامج عملية لتطوير مهارات المحادثة والقواعد والكتابة بإشراف مدرسين مختصين لجميع المستويات.</p>
-            </div>
-            <div class="tag-row"><span class="tag-pill">محادثة</span><span class="tag-pill">قواعد</span><span class="tag-pill">مستويات متدرّجة</span></div>
+          <article class="pillar-box reveal">
+            <span class="pillar-num">03 / الشراكة مع الأسرة</span>
+            <h3>شفافية وتواصل مباشر</h3>
+            <p>قنوات واضحة لمتابعة الحضور والمستوى الدراسي، ونظام إداري ومالي موثّق يتيح لأولياء الأمور إنجاز التسجيل والدفع بيسر وأمان.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 03. منهجية التعليم والمتابعة (01 - 04) -->
-    <section class="section section-navy" id="methodology">
-      <div class="container">
-        <div class="sec-head reveal">
-          <div class="sec-eyebrow">
-            <span class="sec-num">03</span>
-            <span class="sec-kicker">منهجية العمل</span>
-          </div>
-          <h2>من أول يوم تسجيل حتى التفوّق</h2>
-          <p>نعمل بنظام واضح ومراحل مدروسة يتابع من خلالها ولي الأمر تقدّم ابنه خطوة بخطوة.</p>
+    <!-- 04. القبول والتسجيل المبدئي -->
+    <section class="section" id="admissions">
+      <div class="container admissions-grid">
+        <div class="reveal">
+          <div class="section-num"><span>04</span> القبول وشؤون الطلاب</div>
+          <h2 style="font-size:clamp(1.6rem,2.7vw,2.15rem);color:var(--navy-900);line-height:1.3;margin-bottom:12px;">تقديم طلب تسجيل مبدئي</h2>
+          <p style="font-size:15.5px;color:var(--ink-2);">
+            تُحفظ طلبات التسجيل مباشرة في سجل الإدارة المعتمد، وسيتواصل معكم قسم شؤون الطلاب لتحديد موعد تثبيت القيد واستلام الوثائق.
+          </p>
+
+          <ol class="timeline">
+            <li><span class="timeline-dot">1</span><div><strong>تحديد المرحلة والصف</strong><span>اختر المرحلة الدراسية وسيظهر لك الصف أو الفئة المناسبة تلقائياً.</span></div></li>
+            <li><span class="timeline-dot">2</span><div><strong>حفظ الطلب في سجلات المؤسسة</strong><span>فور الضغط على الإرسال يُوثَّق الطلب بتاريخه لدى إدارة شؤون الطلاب.</span></div></li>
+            <li><span class="timeline-dot">3</span><div><strong>التأكيد السريع عبر واتساب</strong><span>يمكنك إرسال نسخة ملخصة من الطلب على واتساب الإدارة للاستفسار الفوري.</span></div></li>
+          </ol>
         </div>
 
-        <div class="method-grid">
-          <article class="method-card reveal">
-            <span class="method-num">01</span>
-            <h3>القبول وتحديد المستوى</h3>
-            <p>مراجعة شروط المواليد والوثائق، وتوجيه الطالب للفئة أو الشعبة والفوج الأنسب لمستواه.</p>
-          </article>
-          <article class="method-card reveal">
-            <span class="method-num">02</span>
-            <h3>التدريس والمتابعة اليومية</h3>
-            <p>تطبيق المنهاج المعتمد بشرح مبسّط ومنضبط مع متابعة الواجبات والانضباط الصفي.</p>
-          </article>
-          <article class="method-card reveal">
-            <span class="method-num">03</span>
-            <h3>السبر والاختبارات الدورية</h3>
-            <p>مذاكرات منتظمة وسبر تحضيري لصفوف الشهادتين لرصد أي ثغرة تعليمية ومعالجتها فوراً.</p>
-          </article>
-          <article class="method-card reveal">
-            <span class="method-num">04</span>
-            <h3>الشراكة مع ولي الأمر</h3>
-            <p>تواصل مباشر ومستمر حول الحضور والنتائج والجلاء المدرسي لضمان أفضل تحصيل علمي.</p>
-          </article>
+        <div class="form-panel reveal">
+          <form id="regForm" onsubmit="handleRegistration(event)">
+            <div class="form-grid">
+              <div class="field"><label for="studentName">اسم الطالب الثلاثي</label><input type="text" id="studentName" required placeholder="الاسم الكامل للطالب"></div>
+              <div class="field"><label for="guardianName">اسم ولي الأمر</label><input type="text" id="guardianName" required placeholder="اسم الأب أو ولي الأمر"></div>
+              <div class="field"><label for="stageSelect">المرحلة أو البرنامج</label><select id="stageSelect" required onchange="syncFormGrades()"></select></div>
+              <div class="field"><label for="gradeSelect">الصف / الفئة</label><select id="gradeSelect" required></select></div>
+              <div class="field"><label for="shiftSelect">الفوج المفضّل</label><select id="shiftSelect"><option value="فوج صباحي">فوج صباحي</option><option value="فوج مسائي">فوج مسائي</option><option value="حسب التوفر">حسب التوفر</option></select></div>
+              <div class="field"><label for="phoneInput">رقم الهاتف / واتساب</label><input type="tel" id="phoneInput" required placeholder="09xxxxxxxx" dir="ltr"></div>
+              <div class="field full"><label for="notesInput">ملاحظات إضافية (اختياري)</label><textarea id="notesInput" rows="2" placeholder="سنة ميلاد الطالب، فرع البكالوريا، أو أي استفسار..."></textarea></div>
+              <div class="field full"><button class="btn btn-navy" id="submitBtn" type="submit" style="width:100%;padding:13px;">تأكيد وإرسال طلب التسجيل</button></div>
+            </div>
+          </form>
+          <div class="form-result" id="formResult"></div>
         </div>
       </div>
     </section>
 
-    <!-- 04. من نحن ومعاييرنا -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="sec-head reveal">
-          <div class="sec-eyebrow">
-            <span class="sec-num">04</span>
-            <span class="sec-kicker">من نحن</span>
-          </div>
-          <h2>التربية والعلم في بيئة واحدة</h2>
-          <p>نؤمن أن النجاح الحقيقي يجمع بين قوة المنهج العلمي، والبيئة التربوية الهادئة، والثقة المتبادلة مع الأهل.</p>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-profile reveal">
-            <div class="about-profile-head">
-              <div class="about-logo">
-                <img id="aboutLogoImg" src="https://drive.google.com/thumbnail?id=1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24&sz=w1000" alt="شعار مؤسسة مرمرة التعليمية">
-              </div>
-              <div>
-                <h3 id="aboutOrgName">مؤسسة مرمرة التعليمية</h3>
-                <span id="aboutAddress">مارع – مقابل حديقة الخطيب</span>
-              </div>
-            </div>
-            <p>
-              صرح تعليمي في مدينة مارع يقدّم التعليم النظامي الكامل من فئات الروضة الثلاث وحتى الشهادة الثانوية (البكالوريا)، إلى جانب دورات التقوية وتعليم اللغات، ضمن فوجين صباحي ومسائي منظّمين بعناية.
-            </p>
-            <div class="about-tags">
-              <span class="about-tag">الروضة – البكالوريا</span>
-              <span class="about-tag">فوج صباحي ومسائي</span>
-              <span class="about-tag">شُعب منظّمة</span>
-              <span class="about-tag">متابعة دورية</span>
-            </div>
-          </div>
-
-          <div class="values-grid reveal">
-            <div class="value-card">
-              <h4><span class="value-dot"></span>كادر تدريسي مختص</h4>
-              <p>معلمون وأساتذة أصحاب خبرة في كل مرحلة دراسية ومواد الشهادتين.</p>
-            </div>
-            <div class="value-card">
-              <h4><span class="value-dot"></span>بيئة تعليمية منضبطة</h4>
-              <p>قاعات منظّمة وتقسيم متوازن للشعب يضمن تركيز الطالب واستيعابه.</p>
-            </div>
-            <div class="value-card">
-              <h4><span class="value-dot"></span>شفافية كاملة للأهل</h4>
-              <p>توضيح كافة التفاصيل من مواليد القبول حتى الأقساط والدوام في مكان واحد.</p>
-            </div>
-            <div class="value-card">
-              <h4><span class="value-dot"></span>خدمات رقمية ميسّرة</h4>
-              <p>تسجيل مبدئي إلكتروني، ودفع موثّق عبر شام كاش، وتواصل مباشر على واتساب.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05. الدفع الإلكتروني (شام كاش) -->
+    <!-- 05. بوابة الدفع شام كاش -->
     <section class="section section-surface" id="payment">
       <div class="container">
-        <div class="sec-head reveal">
-          <div class="sec-eyebrow">
-            <span class="sec-num">05</span>
-            <span class="sec-kicker">الخدمات المالية</span>
-          </div>
-          <h2>تسديد الأقساط عبر شام كاش</h2>
-          <p>تحويل سريع وموثّق للأقساط المدرسية ورسوم الدورات مباشرة إلى حساب المؤسسة الرسمي.</p>
-        </div>
-
         <div class="finance-card reveal">
           <div class="finance-copy">
-            <h3 style="font-size:20px;color:var(--navy-900);margin-bottom:6px;">خطوات التحويل وتثبيت الدفعة</h3>
+            <div class="section-num"><span>05</span> الخدمات المالية المعتمدة</div>
+            <h2 style="font-size:clamp(1.5rem,2.4vw,2rem);color:var(--navy-900);margin-bottom:8px;">تسديد الأقساط عبر شام كاش</h2>
+            <p style="font-size:15px;color:var(--ink-2);">أتمم تحويل الأقساط المدرسية ورسوم الدورات مباشرة إلى الحساب الرسمي للمؤسسة بخطوات بسيطة وموثّقة:</p>
             <ul class="finance-steps">
-              <li>امسح رمز الاستجابة السريعة (QR) عبر تطبيق شام كاش أو انسخ رمز الحساب المعتمد أدناه.</li>
-              <li>أتمم عملية التحويل بالمبلغ المحدّد لقسط الطالب أو الدورة.</li>
-              <li>أرسل صورة الإيصال مع اسم الطالب وصفّه على واتساب الإدارة لتأكيد القيد فوراً.</li>
+              <li>امسح رمز الاستجابة السريعة (QR) أو انسخ رمز الحساب المعتمد أدناه.</li>
+              <li>أكمل التحويل عبر تطبيق شام كاش بالمبلغ المحدّد.</li>
+              <li>أرسل صورة الإيصال مع اسم الطالب وصفّه إلى واتساب الإدارة لتثبيت الدفعة فوراً.</li>
             </ul>
-
             <div class="account-bar">
               <code id="shamCodeText">014e4fd42f8001b28b3286c7621b1508</code>
               <button class="btn btn-navy" type="button" onclick="copyShamCode()" style="padding:8px 16px;font-size:13px;">نسخ الرمز</button>
             </div>
-
-            <div>
-              <a class="btn btn-turq" id="receiptWaLink" href="#" target="_blank" rel="noopener">إرسال إيصال التحويل عبر واتساب</a>
-            </div>
+            <div><a class="btn btn-turq" id="receiptWaLink" href="#" target="_blank" rel="noopener">إرسال إيصال التحويل عبر واتساب</a></div>
           </div>
-
           <div class="finance-qr">
-            <div class="qr-frame" onclick="openQrModal()" title="اضغط للتكبير">
-              <img id="shamQrImg" alt="باركود شام كاش الرسمي">
-            </div>
+            <div class="qr-frame" onclick="openQrModal()" title="اضغط لتكبير الباركود"><img id="shamQrImg" alt="باركود شام كاش الرسمي"></div>
             <span>اضغط على الباركود لتكبيره بملء الشاشة</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 06. القبول والتسجيل والتواصل -->
-    <section class="section" id="contact">
+    <!-- 06. الموقع والتواصل -->
+    <section class="section" id="campus">
       <div class="container">
-        <div class="sec-head reveal">
-          <div class="sec-eyebrow">
-            <span class="sec-num">06</span>
-            <span class="sec-kicker">التسجيل والتواصل</span>
-          </div>
-          <h2>سجّل طلبك أو تواصل معنا مباشرة</h2>
-          <p>أرسل طلب التسجيل المبدئي ليُحفظ فوراً في سجل الإدارة، أو تفضل بزيارتنا في مقر المؤسسة.</p>
+        <div class="section-head reveal">
+          <div class="section-num"><span>06</span> المقر والتواصل الرسمي</div>
+          <h2>زيارتنا في مقر المؤسسة أو التواصل المباشر</h2>
+          <p id="campusSubtitle">مارع – مقابل حديقة الخطيب. يسعدنا استقبال أولياء الأمور خلال أوقات الدوام الرسمي.</p>
         </div>
 
-        <div class="contact-split">
-          <div class="contact-stack reveal">
-            <a class="contact-card" id="waContactLink" href="https://wa.me/905526999650" target="_blank" rel="noopener">
-              <div><small>واتساب الإدارة والتسجيل</small><strong class="ltr" id="waDisplayText">00905526999650</strong></div>
-              <span class="contact-pill">مراسلة</span>
-            </a>
-
-            <a class="contact-card" id="phoneContactLink" href="tel:0980298183">
-              <div><small>الهاتف المباشر</small><strong class="ltr" id="phoneDisplayText">0980298183</strong></div>
-              <span class="contact-pill" style="background:var(--surface);color:var(--navy-900);">اتصال</span>
-            </a>
-
-            <div class="contact-card">
-              <div><small>أيام الدوام الرسمي</small><strong id="workDaysText">السبت – الخميس | صباحي ومسائي</strong></div>
-            </div>
-
-            <div class="map-shell">
-              <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%D9%85%D8%A7%D8%B1%D8%B9%20%D8%AD%D8%AF%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AE%D8%B7%D9%8A%D8%A8&t=&z=16&ie=UTF8&iwloc=&output=embed" title="موقع مؤسسة مرمرة التعليمية على خرائط جوجل"></iframe>
-              <div class="map-footer">
-                <strong id="mapAddressText">مارع – مقابل حديقة الخطيب</strong>
-                <a class="btn btn-navy" id="mapsDirectBtn" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A7%D8%B1%D8%B9+%D8%AD%D8%AF%D9%8A%D9%82%D8%A9+%D8%A7%D9%84%D8%AE%D8%B7%D9%8A%D8%A8" target="_blank" rel="noopener" style="padding:7px 14px;font-size:13px;">خرائط جوجل</a>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <button class="btn btn-navy" type="button" onclick="saveVCard()">حفظ جهة الاتصال</button>
-              <button class="btn btn-outline-navy" type="button" onclick="shareSite()">مشاركة الموقع</button>
+        <div class="campus-grid reveal">
+          <div class="map-shell">
+            <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%D9%85%D8%A7%D8%B1%D8%B9%20%D8%AD%D8%AF%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AE%D8%B7%D9%8A%D8%A8&t=&z=16&ie=UTF8&iwloc=&output=embed" title="موقع مؤسسة مرمرة التعليمية على خرائط جوجل"></iframe>
+            <div class="map-footer">
+              <strong id="mapAddressText">مارع – مقابل حديقة الخطيب</strong>
+              <a class="btn btn-navy" id="mapsDirectBtn" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A7%D8%B1%D8%B9+%D8%AD%D8%AF%D9%8A%D9%82%D8%A9+%D8%A7%D9%84%D8%AE%D8%B7%D9%8A%D8%A8" target="_blank" rel="noopener" style="padding:9px 18px;font-size:13.5px;">فتح في خرائط جوجل</a>
             </div>
           </div>
 
-          <div class="form-panel reveal">
-            <h3>طلب تسجيل مبدئي وحجز مقعد</h3>
-            <p class="form-sub">املأ النموذج وسيتواصل معك قسم شؤون الطلاب لتثبيت القيد واستلام الأوراق.</p>
-
-            <form id="regForm" onsubmit="handleRegistration(event)">
-              <div class="form-grid">
-                <div class="field"><label for="studentName">اسم الطالب الثلاثي</label><input type="text" id="studentName" required placeholder="الاسم الكامل للطالب"></div>
-                <div class="field"><label for="guardianName">اسم ولي الأمر</label><input type="text" id="guardianName" required placeholder="اسم الأب أو ولي الأمر"></div>
-                <div class="field"><label for="stageSelect">المرحلة أو البرنامج</label><select id="stageSelect" required onchange="syncFormGrades()"></select></div>
-                <div class="field"><label for="gradeSelect">الصف / الفئة</label><select id="gradeSelect" required></select></div>
-                <div class="field"><label for="shiftSelect">الفوج المفضّل</label><select id="shiftSelect"><option value="فوج صباحي">فوج صباحي</option><option value="فوج مسائي">فوج مسائي</option><option value="حسب التوفر">حسب التوفر</option></select></div>
-                <div class="field"><label for="phoneInput">رقم الهاتف / واتساب</label><input type="tel" id="phoneInput" required placeholder="09xxxxxxxx" dir="ltr"></div>
-                <div class="field full"><label for="notesInput">ملاحظات إضافية (اختياري)</label><textarea id="notesInput" rows="2" placeholder="سنة ميلاد الطالب، فرع البكالوريا، أو أي استفسار..."></textarea></div>
-                <div class="field full"><button class="btn btn-turq" id="submitBtn" type="submit" style="width:100%;padding:13px;">تأكيد وإرسال طلب التسجيل</button></div>
+          <div class="directory-card">
+            <div>
+              <a class="dir-row" id="waContactLink" href="https://wa.me/905526999650" target="_blank" rel="noopener">
+                <div><small>واتساب الإدارة والتسجيل</small><strong class="ltr" id="waDisplayText">00905526999650</strong></div>
+                <span class="dir-action">مراسلة</span>
+              </a>
+              <a class="dir-row" id="phoneContactLink" href="tel:0980298183">
+                <div><small>الهاتف المباشر</small><strong class="ltr" id="phoneDisplayText">0980298183</strong></div>
+                <span class="dir-action" style="background:var(--surface);color:var(--navy-900);">اتصال</span>
+              </a>
+              <div class="dir-row">
+                <div><small>أيام الدوام الرسمي</small><strong id="workDaysText">السبت – الخميس</strong></div>
               </div>
-            </form>
-            <div class="form-result" id="formResult"></div>
+            </div>
+            <div class="dir-utils">
+              <button class="btn btn-navy" type="button" onclick="saveVCard()" style="padding:10px 14px;">حفظ جهة الاتصال</button>
+              <button class="btn btn-outline-navy" type="button" onclick="shareSite()" style="padding:10px 14px;">مشاركة الموقع</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- التذييل -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
           <h4 id="footerOrgName">مؤسسة مرمرة التعليمية</h4>
-          <p>مؤسسة تعليمية وتربوية متكاملة في مدينة مارع، تقدّم التعليم النظامي من رياض الأطفال وحتى البكالوريا، إضافة إلى دورات تقوية الشهادتين وتعليم اللغات.</p>
+          <p>مؤسسة تعليمية وتربوية متكاملة تقدم التعليم النظامي من رياض الأطفال وحتى البكالوريا، إضافة إلى دورات تقوية الشهادتين وتعليم اللغات.</p>
           <p style="margin-top:10px;color:#E2E8F0;" id="footerAddress">مارع – مقابل حديقة الخطيب</p>
         </div>
-
         <div class="footer-col">
-          <h4>المراحل الدراسية</h4>
+          <h4>المراحل الأكاديمية</h4>
           <ul>
-            <li><a href="#academics" onclick="quickOpenStage('رياض الأطفال')">رياض الأطفال (3 فئات)</a></li>
-            <li><a href="#academics" onclick="quickOpenStage('المرحلة الابتدائية')">المرحلة الابتدائية (1 – 6)</a></li>
-            <li><a href="#academics" onclick="quickOpenStage('المرحلة الإعدادية')">المرحلة الإعدادية (7 – 9)</a></li>
-            <li><a href="#academics" onclick="quickOpenStage('المرحلة الثانوية')">المرحلة الثانوية (10 – بكالوريا)</a></li>
-            <li><a href="#academics" onclick="quickOpenStage('دورات التقوية واللغات')">دورات التقوية وتعليم اللغات</a></li>
+            <li><a href="#academics" onclick="jumpToStage('رياض الأطفال')">رياض الأطفال (3 فئات)</a></li>
+            <li><a href="#academics" onclick="jumpToStage('المرحلة الابتدائية')">المرحلة الابتدائية (1 – 6)</a></li>
+            <li><a href="#academics" onclick="jumpToStage('المرحلة الإعدادية')">المرحلة الإعدادية (7 – 9)</a></li>
+            <li><a href="#academics" onclick="jumpToStage('المرحلة الثانوية')">المرحلة الثانوية (10 – بكالوريا)</a></li>
+            <li><a href="#academics" onclick="jumpToStage('دورات التقوية واللغات')">دورات التقوية وتعليم اللغات</a></li>
           </ul>
         </div>
-
         <div class="footer-col">
-          <h4>روابط سريعة</h4>
+          <h4>روابط رسمية</h4>
           <ul>
-            <li><a href="#academics">01 · الدليل الأكاديمي</a></li>
-            <li><a href="#programs">02 · البرامج والخدمات</a></li>
-            <li><a href="#methodology">03 · منهجية التعليم</a></li>
-            <li><a href="#payment">05 · الدفع عبر شام كاش</a></li>
-            <li><a href="#contact">06 · التسجيل والتواصل</a></li>
+            <li><a href="#admissions">القبول والتسجيل المبدئي</a></li>
+            <li><a href="#payment">الدفع الإلكتروني (شام كاش)</a></li>
+            <li><a href="#gallery">معرض حياة المدرسة</a></li>
+            <li><a href="#campus">الخريطة وقنوات التواصل</a></li>
           </ul>
         </div>
       </div>
-
-      <div class="footer-watermark">MARMARA</div>
-
       <div class="footer-bottom">
         <span id="footerCopy">© 2027 مؤسسة مرمرة التعليمية — جميع الحقوق محفوظة.</span>
         <span id="footerOrgEn">MARMARA EDUCATIONAL INSTITUTION</span>
@@ -1143,36 +839,20 @@
     </div>
   </footer>
 
-  <!-- شريط التنقل السفلي للموبايل فقط -->
-  <nav class="mobile-dock" aria-label="وصول سريع">
-    <a class="dock-btn" href="#home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-      <span>الرئيسية</span>
-    </a>
-    <a class="dock-btn" href="#academics">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <span>الصفوف</span>
-    </a>
-    <a class="dock-btn" href="#contact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-      <span>التسجيل</span>
-    </a>
-    <a class="dock-btn wa" id="dockWaLink" href="https://wa.me/905526999650" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.5 2 2 6.5 2 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.5 22 12S17.55 2 12.03 2zm5.82 14.13c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.86-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.33-5.11-4.53-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.8 1.32 1.71 2.13 1.18 1.05 2.17 1.38 2.47 1.53.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.23.57.35.08.13.08.73-.17 1.41z"/></svg>
-      <span>واتساب</span>
-    </a>
-    <button class="dock-btn" type="button" onclick="shareSite()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-      <span>مشاركة</span>
-    </button>
+  <!-- شريط تنقل سفلي للجوال -->
+  <nav class="bottom-dock" aria-label="وصول سريع">
+    <a href="#home">الرئيسية</a>
+    <a href="#academics">الصفوف</a>
+    <a href="#admissions">التسجيل</a>
+    <a class="wa-dock" id="dockWaLink" href="https://wa.me/905526999650" target="_blank" rel="noopener">واتساب</a>
   </nav>
 
-  <!-- نافذة تكبير باركود شام كاش -->
-  <div class="modal" id="qrModal" onclick="closeQrModal()">
+  <!-- نافذة معاينة -->
+  <div class="modal" id="previewModal" onclick="closeModal()">
     <div class="modal-dialog" onclick="event.stopPropagation()">
-      <h3 id="modalTitle">باركود شام كاش – مؤسسة مرمرة التعليمية</h3>
-      <img id="modalQrImg" alt="باركود شام كاش">
-      <button class="btn btn-navy" type="button" onclick="closeQrModal()" style="width:100%;">إغلاق</button>
+      <h3 id="modalTitle">معاينة</h3>
+      <img id="modalImg" alt="معاينة">
+      <button class="btn btn-navy" type="button" onclick="closeModal()" style="width:100%;">إغلاق</button>
     </div>
   </div>
 
@@ -1181,6 +861,18 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbx13kOpMi270QTBrzgD9sDLFbjO3OS0SXWCBRX5WnXGE_-iwxT7tVMP4AkxiAqRYKM/exec';
     const DEFAULT_LOGO = 'https://drive.google.com/thumbnail?id=1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24&sz=w1000';
+
+    const SLIDES = [
+      { url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80', caption: 'بيئة تعليمية منضبطة من الروضة حتى البكالوريا' },
+      { url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80', caption: 'متابعة صفية وتحصيل علمي موثّق' },
+      { url: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80', caption: 'قاعات دراسية مهيأة للأفواج الصباحية والمسائية' }
+    ];
+
+    const GALLERY = [
+      { title: 'المسار التعليمي النظامي', tag: 'الروضة – البكالوريا', url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=75' },
+      { title: 'دورات التقوية للشهادتين', tag: 'التاسع والبكالوريا', url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=75' },
+      { title: 'برامج اللغات والمتابعة', tag: 'فوجان صباحي ومسائي', url: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1000&q=75' }
+    ];
 
     const DEFAULT_DATA = {
       settings: {
@@ -1217,8 +909,8 @@
       ]
     };
 
-    const CACHE_KEY = 'marmara_studio_v6';
-    let appData = DEFAULT_DATA, activeStage = '', activeGradeId = '', isLiveSynced = false;
+    const CACHE_KEY = 'marmara_studio_v7';
+    let appData = DEFAULT_DATA, activeStage = '', activeGradeId = '', isLiveSynced = false, slideIdx = 0;
 
     const ICONS = {
       calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
@@ -1233,74 +925,92 @@
     function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     function cleanWa(n) { let c = String(n || '').replace(/[^\d]/g, ''); if (c.startsWith('00')) c = c.substring(2); return c || '905526999650'; }
 
-    // تدوير الكلمات في العنوان الرئيسي
-    function initWordRotator() {
-      const words = ['تؤسّس', 'تُلهم', 'تتفوّق', 'تُبدع'];
-      const el = document.getElementById('rotatingWord');
-      if (!el) return;
-      let idx = 0;
-      setInterval(function() {
-        el.classList.add('fade');
-        setTimeout(function() {
-          idx = (idx + 1) % words.length;
-          el.textContent = words[idx];
-          el.classList.remove('fade');
-        }, 280);
-      }, 2800);
+    function initSlideshow() {
+      const wrap = document.getElementById('heroSlides'), ctrl = document.getElementById('slideControls');
+      wrap.innerHTML = SLIDES.map(function(s, i) { return '<div class="hero-slide' + (i === 0 ? ' active' : '') + '" style="background-image:url(\'' + s.url + '\')"></div>'; }).join('');
+      ctrl.innerHTML = SLIDES.map(function(_, i) { return '<button class="slide-dot' + (i === 0 ? ' active' : '') + '" type="button" aria-label="شريحة ' + (i + 1) + '" onclick="goSlide(' + i + ')"></button>'; }).join('') + '<span class="slide-caption" id="slideCaption">' + SLIDES[0].caption + '</span>';
+      setInterval(function() { goSlide((slideIdx + 1) % SLIDES.length); }, 5500);
+    }
+
+    function goSlide(i) {
+      slideIdx = i;
+      document.querySelectorAll('.hero-slide').forEach(function(el, idx) { el.classList.toggle('active', idx === i); });
+      document.querySelectorAll('.slide-dot').forEach(function(el, idx) { el.classList.toggle('active', idx === i); });
+      const cap = document.getElementById('slideCaption');
+      if (cap && SLIDES[i]) cap.textContent = SLIDES[i].caption;
+    }
+
+    function renderGallery() {
+      document.getElementById('galleryGrid').innerHTML = GALLERY.map(function(g) {
+        return '<article class="gallery-card" onclick="openPreview(\'' + esc(g.title).replace(/'/g, "\\'") + '\', \'' + esc(g.url) + '\')"><img src="' + esc(g.url) + '" alt="' + esc(g.title) + '" loading="lazy"><div class="gallery-cap"><span>' + esc(g.tag) + '</span><strong>' + esc(g.title) + '</strong></div></article>';
+      }).join('');
+    }
+
+    function animateCounters() {
+      const bar = document.getElementById('trustBar');
+      if (!bar) return;
+      const run = function() {
+        bar.querySelectorAll('[data-count]').forEach(function(el) {
+          const target = parseInt(el.getAttribute('data-count'), 10);
+          let cur = 0; const step = Math.max(1, Math.ceil(target / 18));
+          const timer = setInterval(function() { cur += step; if (cur >= target) { el.textContent = target; clearInterval(timer); } else { el.textContent = cur; } }, 45);
+        });
+      };
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function(entries) { if (entries[0].isIntersecting) { run(); obs.disconnect(); } }, { threshold: 0.25 });
+        obs.observe(bar);
+      } else { run(); }
     }
 
     function initReveal() {
       const els = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) { els.forEach(function(e) { e.classList.add('in'); }); return; }
       const obs = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) { entry.target.classList.add('in'); obs.unobserve(entry.target); }
-        });
-      }, { threshold: 0.08 });
+        entries.forEach(function(entry) { if (entry.isIntersecting) { entry.target.classList.add('in'); obs.unobserve(entry.target); } });
+      }, { threshold: 0.1 });
       els.forEach(function(e) { obs.observe(e); });
     }
 
     function getStagesMeta() {
       const map = new Map();
-      appData.grades.forEach(function(g) {
-        if (!g.stage) return;
-        if (!map.has(g.stage)) map.set(g.stage, []);
-        map.get(g.stage).push(g);
-      });
+      appData.grades.forEach(function(g) { if (!g.stage) return; if (!map.has(g.stage)) map.set(g.stage, []); map.get(g.stage).push(g); });
       return Array.from(map.entries()).map(function(e, i) { return { index: '0' + (i + 1), name: e[0], items: e[1] }; });
     }
 
     function applySettings() {
-      const s = appData.settings || DEFAULT_DATA.settings;
-      const waNum = cleanWa(s.whatsappDisplay);
-      const logo = s.logoUrl || DEFAULT_LOGO;
-
-      document.title = s.orgName + ' | البوابة الرقمية الرسمية';
+      const s = appData.settings || DEFAULT_DATA.settings, waNum = cleanWa(s.whatsappDisplay);
+      document.title = s.orgName + ' | ' + (s.orgNameEn || 'MARMARA EDUCATIONAL INSTITUTION');
       document.getElementById('headerOrgName').textContent = s.orgName;
       document.getElementById('headerOrgEn').textContent = s.orgNameEn || 'MARMARA EDUCATIONAL INSTITUTION';
       document.getElementById('heroOrgInline').textContent = s.orgName;
-      document.getElementById('phoneOrgName').textContent = s.orgName;
-      document.getElementById('phoneAddress').textContent = s.address;
-      document.getElementById('aboutOrgName').textContent = s.orgName;
-      document.getElementById('aboutAddress').textContent = s.address;
+      document.getElementById('heroCardAddress').textContent = s.address;
+      document.getElementById('heroCardSub').textContent = s.address;
+      document.getElementById('heroCardWorkDays').textContent = s.workDays || 'السبت – الخميس';
+      document.getElementById('heroCardPhone').textContent = s.phone;
 
-      ['headerLogoImg', 'phoneLogoImg', 'aboutLogoImg'].forEach(function(id) {
-        const img = document.getElementById(id);
-        if (img) img.src = logo;
-      });
+      document.getElementById('topbarAddress').textContent = s.address;
+      document.getElementById('topbarHours').textContent = (s.workDays || 'السبت – الخميس') + ' | صباحي ومسائي';
+      document.getElementById('topbarPhone').textContent = s.phone;
+      document.getElementById('topbarPhone').href = 'tel:' + s.phone;
 
       const strip = document.getElementById('announcementStrip');
-      if (s.announcement) { strip.textContent = s.announcement; strip.classList.add('visible'); }
-      else { strip.classList.remove('visible'); }
+      if (s.announcement) { strip.textContent = s.announcement; strip.classList.add('visible'); } else { strip.classList.remove('visible'); }
+
+      const logoSrc = s.logoUrl || DEFAULT_LOGO;
+      const crest = document.getElementById('brandCrest');
+      crest.classList.add('has-img');
+      crest.innerHTML = '<img src="' + esc(logoSrc) + '" alt="' + esc(s.orgName) + '" onerror="this.parentNode.classList.remove(\'has-img\');this.parentNode.textContent=\'M\';">';
+      document.getElementById('heroCardLogo').innerHTML = '<img src="' + esc(logoSrc) + '" alt="' + esc(s.orgName) + '" onerror="this.parentNode.innerHTML=\'<span style=\\\"color:#0A192F;font-weight:700;\\\">M</span>\';">';
 
       document.getElementById('heroWaLink').href = 'https://wa.me/' + waNum;
-      document.getElementById('waContactLink').href = 'https://wa.me/' + waNum;
       document.getElementById('dockWaLink').href = 'https://wa.me/' + waNum;
+      document.getElementById('waContactLink').href = 'https://wa.me/' + waNum;
       document.getElementById('waDisplayText').textContent = s.whatsappDisplay;
       document.getElementById('phoneContactLink').href = 'tel:' + s.phone;
       document.getElementById('phoneDisplayText').textContent = s.phone;
-      document.getElementById('workDaysText').textContent = (s.workDays || 'السبت – الخميس') + ' | صباحي ومسائي';
+      document.getElementById('workDaysText').textContent = s.workDays || 'السبت – الخميس';
 
+      document.getElementById('campusSubtitle').textContent = s.address + '. يسعدنا استقبال أولياء الأمور خلال أوقات الدوام الرسمي.';
       document.getElementById('mapAddressText').textContent = s.address;
       if (s.mapsUrl) document.getElementById('mapsDirectBtn').href = s.mapsUrl;
 
@@ -1308,11 +1018,8 @@
       const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=4&color=0A192F&bgcolor=FFFFFF&data=' + encodeURIComponent(shamCode);
       document.getElementById('shamCodeText').textContent = shamCode;
       document.getElementById('shamQrImg').src = qrUrl;
-      document.getElementById('modalQrImg').src = qrUrl;
-      document.getElementById('modalTitle').textContent = 'باركود شام كاش – ' + s.orgName;
-      document.getElementById('receiptWaLink').href =
-        'https://wa.me/' + waNum + '?text=' +
-        encodeURIComponent('السلام عليكم، أرسل لكم إيصال تحويل عبر شام كاش باسم الطالب: ');
+      document.getElementById('shamQrImg').onclick = function() { openPreview('باركود شام كاش – ' + s.orgName, qrUrl); };
+      document.getElementById('receiptWaLink').href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent('السلام عليكم، أرسل لكم إيصال تحويل عبر شام كاش باسم الطالب: ');
 
       document.getElementById('footerOrgName').textContent = s.orgName;
       document.getElementById('footerAddress').textContent = s.address;
@@ -1359,9 +1066,7 @@
       ].filter(function(b) { return b.val && String(b.val).trim() !== ''; });
 
       const html = blocks.length
-        ? '<div class="details-grid">' + blocks.map(function(b) {
-            return '<div class="detail-card' + (b.wide ? ' wide' : '') + '"><div class="detail-head">' + b.icon + '<span>' + esc(b.label) + '</span></div><div class="detail-text">' + esc(b.val) + '</div></div>';
-          }).join('') + '</div>'
+        ? '<div class="details-grid">' + blocks.map(function(b) { return '<div class="detail-card' + (b.wide ? ' wide' : '') + '"><div class="detail-head">' + b.icon + '<span>' + esc(b.label) + '</span></div><div class="detail-text">' + esc(b.val) + '</div></div>'; }).join('') + '</div>'
         : '<div class="empty-state">يجري حالياً تحديث التفاصيل الكاملة لهذا الصف من لوحة الإدارة. يمكنك تقديم طلب تسجيل مبدئي أو التواصل مباشرة عبر واتساب.</div>';
 
       document.getElementById('gradeProfile').innerHTML =
@@ -1370,14 +1075,8 @@
     }
 
     function selectStage(n) { activeStage = n; activeGradeId = ''; renderAcademicExplorer(); }
-    function quickOpenStage(n) {
-      activeStage = n; activeGradeId = ''; renderAcademicExplorer();
-      document.getElementById('academics').scrollIntoView({ behavior: 'smooth' });
-    }
-    function selectGrade(id) {
-      activeGradeId = id; renderAcademicExplorer();
-      if (window.innerWidth <= 1040) document.getElementById('gradeProfile').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    function jumpToStage(n) { activeStage = n; activeGradeId = ''; renderAcademicExplorer(); }
+    function selectGrade(id) { activeGradeId = id; renderAcademicExplorer(); if (window.innerWidth <= 1020) document.getElementById('gradeProfile').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 
     function populateFormStages() {
       const sel = document.getElementById('stageSelect'), prev = sel.value, stages = getStagesMeta();
@@ -1393,10 +1092,7 @@
       gSel.innerHTML = list.map(function(g) { return '<option value="' + esc(g.title) + '"' + (g.title === pre ? ' selected' : '') + '>' + esc(g.title) + '</option>'; }).join('');
     }
 
-    function pickGradeForForm(st, title) {
-      document.getElementById('stageSelect').value = st; syncFormGrades(title);
-      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); showToast('تم اختيار: ' + title);
-    }
+    function pickGradeForForm(st, title) { document.getElementById('stageSelect').value = st; syncFormGrades(title); document.getElementById('admissions').scrollIntoView({ behavior: 'smooth' }); showToast('تم اختيار: ' + title); }
 
     function handleRegistration(e) {
       e.preventDefault();
@@ -1411,24 +1107,16 @@
         notes: document.getElementById('notesInput').value.trim()
       };
       const waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(['السلام عليكم، طلب تسجيل مبدئي – ' + appData.settings.orgName + ':', '• الطالب: ' + payload.studentName, '• ولي الأمر: ' + payload.guardianName, '• المرحلة: ' + payload.stage, '• الصف / الفئة: ' + payload.grade, '• الفوج: ' + payload.shift, '• رقم التواصل: ' + payload.phone].concat(payload.notes ? ['• ملاحظات: ' + payload.notes] : []).join('\n'));
-
       btn.disabled = true; btn.textContent = 'جاري حفظ الطلب...';
       fetch(API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
-        .then(function() {
-          box.innerHTML = 'تم تسجيل طلبك في سجل شؤون الطلاب بنجاح.<br><a href="' + waUrl + '" target="_blank" rel="noopener" style="font-weight:700;color:#0F766E;text-decoration:underline;">إرسال نسخة تأكيد فورية عبر واتساب الإدارة ←</a>';
-          box.classList.add('show'); document.getElementById('regForm').reset(); syncFormGrades();
-        })
-        .catch(function() {
-          box.innerHTML = 'تعذّر الإرسال المباشر حالياً.<br><a href="' + waUrl + '" target="_blank" rel="noopener" style="font-weight:700;color:#0F766E;text-decoration:underline;">إرسال الطلب مباشرة عبر واتساب الإدارة ←</a>';
-          box.classList.add('show');
-        })
+        .then(function() { box.innerHTML = 'تم تسجيل طلبك في سجل شؤون الطلاب بنجاح.<br><a href="' + waUrl + '" target="_blank" rel="noopener" style="font-weight:700;color:#0F766E;text-decoration:underline;">إرسال نسخة تأكيد فورية عبر واتساب الإدارة ←</a>'; box.classList.add('show'); document.getElementById('regForm').reset(); syncFormGrades(); })
+        .catch(function() { box.innerHTML = 'تعذّر الإرسال المباشر.<br><a href="' + waUrl + '" target="_blank" rel="noopener" style="font-weight:700;color:#0F766E;text-decoration:underline;">إرسال الطلب عبر واتساب الإدارة ←</a>'; box.classList.add('show'); })
         .finally(function() { btn.disabled = false; btn.textContent = 'تأكيد وإرسال طلب التسجيل'; });
     }
 
     function fetchLiveData() {
       fetch(API_URL + '?t=' + Date.now()).then(function(r) { return r.json(); }).then(function(remote) {
         if (remote && remote.settings && Array.isArray(remote.grades) && remote.grades.length) {
-          if (!remote.settings.logoUrl) remote.settings.logoUrl = DEFAULT_LOGO;
           appData = remote; isLiveSynced = true;
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(remote)); } catch (e) {}
           applySettings(); renderAcademicExplorer(); populateFormStages();
@@ -1436,53 +1124,19 @@
       }).catch(function() {});
     }
 
-    function loadCache() {
-      try {
-        const raw = localStorage.getItem(CACHE_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          if (p && p.settings && Array.isArray(p.grades) && p.grades.length) {
-            if (!p.settings.logoUrl) p.settings.logoUrl = DEFAULT_LOGO;
-            appData = p;
-          }
-        }
-      } catch (e) {}
-    }
-
-    function copyShamCode() {
-      const code = appData.settings.shamCashCode || DEFAULT_DATA.settings.shamCashCode;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(function() { showToast('تم نسخ رمز حساب شام كاش'); });
-      } else {
-        const el = document.createElement('textarea'); el.value = code;
-        document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el);
-        showToast('تم نسخ رمز حساب شام كاش');
-      }
-    }
-
-    function saveVCard() {
-      const s = appData.settings;
-      const vcf = ['BEGIN:VCARD', 'VERSION:3.0', 'FN;CHARSET=UTF-8:' + s.orgName, 'ORG;CHARSET=UTF-8:' + s.orgName, 'TEL;TYPE=CELL,VOICE:' + String(s.whatsappDisplay || '').replace(/^00/, '+'), 'TEL;TYPE=WORK,VOICE:' + (s.phone || ''), 'ADR;CHARSET=UTF-8;TYPE=WORK:;;' + (s.address || '') + ';;;;', 'END:VCARD'].join('\r\n');
-      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = 'Marmara-Educational-Institution.vcf'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-      showToast('تم تنزيل جهة الاتصال');
-    }
-
-    function shareSite() {
-      const url = window.location.href.split('#')[0];
-      if (navigator.share) navigator.share({ title: appData.settings.orgName, url: url }).catch(function() {});
-      else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function() { showToast('تم نسخ رابط الموقع'); });
-    }
-
+    function loadCache() { try { const raw = localStorage.getItem(CACHE_KEY); if (raw) { const p = JSON.parse(raw); if (p && p.settings && Array.isArray(p.grades) && p.grades.length) appData = p; } } catch (e) {} }
+    function copyShamCode() { const code = appData.settings.shamCashCode || DEFAULT_DATA.settings.shamCashCode; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function() { showToast('تم نسخ رمز حساب شام كاش'); }); }
+    function saveVCard() { const s = appData.settings, vcf = ['BEGIN:VCARD', 'VERSION:3.0', 'FN;CHARSET=UTF-8:' + s.orgName, 'ORG;CHARSET=UTF-8:' + s.orgName, 'TEL;TYPE=CELL,VOICE:' + String(s.whatsappDisplay || '').replace(/^00/, '+'), 'TEL;TYPE=WORK,VOICE:' + (s.phone || ''), 'ADR;CHARSET=UTF-8;TYPE=WORK:;;' + (s.address || '') + ';;;;', 'END:VCARD'].join('\r\n'), blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'Marmara-Educational-Institution.vcf'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); showToast('تم تنزيل جهة الاتصال'); }
+    function shareSite() { const url = window.location.href.split('#')[0]; if (navigator.share) navigator.share({ title: appData.settings.orgName, url: url }).catch(function() {}); else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function() { showToast('تم نسخ رابط الموقع'); }); }
     function toggleMobileMenu() { document.getElementById('mobileDrawer').classList.toggle('open'); }
     function closeMobileMenu() { document.getElementById('mobileDrawer').classList.remove('open'); }
-    function openQrModal() { document.getElementById('qrModal').classList.add('open'); }
-    function closeQrModal() { document.getElementById('qrModal').classList.remove('open'); }
+    function openPreview(title, src) { document.getElementById('modalTitle').textContent = title; document.getElementById('modalImg').src = src; document.getElementById('previewModal').classList.add('open'); }
+    function closeModal() { document.getElementById('previewModal').classList.remove('open'); }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(function() { t.classList.remove('show'); }, 2200); }
 
     window.addEventListener('scroll', function() { const h = document.getElementById('siteHeader'); if (h) h.classList.toggle('scrolled', window.scrollY > 20); });
     document.addEventListener('DOMContentLoaded', function() {
-      loadCache(); initWordRotator(); applySettings(); renderAcademicExplorer(); populateFormStages(); initReveal(); fetchLiveData();
+      loadCache(); initSlideshow(); renderGallery(); applySettings(); renderAcademicExplorer(); populateFormStages(); animateCounters(); initReveal(); fetchLiveData();
     });
   </script>
 </body>
