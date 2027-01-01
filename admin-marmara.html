@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة إدارة موقع مؤسسة مرمرة التعليمية</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #06101F;
+      --navy-900: #0A192F;
+      --navy-800: #112645;
+      --turq-700: #0F766E;
+      --turq-600: #0D9488;
+      --turq-500: #14B8A6;
+      --turq-50: #F0FDFA;
+      --white: #FFFFFF;
+      --surface: #F4F7FA;
+      --border: #DCE4EE;
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --danger: #DC2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'IBM Plex Sans Arabic', sans-serif; background: var(--surface); color: var(--ink); line-height: 1.65; }
+
+    /* شاشة الدخول */
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(155deg, var(--navy-950), var(--navy-800)); }
+    .login-box { background: var(--white); border-radius: 18px; padding: 34px 28px; width: 100%; max-width: 400px; box-shadow: 0 24px 60px rgba(0,0,0,0.28); text-align: center; }
+    .login-box h1 { font-size: 20px; color: var(--navy-900); margin-bottom: 6px; }
+    .login-box p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 22px; }
+    .login-error { display: none; background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; padding: 9px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; }
+    .login-error.show { display: block; }
+
+    /* واجهة الإدارة */
+    .admin-app { display: none; padding-bottom: 92px; }
+    .admin-app.active { display: block; }
+    .admin-header { position: sticky; top: 0; z-index: 40; background: var(--navy-900); color: var(--white); padding: 14px 20px; border-bottom: 3px solid var(--turq-500); }
+    .header-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .header-inner h2 { font-size: 17px; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .container { max-width: 1120px; margin: 22px auto; padding: 0 16px; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab-btn { background: var(--white); border: 1.5px solid var(--border); color: var(--navy-900); padding: 10px 18px; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(10,25,47,0.04); }
+    .card h3 { font-size: 16.5px; color: var(--navy-900); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 600; color: var(--navy-900); }
+    input, textarea, select { width: 100%; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 9px; font-family: inherit; font-size: 14px; color: var(--ink); background: var(--white); }
+    input:focus, textarea:focus { outline: none; border-color: var(--turq-600); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; border-radius: 9px; font-family: inherit; font-size: 13.5px; font-weight: 600; border: none; cursor: pointer; text-decoration: none; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-turq { background: var(--turq-600); color: var(--white); }
+    .btn-navy { background: var(--navy-900); color: var(--white); }
+    .btn-light { background: rgba(255,255,255,0.12); color: var(--white); border: 1px solid rgba(255,255,255,0.25); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border: 1.5px solid var(--border); }
+    .btn-danger { background: #FEF2F2; color: var(--danger); border: 1px solid #FECACA; }
+
+    /* بطاقة عنصر صورة أو كارت */
+    .item-box { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #FAFCFF; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .thumb-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .thumb-preview { width: 100%; height: 120px; border-radius: 10px; background: var(--navy-900); overflow: hidden; display: flex; align-items: center; justify-content: center; color: #5EEAD4; font-size: 12px; border: 1px solid var(--border); }
+    .thumb-preview img { width: 100%; height: 100%; object-fit: contain; }
+    .upload-label { display: block; text-align: center; background: var(--turq-50); color: var(--turq-700); border: 1.5px dashed var(--turq-500); padding: 7px 8px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .upload-label input { display: none; }
+    .item-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+    .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .subtab { background: var(--surface); border: 1px solid var(--border); color: var(--navy-900); padding: 7px 14px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .subtab.active { background: var(--turq-600); border-color: var(--turq-600); color: var(--white); }
+
+    /* شريط الحفظ الثابت أسفل الشاشة */
+    .save-bar { position: fixed; inset: auto 0 0 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 12px 18px; box-shadow: 0 -8px 24px rgba(10,25,47,0.08); }
+    .save-bar-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .save-status { font-size: 13px; color: var(--ink-2); }
+
+    .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: var(--navy-900); color: var(--white); padding: 10px 20px; border-radius: 8px; font-size: 13.5px; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 720px) {
+      .grid-2, .item-box { grid-template-columns: 1fr; }
+      .thumb-preview { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة دخول المدير -->
+  <section class="login-wrap" id="loginScreen">
+    <form class="login-box" onsubmit="handleLogin(event)">
+      <h1>لوحة إدارة مؤسسة مرمرة</h1>
+      <p>هذه الصفحة مخصصة لمدير المؤسسة فقط لتعديل النصوص والصور مباشرة.</p>
+      <div class="login-error" id="loginError"></div>
+      <div class="field" style="text-align:right;margin-bottom:16px;">
+        <label for="adminPass">كلمة مرور المدير</label>
+        <input type="password" id="adminPass" required placeholder="أدخل كلمة المرور">
+      </div>
+      <button class="btn btn-turq" id="loginBtn" type="submit" style="width:100%;padding:12px;">دخول لوحة التحكم</button>
+    </form>
+  </section>
+
+  <!-- واجهة لوحة التحكم -->
+  <div class="admin-app" id="adminApp">
+    <header class="admin-header">
+      <div class="header-inner">
+        <h2>لوحة تحكم المدير | مؤسسة مرمرة التعليمية</h2>
+        <div class="header-actions">
+          <a class="btn btn-light" href="index.html" target="_blank">معاينة الموقع</a>
+          <button class="btn btn-light" type="button" onclick="logout()">تسجيل خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" type="button" onclick="openTab('tabGeneral', this)">1. النصوص والإعدادات</button>
+        <button class="tab-btn" type="button" onclick="openTab('tabSlides', this)">2. شرائح الواجهة</button>
+        <button class="tab-btn" type="button" onclick="openTab('tabCoverflow', this)">3. بطاقات 3D (المميزات/الكادر/الأوائل)</button>
+        <button class="tab-btn" type="button" onclick="openTab('tabGallery', this)">4. معرض الصور</button>
+      </div>
+
+      <!-- 1. النصوص والإعدادات -->
+      <section class="panel active" id="tabGeneral">
+        <div class="card">
+          <h3>بيانات المؤسسة والشعار</h3>
+          <div class="grid-2">
+            <div class="field"><label>اسم المؤسسة</label><input id="s_orgName"></div>
+            <div class="field"><label>الاسم بالإنجليزية</label><input id="s_orgNameEn" dir="ltr"></div>
+            <div class="field"><label>العنوان</label><input id="s_address"></div>
+            <div class="field"><label>أيام الدوام</label><input id="s_workDays"></div>
+            <div class="field"><label>رقم الواتساب (دولي)</label><input id="s_whatsappDisplay" dir="ltr"></div>
+            <div class="field"><label>رقم الهاتف المباشر</label><input id="s_phone" dir="ltr"></div>
+            <div class="field full"><label>رمز حساب شام كاش</label><input id="s_shamCashCode" dir="ltr"></div>
+            <div class="field full"><label>شريط الإعلان العاجل (اتركه فارغاً لإخفائه)</label><input id="s_announcement" placeholder="مثال: بدأ التسجيل للعام الدراسي الجديد..."></div>
+            <div class="field full">
+              <label>الشعار الرسمي للمؤسسة</label>
+              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                <img id="logoPreview" style="width:58px;height:58px;border-radius:10px;background:#0A192F;object-fit:contain;padding:3px;">
+                <input id="s_logoUrl" dir="ltr" style="flex:1;min-width:220px;" oninput="document.getElementById('logoPreview').src=this.value">
+                <label class="upload-label" style="padding:10px 14px;">رفع شعار من الجهاز<input type="file" accept="image/*" onchange="uploadLogo(this)"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>نصوص الواجهة الرئيسية (Hero)</h3>
+          <div class="grid-2">
+            <div class="field"><label>الشارة العلوية (العام الدراسي)</label><input id="h_kicker"></div>
+            <div class="field"><label>العنوان الرئيسي</label><input id="h_title"></div>
+            <div class="field full"><label>النص التعريفي أسفل العنوان</label><textarea id="h_lead" rows="3"></textarea></div>
+            <div class="field full"><label>الكلمات المتبدّلة في الرئيسية (اكتب كل عبارة في سطر مستقل)</label><textarea id="h_words" rows="4"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. شرائح الواجهة -->
+      <section class="panel" id="tabSlides">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="border:none;margin:0;padding:0;">شرائح الخلفية المتحركة في الرئيسية</h3>
+            <button class="btn btn-turq" type="button" onclick="addSlide()">+ إضافة شريحة جديدة</button>
+          </div>
+          <div id="slidesList"></div>
+        </div>
+      </section>
+
+      <!-- 3. بطاقات 3D -->
+      <section class="panel" id="tabCoverflow">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="border:none;margin:0;padding:0;">إدارة بطاقات العرض التفاعلي 3D</h3>
+            <button class="btn btn-turq" type="button" onclick="addCfCard()">+ إضافة بطاقة جديدة</button>
+          </div>
+          <div class="subtabs">
+            <button class="subtab active" type="button" onclick="switchCfCategory('features', this)">مميزات المؤسسة</button>
+            <button class="subtab" type="button" onclick="switchCfCategory('teachers', this)">الكادر التعليمي</button>
+            <button class="subtab" type="button" onclick="switchCfCategory('honors', this)">الأوائل والتفوق</button>
+          </div>
+          <div id="cfList"></div>
+        </div>
+      </section>
+
+      <!-- 4. معرض الصور -->
+      <section class="panel" id="tabGallery">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="border:none;margin:0;padding:0;">معرض حفلات التخرج والأنشطة</h3>
+            <button class="btn btn-turq" type="button" onclick="addGalleryItem()">+ إضافة صورة للمعرض</button>
+          </div>
+          <div id="galleryList"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="save-bar">
+      <div class="save-bar-inner">
+        <span class="save-status" id="saveStatus">اضغط «حفظ ونشر التعديلات» لتطبيق التغييرات فوراً على الموقع.</span>
+        <button class="btn btn-turq" id="saveAllBtn" type="button" onclick="saveAllChanges()" style="padding:12px 26px;">حفظ ونشر التعديلات على الموقع</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbx13kOpMi270QTBrzgD9sDLFbjO3OS0SXWCBRX5WnXGE_-iwxT7tVMP4AkxiAqRYKM/exec';
+
+    const FALLBACK = {
+      settings: {
+        orgName: 'مؤسسة مرمرة التعليمية',
+        orgNameEn: 'MARMARA EDUCATIONAL INSTITUTION',
+        address: 'مارع – مقابل حديقة الخطيب',
+        workDays: 'السبت – الخميس',
+        whatsappDisplay: '00905526999650',
+        phone: '0980298183',
+        shamCashCode: '014e4fd42f8001b28b3286c7621b1508',
+        logoUrl: 'https://drive.google.com/thumbnail?id=1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24&sz=w1000',
+        announcement: ''
+      },
+      hero: {
+        kicker: 'العام الدراسي 2026 – 2027م',
+        title: 'مسار تعليمي متكامل من الروضة وحتى البكالوريا',
+        lead: 'نجمع بين المنهج الأكاديمي المنضبط، الكادر التدريسي المختص، والشفافية الكاملة مع أولياء الأمور في تفاصيل كل مرحلة وصف.',
+        rotatingWords: ['تُبني الأساس', 'تُلهم المتفوقين', 'تُعدّ للشهادتين', 'تُعزّز اللغات']
+      },
+      slides: [
+        { url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80', caption: 'بيئة تعليمية منضبطة من الروضة حتى البكالوريا' },
+        { url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80', caption: 'متابعة صفية وتكريم للمتفوقين' }
+      ],
+      gallery: [
+        { title: 'تكريم الطلاب والشهادات', tag: 'حفلات التكريم', url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=75' }
+      ],
+      coverflow: {
+        features: [
+          { badge: '01 • نظام الدوام', title: 'فوجان صباحي ومسائي', desc: 'تنظيم دقيق للشُعب الدراسية لتناسب ظروف الأسر.', foot: 'السبت – الخميس', photo: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=75' }
+        ],
+        teachers: [
+          { badge: 'اللغة الإنكليزية', title: 'مبدعو اللغة الإنكليزية', desc: 'بأقلامهم تضاء دروب العلم وتُفتح آفاق المستقبل.', foot: 'ثانوية مرمرة الخاصة', photo: '' }
+        ],
+        honors: [
+          { badge: 'القبولات الطبية', title: 'قبولات الطب والصيدلة والأسنان', desc: 'إنجازات طلاب مؤسسة مرمرة التعليمية.', foot: 'لوحة الشرف', photo: '' }
+        ]
+      }
+    };
+
+    let adminPassword = '';
+    let state = JSON.parse(JSON.stringify(FALLBACK));
+    let activeCfCat = 'features';
+
+    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(function() { t.classList.remove('show'); }, 2600);
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adminPass').value;
+      const btn = document.getElementById('loginBtn');
+      const err = document.getElementById('loginError');
+      err.classList.remove('show');
+      btn.disabled = true; btn.textContent = 'جاري التحقق...';
+
+      try {
+        const out = await apiPost({ action: 'login', password: pass });
+        if (!out || !out.ok) {
+          err.textContent = (out && out.error) || 'كلمة المرور غير صحيحة';
+          err.classList.add('show');
+          return;
+        }
+        adminPassword = pass;
+        sessionStorage.setItem('marmara_adm', pass);
+        await loadAdminData();
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('adminApp').classList.add('active');
+      } catch (ex) {
+        err.textContent = 'تعذر الاتصال بالخادم، تأكد من نشر الإصدار الجديد في Apps Script.';
+        err.classList.add('show');
+      } finally {
+        btn.disabled = false; btn.textContent = 'دخول لوحة التحكم';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('marmara_adm');
+      location.reload();
+    }
+
+    async function loadAdminData() {
+      showToast('جاري تحميل بيانات الموقع...');
+      try {
+        const res = await fetch(API_URL + '?t=' + Date.now());
+        const remote = await res.json();
+        if (remote && remote.settings) state.settings = Object.assign({}, FALLBACK.settings, remote.settings);
+        const sc = (remote && remote.siteContent) || {};
+        if (sc.hero) state.hero = Object.assign({}, FALLBACK.hero, sc.hero);
+        if (Array.isArray(sc.slides) && sc.slides.length) state.slides = sc.slides;
+        if (Array.isArray(sc.gallery) && sc.gallery.length) state.gallery = sc.gallery;
+        if (sc.coverflow) {
+          state.coverflow = {
+            features: Array.isArray(sc.coverflow.features) ? sc.coverflow.features : FALLBACK.coverflow.features,
+            teachers: Array.isArray(sc.coverflow.teachers) ? sc.coverflow.teachers : FALLBACK.coverflow.teachers,
+            honors: Array.isArray(sc.coverflow.honors) ? sc.coverflow.honors : FALLBACK.coverflow.honors
+          };
+        }
+      } catch (e) {}
+      renderAllForms();
+    }
+
+    function renderAllForms() {
+      const s = state.settings;
+      ['orgName', 'orgNameEn', 'address', 'workDays', 'whatsappDisplay', 'phone', 'shamCashCode', 'announcement', 'logoUrl'].forEach(function(k) {
+        document.getElementById('s_' + k).value = s[k] || '';
+      });
+      document.getElementById('logoPreview').src = s.logoUrl || '';
+
+      document.getElementById('h_kicker').value = state.hero.kicker || '';
+      document.getElementById('h_title').value = state.hero.title || '';
+      document.getElementById('h_lead').value = state.hero.lead || '';
+      document.getElementById('h_words').value = (state.hero.rotatingWords || []).join('\n');
+
+      renderSlides();
+      renderCfList();
+      renderGalleryList();
+    }
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    /* ضغط الصورة قبل الرفع لضمان السرعة والجودة */
+    function compressImage(file) {
+      return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const maxW = 1400;
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadFileToDrive(file) {
+      showToast('جاري ضغط ورفع الصورة إلى Google Drive...');
+      const base64 = await compressImage(file);
+      const out = await apiPost({
+        action: 'uploadImage',
+        password: adminPassword,
+        fileName: file.name,
+        mimeType: 'image/jpeg',
+        base64: base64
+      });
+      if (!out || !out.ok || !out.url) throw new Error((out && out.error) || 'فشل رفع الصورة');
+      showToast('تم رفع الصورة بنجاح');
+      return out.url;
+    }
+
+    async function uploadLogo(input) {
+      if (!input.files || !input.files[0]) return;
+      try {
+        const url = await uploadFileToDrive(input.files[0]);
+        document.getElementById('s_logoUrl').value = url;
+        document.getElementById('logoPreview').src = url;
+      } catch (e) { showToast('خطأ: ' + e.message); }
+      input.value = '';
+    }
+
+    /* شرائح الواجهة */
+    function renderSlides() {
+      document.getElementById('slidesList').innerHTML = state.slides.map(function(item, i) {
+        return (
+          '<div class="item-box">' +
+            '<div class="thumb-wrap">' +
+              '<div class="thumb-preview">' + (item.url ? '<img src="' + esc(item.url) + '">' : 'بدون صورة') + '</div>' +
+              '<label class="upload-label">اختيار صورة من الجهاز<input type="file" accept="image/*" onchange="uploadSlideImg(' + i + ', this)"></label>' +
+            '</div>' +
+            '<div>' +
+              '<div class="field"><label>وصف الشريحة</label><input value="' + esc(item.caption) + '" oninput="state.slides[' + i + '].caption=this.value"></div>' +
+              '<div class="field"><label>رابط الصورة</label><input dir="ltr" value="' + esc(item.url) + '" oninput="state.slides[' + i + '].url=this.value"></div>' +
+              '<div class="item-actions"><button class="btn btn-danger" type="button" onclick="state.slides.splice(' + i + ',1);renderSlides();">حذف</button></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+    function addSlide() { state.slides.push({ url: '', caption: 'عنوان الشريحة الجديدة' }); renderSlides(); }
+    async function uploadSlideImg(i, input) {
+      if (!input.files || !input.files[0]) return;
+      try { state.slides[i].url = await uploadFileToDrive(input.files[0]); renderSlides(); }
+      catch (e) { showToast('خطأ: ' + e.message); }
+    }
+
+    /* بطاقات 3D */
+    function switchCfCategory(cat, btn) {
+      activeCfCat = cat;
+      document.querySelectorAll('.subtab').forEach(function(b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      renderCfList();
+    }
+    function renderCfList() {
+      const list = state.coverflow[activeCfCat] || [];
+      document.getElementById('cfList').innerHTML = list.map(function(item, i) {
+        return (
+          '<div class="item-box">' +
+            '<div class="thumb-wrap">' +
+              '<div class="thumb-preview">' + (item.photo ? '<img src="' + esc(item.photo) + '">' : 'بدون صورة') + '</div>' +
+              '<label class="upload-label">رفع صورة من الجهاز<input type="file" accept="image/*" onchange="uploadCfImg(' + i + ', this)"></label>' +
+            '</div>' +
+            '<div>' +
+              '<div class="grid-2">' +
+                '<div class="field"><label>الشارة العلوية (التخصص/الرقم)</label><input value="' + esc(item.badge) + '" oninput="state.coverflow[activeCfCat][' + i + '].badge=this.value"></div>' +
+                '<div class="field"><label>العنوان</label><input value="' + esc(item.title) + '" oninput="state.coverflow[activeCfCat][' + i + '].title=this.value"></div>' +
+                '<div class="field full"><label>الوصف المختصر</label><textarea rows="2" oninput="state.coverflow[activeCfCat][' + i + '].desc=this.value">' + esc(item.desc) + '</textarea></div>' +
+                '<div class="field"><label>التذييل أسفل البطاقة</label><input value="' + esc(item.foot) + '" oninput="state.coverflow[activeCfCat][' + i + '].foot=this.value"></div>' +
+                '<div class="field"><label>رابط الصورة</label><input dir="ltr" value="' + esc(item.photo) + '" oninput="state.coverflow[activeCfCat][' + i + '].photo=this.value"></div>' +
+              '</div>' +
+              '<div class="item-actions"><button class="btn btn-danger" type="button" onclick="state.coverflow[activeCfCat].splice(' + i + ',1);renderCfList();">حذف البطاقة</button></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+    function addCfCard() {
+      state.coverflow[activeCfCat].unshift({ badge: 'جديد', title: 'عنوان البطاقة', desc: 'وصف مختصر يظهر أسفل الصورة.', foot: 'مؤسسة مرمرة التعليمية', photo: '' });
+      renderCfList();
+    }
+    async function uploadCfImg(i, input) {
+      if (!input.files || !input.files[0]) return;
+      try { state.coverflow[activeCfCat][i].photo = await uploadFileToDrive(input.files[0]); renderCfList(); }
+      catch (e) { showToast('خطأ: ' + e.message); }
+    }
+
+    /* معرض الصور */
+    function renderGalleryList() {
+      document.getElementById('galleryList').innerHTML = state.gallery.map(function(item, i) {
+        return (
+          '<div class="item-box">' +
+            '<div class="thumb-wrap">' +
+              '<div class="thumb-preview">' + (item.url ? '<img src="' + esc(item.url) + '">' : 'بدون صورة') + '</div>' +
+              '<label class="upload-label">رفع صورة من الجهاز<input type="file" accept="image/*" onchange="uploadGalleryImg(' + i + ', this)"></label>' +
+            '</div>' +
+            '<div>' +
+              '<div class="grid-2">' +
+                '<div class="field"><label>عنوان الصورة</label><input value="' + esc(item.title) + '" oninput="state.gallery[' + i + '].title=this.value"></div>' +
+                '<div class="field"><label>التصنيف</label><input value="' + esc(item.tag) + '" oninput="state.gallery[' + i + '].tag=this.value"></div>' +
+                '<div class="field full"><label>رابط الصورة</label><input dir="ltr" value="' + esc(item.url) + '" oninput="state.gallery[' + i + '].url=this.value"></div>' +
+              '</div>' +
+              '<div class="item-actions"><button class="btn btn-danger" type="button" onclick="state.gallery.splice(' + i + ',1);renderGalleryList();">حذف</button></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+    function addGalleryItem() { state.gallery.unshift({ title: 'نشاط جديد', tag: 'حفلات التكريم', url: '' }); renderGalleryList(); }
+    async function uploadGalleryImg(i, input) {
+      if (!input.files || !input.files[0]) return;
+      try { state.gallery[i].url = await uploadFileToDrive(input.files[0]); renderGalleryList(); }
+      catch (e) { showToast('خطأ: ' + e.message); }
+    }
+
+    /* حفظ ونشر الكل */
+    async function saveAllChanges() {
+      const btn = document.getElementById('saveAllBtn');
+      const st = document.getElementById('saveStatus');
+      ['orgName', 'orgNameEn', 'address', 'workDays', 'whatsappDisplay', 'phone', 'shamCashCode', 'announcement', 'logoUrl'].forEach(function(k) {
+        state.settings[k] = document.getElementById('s_' + k).value.trim();
+      });
+      state.hero = {
+        kicker: document.getElementById('h_kicker').value.trim(),
+        title: document.getElementById('h_title').value.trim(),
+        lead: document.getElementById('h_lead').value.trim(),
+        rotatingWords: document.getElementById('h_words').value.split('\n').map(function(x) { return x.trim(); }).filter(Boolean)
+      };
+
+      btn.disabled = true; btn.textContent = 'جاري الحفظ والنشر...';
+      try {
+        const out = await apiPost({
+          action: 'saveSiteContent',
+          password: adminPassword,
+          settings: state.settings,
+          siteContent: {
+            hero: state.hero,
+            slides: state.slides,
+            gallery: state.gallery,
+            coverflow: state.coverflow
+          }
+        });
+        if (!out || !out.ok) throw new Error((out && out.error) || 'فشل الحفظ');
+        st.textContent = 'تم الحفظ والنشر بنجاح! ستظهر التعديلات فوراً للزوار.';
+        showToast('تم حفظ ونشر جميع التعديلات');
+      } catch (e) {
+        st.textContent = 'حدث خطأ أثناء الحفظ: ' + e.message;
+        showToast('فشل الحفظ: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'حفظ ونشر التعديلات على الموقع';
+      }
+    }
+
+    // استئناف الجلسة تلقائياً خلال نفس التبويب
+    document.addEventListener('DOMContentLoaded', async function() {
+      const saved = sessionStorage.getItem('marmara_adm');
+      if (saved) {
+        adminPassword = saved;
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('adminApp').classList.add('active');
+        await loadAdminData();
+      }
+    });
+  </script>
+</body>
+</html>
