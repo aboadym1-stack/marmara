@@ -125,6 +125,27 @@
     .save-bar-inner { max-width: 1140px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .save-status { font-size: 13px; color: var(--ink-2); }
 
+    /* مفاتيح إظهار وإخفاء الأقسام */
+    .vis-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .vis-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px; background: #FAFCFF; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--navy-900); }
+    .vis-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--turq-600); cursor: pointer; flex-shrink: 0; }
+
+    .check-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--turq-50); border: 1.5px solid var(--turq-100); color: var(--navy-900); padding: 9px 13px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .check-pill input { width: 17px; height: 17px; accent-color: var(--turq-600); cursor: pointer; }
+
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
+
+    .ref-pill { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; background: var(--navy-900); color: #5EEAD4; padding: 2px 9px; border-radius: 6px; direction: ltr; display: inline-block; }
+    .transport-pill { font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+    .transport-pill.none { background: var(--surface); color: var(--ink-2); border-color: var(--border); }
+
+    .reg-filters-5 { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr auto; gap: 10px; margin-bottom: 16px; align-items: center; }
+
+    @media (max-width: 820px) {
+      .vis-grid, .reg-filters-5 { grid-template-columns: 1fr; }
+    }
+
     .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: var(--navy-900); color: var(--white); padding: 10px 20px; border-radius: 8px; font-size: 13.5px; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .toast.show { opacity: 1; }
 
@@ -165,12 +186,13 @@
 
     <div class="container">
       <div class="tabs">
-        <button class="tab-btn active" type="button" onclick="openTab('tabTheme', this)">1. الهوية والألوان والخطوط</button>
-        <button class="tab-btn" type="button" onclick="openTab('tabTexts', this)">2. نصوص الموقع والأقسام</button>
+        <button class="tab-btn active" type="button" onclick="openTab('tabTheme', this)">1. الهوية والألوان والأمان</button>
+        <button class="tab-btn" type="button" onclick="openTab('tabTexts', this)">2. النصوص والأسئلة والتقويم</button>
         <button class="tab-btn" type="button" onclick="openTab('tabMedia', this)">3. الشرائح والمعرض</button>
         <button class="tab-btn" type="button" onclick="openTab('tabCoverflow', this)">4. بطاقات 3D</button>
         <button class="tab-btn" type="button" onclick="openTab('tabGrades', this)">5. الصفوف والأقساط</button>
         <button class="tab-btn" type="button" onclick="openTab('tabRegs', this); loadRegistrations();">6. طلبات التسجيل <span class="tab-badge" id="regCountBadge">0</span></button>
+        <button class="tab-btn" type="button" onclick="openTab('tabJobs', this); loadJobs();">7. طلبات التوظيف <span class="tab-badge" id="jobCountBadge">0</span></button>
       </div>
 
       <!-- 1. الهوية والألوان والخطوط -->
@@ -188,6 +210,8 @@
             <div class="field"><label>رقم الهاتف المباشر</label><input id="s_phone" dir="ltr"></div>
             <div class="field full"><label>رمز حساب شام كاش</label><input id="s_shamCashCode" dir="ltr"></div>
             <div class="field full"><label>شريط الإعلان العاجل (اتركه فارغاً لإخفائه)</label><input id="s_announcement" placeholder="مثال: بدأ التسجيل للعام الدراسي الجديد..."></div>
+            <div class="field"><label>البريد الإلكتروني لإشعارات التسجيل الفورية</label><input type="email" id="s_notifyEmail" dir="ltr" placeholder="بريد المدير (اتركه فارغاً لاستخدام بريد الحساب)"></div>
+            <div class="field"><label>تفعيل الإشعار الفوري عبر البريد عند وصول طلب</label><select id="s_enableEmailAlerts"><option value="نعم">نعم — أرسل إشعاراً فورياً لكل طلب جديد</option><option value="لا">لا — إيقاف إشعارات البريد</option></select></div>
             <div class="field full">
               <label>الشعار الرسمي للمؤسسة</label>
               <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
@@ -240,82 +264,146 @@
           </div>
           <div class="font-preview" id="fontPreviewBox">معاينة الخط: مؤسسة مرمرة التعليمية — تعليم نظامي متكامل من الروضة وحتى البكالوريا.</div>
         </div>
+
+        <div class="card">
+          <div class="card-head"><h3>إظهار وإخفاء أقسام الموقع للزوار</h3></div>
+          <p style="font-size:13px;color:var(--ink-2);margin-bottom:12px;">يمكنك إخفاء أي قسم مؤقتاً (مثل التسجيل خارج الموسم) دون حذف بياناته، ثم إظهاره بضغطة واحدة.</p>
+          <div class="vis-grid" id="visibilityGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>الأمان وتغيير كلمة مرور المدير</h3></div>
+          <div class="grid-3">
+            <div class="field"><label>كلمة المرور الحالية</label><input type="password" id="cp_current" placeholder="أدخل كلمة المرور الحالية"></div>
+            <div class="field"><label>كلمة المرور الجديدة (6 أحرف على الأقل)</label><input type="password" id="cp_new" placeholder="كلمة المرور الجديدة"></div>
+            <div class="field"><label>تأكيد كلمة المرور الجديدة</label><input type="password" id="cp_confirm" placeholder="أعد كتابة كلمة المرور"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px;">
+            <small style="color:var(--ink-2);">تُحفظ كلمة المرور بأمان داخل خادم Apps Script (PropertiesService) مع جلسة مشفّرة صالحة 6 ساعات.</small>
+            <button class="btn btn-navy btn-sm" id="cpBtn" type="button" onclick="handleChangePassword()">تحديث كلمة المرور الآن</button>
+          </div>
+        </div>
       </section>
 
-      <!-- 2. نصوص الموقع والأقسام -->
+      <!-- 2. نصوص الموقع والأقسام والأسئلة والتقويم -->
       <section class="panel" id="tabTexts">
-        <div class="card">
-          <div class="card-head"><h3>نصوص الواجهة الرئيسية (Hero) والإحصاءات السريعة</h3></div>
-          <div class="grid-2">
-            <div class="field"><label>الشارة العلوية (العام الدراسي)</label><input id="h_kicker"></div>
-            <div class="field"><label>العنوان الرئيسي</label><input id="h_title"></div>
-            <div class="field"><label>الكلمة الثابتة قبل النص المتبدّل</label><input id="h_rotatingPrefix"></div>
-            <div class="field"><label>نص الزر الأساسي</label><input id="h_btnPrimary"></div>
-            <div class="field"><label>نص الزر الثانوي</label><input id="h_btnSecondary"></div>
-            <div class="field full"><label>الوصف التعريفي أسفل العنوان</label><textarea id="h_lead" rows="2"></textarea></div>
-            <div class="field full"><label>الكلمات المتبدّلة (عبارة في كل سطر)</label><textarea id="h_words" rows="3"></textarea></div>
+        <div class="subtabs">
+          <button class="subtab active" type="button" onclick="openTextSub('subHero', this)">الواجهة والإحصاءات</button>
+          <button class="subtab" type="button" onclick="openTextSub('subSections', this)">الأقسام والمعايير والآراء</button>
+          <button class="subtab" type="button" onclick="openTextSub('subFaq', this)">الأسئلة الشائعة (FAQ)</button>
+          <button class="subtab" type="button" onclick="openTextSub('subCalRes', this)">التقويم المدرسي والموارد</button>
+        </div>
+
+        <div class="subpanel active" id="subHero">
+          <div class="card">
+            <div class="card-head"><h3>نصوص الواجهة الرئيسية (Hero) والإحصاءات السريعة</h3></div>
+            <div class="grid-2">
+              <div class="field"><label>الشارة العلوية (العام الدراسي)</label><input id="h_kicker"></div>
+              <div class="field"><label>العنوان الرئيسي</label><input id="h_title"></div>
+              <div class="field"><label>الكلمة الثابتة قبل النص المتبدّل</label><input id="h_rotatingPrefix"></div>
+              <div class="field"><label>نص الزر الأساسي</label><input id="h_btnPrimary"></div>
+              <div class="field"><label>نص الزر الثانوي</label><input id="h_btnSecondary"></div>
+              <div class="field full"><label>الوصف التعريفي أسفل العنوان</label><textarea id="h_lead" rows="2"></textarea></div>
+              <div class="field full"><label>الكلمات المتبدّلة (عبارة في كل سطر)</label><textarea id="h_words" rows="3"></textarea></div>
+            </div>
+            <div style="margin-top:8px;">
+              <label style="display:block;margin-bottom:8px;">المربعات الثلاثة داخل الواجهة:</label>
+              <div class="grid-3" id="heroStatsEdit"></div>
+            </div>
           </div>
-          <div style="margin-top:8px;">
-            <label style="display:block;margin-bottom:8px;">المربعات الثلاثة داخل الواجهة:</label>
-            <div class="grid-3" id="heroStatsEdit"></div>
+
+          <div class="card">
+            <div class="card-head"><h3>شريط المؤشرات الأربع (الإنجازات والعدّادات) وشريط الكلمات المتحرك</h3></div>
+            <div class="grid-2" id="trustStatsEdit"></div>
+            <div class="field full" style="margin-top:10px;">
+              <label>عبارات الشريط المتحرك (Marquee) — اكتب كل عبارة في سطر</label>
+              <textarea id="marqueeEdit" rows="4"></textarea>
+            </div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-head"><h3>شريط المؤشرات الأربع (العدّادات) وشريط الكلمات المتحرك</h3></div>
-          <div class="grid-2" id="trustStatsEdit"></div>
-          <div class="field full" style="margin-top:10px;">
-            <label>عبارات الشريط المتحرك (Marquee) — اكتب كل عبارة في سطر</label>
-            <textarea id="marqueeEdit" rows="4"></textarea>
+        <div class="subpanel" id="subSections">
+          <div class="card">
+            <div class="card-head"><h3>عناوين وأوصاف الأقسام والدفع والتوظيف والتذييل</h3></div>
+            <div class="grid-2">
+              <div class="field"><label>01. عنوان قسم العرض التفاعلي 3D</label><input id="sec_sec3dTitle"></div>
+              <div class="field"><label>01. وصف العرض التفاعلي 3D</label><input id="sec_sec3dDesc"></div>
+              <div class="field"><label>02. عنوان قسم الدليل الأكاديمي</label><input id="sec_sec01Title"></div>
+              <div class="field"><label>02. وصف الدليل الأكاديمي</label><input id="sec_sec01Desc"></div>
+              <div class="field"><label>03. عنوان قسم المعرض</label><input id="sec_sec02Title"></div>
+              <div class="field"><label>03. وصف المعرض</label><input id="sec_sec02Desc"></div>
+              <div class="field"><label>عنوان قسم المعايير التربوية</label><input id="sec_sec03Title"></div>
+              <div class="field"><label>وصف المعايير التربوية</label><input id="sec_sec03Desc"></div>
+              <div class="field"><label>عنوان قسم الأسئلة الشائعة</label><input id="sec_secFaqTitle"></div>
+              <div class="field"><label>وصف قسم الأسئلة الشائعة</label><input id="sec_secFaqDesc"></div>
+              <div class="field"><label>عنوان قسم التقويم والموارد</label><input id="sec_secCalTitle"></div>
+              <div class="field"><label>وصف قسم التقويم والموارد</label><input id="sec_secCalDesc"></div>
+              <div class="field"><label>04. عنوان قسم التسجيل المبدئي</label><input id="sec_sec04Title"></div>
+              <div class="field"><label>04. وصف قسم التسجيل</label><input id="sec_sec04Desc"></div>
+              <div class="field"><label>عنوان شريط الدعوة للتسجيل (CTA)</label><input id="sec_ctaTitle"></div>
+              <div class="field"><label>وصف شريط الدعوة للتسجيل</label><input id="sec_ctaDesc"></div>
+              <div class="field"><label>05. عنوان بوابة شام كاش</label><input id="pay_title"></div>
+              <div class="field"><label>05. وصف بوابة شام كاش</label><input id="pay_subtitle"></div>
+              <div class="field full"><label>خطوات الدفع عبر شام كاش (خطوة في كل سطر)</label><textarea id="pay_steps" rows="3"></textarea></div>
+              <div class="field"><label>عنوان شريط التوظيف (انضم لكادرنا)</label><input id="sec_secCareersTitle"></div>
+              <div class="field"><label>وصف شريط التوظيف</label><input id="sec_secCareersDesc"></div>
+              <div class="field"><label>06. عنوان قسم الموقع والتواصل</label><input id="sec_sec06Title"></div>
+              <div class="field"><label>نص حقوق النشر (التذييل)</label><input id="ft_copy"></div>
+              <div class="field full"><label>النبذة التعريفية في التذييل</label><textarea id="ft_desc" rows="2"></textarea></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>بطاقات المعايير التربوية</h3>
+              <button class="btn btn-turq btn-sm" type="button" onclick="addPillar()">+ إضافة معيار</button>
+            </div>
+            <div id="pillarsEditList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>خطوات منهجية القبول</h3>
+              <button class="btn btn-turq btn-sm" type="button" onclick="addProcessStep()">+ إضافة خطوة</button>
+            </div>
+            <div id="processEditList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>انطباعات وآراء أولياء الأمور</h3>
+              <button class="btn btn-turq btn-sm" type="button" onclick="addTestimonial()">+ إضافة رأي</button>
+            </div>
+            <div id="testimonialsEditList"></div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-head"><h3>عناوين وأوصاف الأقسام والدفع والتذييل</h3></div>
-          <div class="grid-2">
-            <div class="field"><label>01. عنوان قسم الدليل الأكاديمي</label><input id="sec_sec01Title"></div>
-            <div class="field"><label>01. وصف الدليل الأكاديمي</label><input id="sec_sec01Desc"></div>
-            <div class="field"><label>3D. عنوان قسم العرض التفاعلي</label><input id="sec_sec3dTitle"></div>
-            <div class="field"><label>3D. وصف العرض التفاعلي</label><input id="sec_sec3dDesc"></div>
-            <div class="field"><label>02. عنوان قسم المعرض</label><input id="sec_sec02Title"></div>
-            <div class="field"><label>02. وصف المعرض</label><input id="sec_sec02Desc"></div>
-            <div class="field"><label>03. عنوان قسم المعايير التربوية</label><input id="sec_sec03Title"></div>
-            <div class="field"><label>03. وصف المعايير التربوية</label><input id="sec_sec03Desc"></div>
-            <div class="field"><label>عنوان شريط الدعوة للتسجيل (CTA)</label><input id="sec_ctaTitle"></div>
-            <div class="field"><label>وصف شريط الدعوة للتسجيل</label><input id="sec_ctaDesc"></div>
-            <div class="field"><label>04. عنوان قسم التسجيل المبدئي</label><input id="sec_sec04Title"></div>
-            <div class="field"><label>04. وصف قسم التسجيل</label><input id="sec_sec04Desc"></div>
-            <div class="field"><label>05. عنوان بوابة شام كاش</label><input id="pay_title"></div>
-            <div class="field"><label>05. وصف بوابة شام كاش</label><input id="pay_subtitle"></div>
-            <div class="field full"><label>خطوات الدفع عبر شام كاش (خطوة في كل سطر)</label><textarea id="pay_steps" rows="3"></textarea></div>
-            <div class="field"><label>06. عنوان قسم الموقع والتواصل</label><input id="sec_sec06Title"></div>
-            <div class="field"><label>نص حقوق النشر (التذييل)</label><input id="ft_copy"></div>
-            <div class="field full"><label>النبذة التعريفية في التذييل</label><textarea id="ft_desc" rows="2"></textarea></div>
+        <div class="subpanel" id="subFaq">
+          <div class="card">
+            <div class="card-head">
+              <h3>إدارة الأسئلة الشائعة لأولياء الأمور (FAQ)</h3>
+              <button class="btn btn-turq btn-sm" type="button" onclick="addFaqItem()">+ إضافة سؤال جديد</button>
+            </div>
+            <div id="faqEditList"></div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <h3>بطاقات المعايير التربوية (القسم 03)</h3>
-            <button class="btn btn-turq btn-sm" type="button" onclick="addPillar()">+ إضافة معيار</button>
+        <div class="subpanel" id="subCalRes">
+          <div class="card">
+            <div class="card-head">
+              <h3>التقويم المدرسي السنوي (مواعيد التسجيل والدوام والامتحانات)</h3>
+              <button class="btn btn-turq btn-sm" type="button" onclick="addCalendarEvent()">+ إضافة موعد جديد</button>
+            </div>
+            <div id="calendarEditList"></div>
           </div>
-          <div id="pillarsEditList"></div>
-        </div>
 
-        <div class="card">
-          <div class="card-head">
-            <h3>خطوات منهجية القبول</h3>
-            <button class="btn btn-turq btn-sm" type="button" onclick="addProcessStep()">+ إضافة خطوة</button>
+          <div class="card">
+            <div class="card-head">
+              <h3>الجداول والإعلانات والموارد الرسمية</h3>
+              <button class="btn btn-turq btn-sm" type="button" onclick="addResourceItem()">+ إضافة جدول أو رابط</button>
+            </div>
+            <div id="resourcesEditList"></div>
           </div>
-          <div id="processEditList"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h3>انطباعات وآراء أولياء الأمور</h3>
-            <button class="btn btn-turq btn-sm" type="button" onclick="addTestimonial()">+ إضافة رأي</button>
-          </div>
-          <div id="testimonialsEditList"></div>
         </div>
       </section>
 
@@ -351,6 +439,11 @@
             <div class="field"><label>اسم التبويب الثالث</label><input id="cfTabName_honors"></div>
             <div class="field"><label>سرعة الدوران التلقائي بالثواني (0 للإيقاف)</label><input type="number" step="0.5" min="0" max="20" id="cfIntervalSec"></div>
           </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+            <label class="check-pill"><input type="checkbox" id="cfHide_features"> إخفاء النص السفلي على صور المميزات</label>
+            <label class="check-pill"><input type="checkbox" id="cfHide_teachers"> إخفاء النص السفلي على ملصقات الكادر</label>
+            <label class="check-pill"><input type="checkbox" id="cfHide_honors"> إخفاء النص السفلي على ملصقات الأوائل</label>
+          </div>
           <div class="subtabs">
             <button class="subtab active" type="button" onclick="switchCfCategory('features', this)">مميزات المؤسسة</button>
             <button class="subtab" type="button" onclick="switchCfCategory('teachers', this)">الكادر التعليمي</button>
@@ -378,11 +471,20 @@
         <div class="card">
           <div class="card-head">
             <h3>طلبات التسجيل المبدئي الواردة من الموقع</h3>
-            <button class="btn btn-navy btn-sm" type="button" onclick="loadRegistrations(true)">🔄 تحديث القائمة</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-turq btn-sm" type="button" onclick="exportRegistrationsCsv()">📥 تصدير إكسل (CSV)</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="printRegistrationsReport()">🖨️ طباعة الكشف</button>
+              <button class="btn btn-navy btn-sm" type="button" onclick="loadRegistrations(true)">🔄 تحديث</button>
+            </div>
           </div>
-          <div class="reg-filters">
-            <input id="regSearch" placeholder="بحث باسم الطالب أو ولي الأمر أو الهاتف..." oninput="renderRegistrations()">
+          <div class="reg-filters-5">
+            <input id="regSearch" placeholder="بحث بالاسم أو الرقم المرجعي أو الهاتف..." oninput="renderRegistrations()">
             <select id="regStageFilter" onchange="renderRegistrations()"><option value="">كل المراحل</option></select>
+            <select id="regTransportFilter" onchange="renderRegistrations()">
+              <option value="">المواصلات (الكل)</option>
+              <option value="نعم">يحتاج مواصلات</option>
+              <option value="لا">لا يحتاج مواصلات</option>
+            </select>
             <select id="regStatusFilter" onchange="renderRegistrations()">
               <option value="">كل الحالات</option>
               <option value="جديد">جديد</option>
@@ -393,6 +495,33 @@
             <span style="font-size:13px;color:var(--ink-2);font-weight:600;" id="regSummaryText"></span>
           </div>
           <div id="regsList"></div>
+        </div>
+      </section>
+
+      <!-- 7. طلبات التوظيف (انضم لكادرنا) -->
+      <section class="panel" id="tabJobs">
+        <div class="card">
+          <div class="card-head">
+            <h3>طلبات الانضمام للكادر التعليمي (التوظيف)</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-turq btn-sm" type="button" onclick="exportJobsCsv()">📥 تصدير إكسل (CSV)</button>
+              <button class="btn btn-navy btn-sm" type="button" onclick="loadJobs(true)">🔄 تحديث</button>
+            </div>
+          </div>
+          <div class="reg-filters">
+            <input id="jobSearch" placeholder="بحث بالاسم أو التخصص أو الشهادة أو الهاتف..." oninput="renderJobs()">
+            <select id="jobStatusFilter" onchange="renderJobs()">
+              <option value="">كل الحالات</option>
+              <option value="جديد">جديد</option>
+              <option value="تمت المراجعة">تمت المراجعة</option>
+              <option value="مقابلة">مقابلة</option>
+              <option value="مقبول">مقبول</option>
+              <option value="معتذر">معتذر</option>
+            </select>
+            <span></span>
+            <span style="font-size:13px;color:var(--ink-2);font-weight:600;" id="jobSummaryText"></span>
+          </div>
+          <div id="jobsList"></div>
         </div>
       </section>
     </div>
@@ -431,7 +560,7 @@
         whatsappDisplay: '00905526999650', phone: '0980298183',
         shamCashCode: '014e4fd42f8001b28b3286c7621b1508',
         logoUrl: 'https://lh3.googleusercontent.com/d/1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24=w1000',
-        announcement: ''
+        announcement: '', notifyEmail: '', enableEmailAlerts: 'نعم'
       },
       theme: Object.assign({}, OFFICIAL_THEME),
       hero: {
@@ -448,11 +577,16 @@
         btnPrimary: 'استعراض تفاصيل الصفوف',
         btnSecondary: 'حجز مقعد للعام الجديد'
       },
+      visibility: {
+        showcase3d: true, academics: true, gallery: true, pillars: true,
+        testimonials: true, faq: true, calendar: true, resources: true,
+        admissions: true, careers: true, payment: true, campus: true
+      },
       stats: [
-        { count: 4, label: 'مراحل تعليمية متكاملة' },
-        { count: 15, label: 'صفاً وفئة دراسية منظّمة' },
-        { count: 2, label: 'فوج صباحي ومسائي' },
-        { count: 3, label: 'برامج تقوية ولغات' }
+        { count: '97.5%', label: 'أعلى معدل في الشهادة الثانوية' },
+        { count: '15+', label: 'قبولاً في الكليات الطبية' },
+        { count: '4', label: 'مراحل تعليمية من الروضة للبكالوريا' },
+        { count: '2', label: 'فوجان صباحي ومسائي منظّمان' }
       ],
       marquee: [
         'رياض الأطفال (3 فئات)', 'المرحلة الابتدائية (1 – 6)', 'المرحلة الإعدادية (7 – 9)',
@@ -471,7 +605,13 @@
         ctaDesc: 'تواصل مباشرة مع إدارة مؤسسة مرمرة التعليمية أو ابدأ التسجيل المبدئي الآن.',
         sec04Title: 'تقديم طلب تسجيل مبدئي',
         sec04Desc: 'تُحفظ طلبات التسجيل مباشرة في سجل الإدارة المعتمد، وسيتواصل معكم قسم شؤون الطلاب لتحديد موعد تثبيت القيد واستلام الوثائق.',
-        sec06Title: 'زيارتنا في مقر المؤسسة أو التواصل المباشر'
+        sec06Title: 'زيارتنا في مقر المؤسسة أو التواصل المباشر',
+        secFaqTitle: 'أكثر الاستفسارات تكراراً حول التسجيل والدوام',
+        secFaqDesc: 'معلومات واضحة حول المواصلات، الحسومات، الأقساط، والكثافة الصفية لتسهيل قراركم.',
+        secCalTitle: 'مواعيد العام الدراسي والموارد المعتمدة',
+        secCalDesc: 'تابع أهم التواريخ الدراسية ومواعيد المذاكرات والامتحانات والملفات الرسمية للمؤسسة.',
+        secCareersTitle: 'هل أنت معلم أو مختص تربوي متميز؟',
+        secCareersDesc: 'ترحب مؤسسة مرمرة التعليمية بالكفاءات التدريسية في جميع الاختصاصات للانضمام إلى أسرتها التربوية.'
       },
       pillars: [
         { num: '01 / المنهج والتأسيس', title: 'تدرّج أكاديمي مترابط', desc: 'مسار متكامل يبدأ بتأسيس الطفل تربوياً في فئات الروضة الثلاث، ويبني مهاراته العلمية حتى اجتياز الشهادتين الإعدادية والثانوية بتفوق.', tags: ['الروضة', 'الابتدائية', 'الإعدادية', 'الثانوية'] },
@@ -488,6 +628,21 @@
         { text: '«وضوح المواليد والأقساط وتقسيم الأفواج الصباحي والمسائي وفّر علينا أسئلة كثيرة قبل التوجه للمدرسة.»', initials: 'و.أ', author: 'ولي أمر طالب', role: 'المرحلة الابتدائية' },
         { text: '«متابعة دورات التقوية والنماذج الامتحانية للشهادتين ساعدت الطالب على تنظيم وقته ومراجعة نقاط الضعف.»', initials: 'أ.م', author: 'أسرة طالب شهادة', role: 'التاسع والبكالوريا' },
         { text: '«إمكانية نسخ رمز شام كاش أو إرسال الإيصال مباشرة عبر واتساب جعلت إجراءات الدفع أسرع وأوضح.»', initials: 'م.ح', author: 'ولي أمر', role: 'فئات الروضة' }
+      ],
+      faq: [
+        { q: 'هل تتوفر خدمة المواصلات المدرسية للطلاب؟', a: 'نعم، تتوفر خطوط نقل منظّمة تغطي أحياء مدينة مارع والمناطق القريبة، ويمكنك تحديد موقع سكن الطالب اختيارياً عند التسجيل لتأكيد التغطية والتكلفة.' },
+        { q: 'هل يوجد حسومات للأخوة أو للطلاب المتفوقين؟', a: 'نعم، تعتمد إدارة المؤسسة حسومات خاصة للأخوة المسجّلين معاً، إضافة إلى منح وحسومات تشجيعية لأوائل الشهادتين الإعدادية والثانوية.' },
+        { q: 'ما هي آلية تسديد الأقساط الدراسية؟', a: 'يمكن تسديد الأقساط نقداً في الإدارة أو عبر التحويل الإلكتروني المباشر على حساب شام كاش الرسمي، على دفعات ميسّرة تُحدَّد عند تثبيت القيد.' }
+      ],
+      calendar: [
+        { date: 'مفتوح الآن', category: 'تسجيل', title: 'استقبال طلبات التسجيل للعام الدراسي 2026 – 2027م', desc: 'لجميع المراحل من الروضة حتى البكالوريا ودورات التقوية واللغات.' },
+        { date: 'بداية العام', category: 'دوام', title: 'توزيع الشُعب واستلام الجداول الدراسية', desc: 'تثبيت القيد وتحديد الفوج الصباحي أو المسائي والكتب المقررة.' },
+        { date: 'دوري شهري', category: 'امتحانات', title: 'مذاكرات وسبر وزاري تجريبي للشهادتين', desc: 'اختبارات قياس مستوى لطلاب التاسع والبكالوريا ومعالجة نقاط الضعف.' }
+      ],
+      resources: [
+        { title: 'دليل المواليد وشروط القبول 2026 – 2027م', tag: 'تعليمات رسمية', url: '#academics' },
+        { title: 'طلب تسجيل طالب جديد إلكترونياً', tag: 'خدمة إلكترونية', url: '#admissions' },
+        { title: 'بيانات التحويل المالي عبر شام كاش', tag: 'الشؤون المالية', url: '#payment' }
       ],
       payment: {
         title: 'تسديد الأقساط عبر شام كاش',
@@ -510,8 +665,9 @@
         { title: 'تكريم الطلاب والشهادات', tag: 'حفلات التكريم', url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=75' }
       ],
       coverflow: {
-        intervalSec: 3.5,
+        intervalSec: 2.2,
         tabNames: { features: 'مميزات المؤسسة', teachers: 'الكادر التعليمي', honors: 'الأوائل والتفوق' },
+        hideOverlay: { features: false, teachers: true, honors: true },
         features: [
           { badge: '01 • نظام الدوام', title: 'فوجان صباحي ومسائي', desc: 'تنظيم دقيق للشُعب الدراسية لتناسب ظروف الأسر.', foot: 'السبت – الخميس', photo: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=75' }
         ],
@@ -530,9 +686,10 @@
       ]
     };
 
-    let adminPassword = '';
+    let adminToken = '';
     let state = JSON.parse(JSON.stringify(FALLBACK));
     let registrations = [];
+    let jobApps = [];
     let activeCfCat = 'features';
     let activeGradeStageFilter = 'الكل';
     let openGradeIds = new Set();
@@ -576,13 +733,28 @@
       window._tt = setTimeout(function() { t.classList.remove('show'); }, 2800);
     }
 
+    function forceRelogin(msg) {
+      adminToken = '';
+      sessionStorage.removeItem('marmara_token');
+      document.getElementById('adminApp').classList.remove('active');
+      document.getElementById('loginScreen').style.display = 'flex';
+      const err = document.getElementById('loginError');
+      if (err && msg) { err.textContent = msg; err.classList.add('show'); }
+    }
+
     async function apiPost(payload) {
+      const body = Object.assign({}, payload);
+      if (adminToken && body.action !== 'login') body.token = adminToken;
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(body)
       });
-      return await res.json();
+      const out = await res.json();
+      if (out && out.expired) {
+        forceRelogin(out.error || 'انتهت صلاحية الجلسة، يرجى تسجيل الدخول مجدداً.');
+      }
+      return out;
     }
 
     async function handleLogin(e) {
@@ -595,15 +767,16 @@
 
       try {
         const out = await apiPost({ action: 'login', password: pass });
-        if (!out || !out.ok) {
+        if (!out || !out.ok || !out.token) {
           err.textContent = (out && out.error) || 'كلمة المرور غير صحيحة';
           err.classList.add('show');
           return;
         }
-        adminPassword = pass;
-        sessionStorage.setItem('marmara_adm', pass);
+        adminToken = out.token;
+        sessionStorage.setItem('marmara_token', adminToken);
+        document.getElementById('adminPass').value = '';
         await loadAdminData();
-        await loadRegistrations();
+        await Promise.all([loadRegistrations(), loadJobs()]);
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('adminApp').classList.add('active');
       } catch (ex) {
@@ -614,20 +787,50 @@
       }
     }
 
-    function logout() {
+    async function logout() {
+      try { if (adminToken) await apiPost({ action: 'logout' }); } catch (e) {}
+      sessionStorage.removeItem('marmara_token');
       sessionStorage.removeItem('marmara_adm');
       location.reload();
+    }
+
+    async function handleChangePassword() {
+      const cur = document.getElementById('cp_current').value;
+      const nw = document.getElementById('cp_new').value.trim();
+      const cf = document.getElementById('cp_confirm').value.trim();
+      if (!cur || !nw) { showToast('يرجى تعبئة كلمة المرور الحالية والجديدة'); return; }
+      if (nw.length < 6) { showToast('كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل'); return; }
+      if (nw !== cf) { showToast('تأكيد كلمة المرور غير مطابق'); return; }
+      const btn = document.getElementById('cpBtn');
+      btn.disabled = true; btn.textContent = 'جاري التحديث...';
+      try {
+        const out = await apiPost({ action: 'changePassword', currentPassword: cur, newPassword: nw });
+        if (!out || !out.ok) throw new Error((out && out.error) || 'فشل تغيير كلمة المرور');
+        if (out.token) {
+          adminToken = out.token;
+          sessionStorage.setItem('marmara_token', adminToken);
+        }
+        document.getElementById('cp_current').value = '';
+        document.getElementById('cp_new').value = '';
+        document.getElementById('cp_confirm').value = '';
+        showToast('تم تغيير كلمة مرور المدير بنجاح');
+      } catch (e) {
+        showToast('خطأ: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'تحديث كلمة المرور الآن';
+      }
     }
 
     async function loadAdminData() {
       showToast('جاري تحميل بيانات الموقع...');
       try {
-        const res = await fetch(API_URL + '?t=' + Date.now(), { cache: 'no-store' });
-        const remote = await res.json();
-        if (remote && remote.settings) state.settings = Object.assign({}, FALLBACK.settings, remote.settings);
-        if (remote && Array.isArray(remote.grades) && remote.grades.length) state.grades = remote.grades;
-        const sc = (remote && remote.siteContent) || {};
+        const remote = await apiPost({ action: 'getAdminState' });
+        if (!remote || !remote.ok) return;
+        if (remote.settings) state.settings = Object.assign({}, FALLBACK.settings, remote.settings);
+        if (Array.isArray(remote.grades) && remote.grades.length) state.grades = remote.grades;
+        const sc = remote.siteContent || {};
         if (sc.theme) state.theme = Object.assign({}, OFFICIAL_THEME, sc.theme);
+        if (sc.visibility) state.visibility = Object.assign({}, FALLBACK.visibility, sc.visibility);
         if (sc.hero) state.hero = Object.assign({}, FALLBACK.hero, sc.hero);
         if (Array.isArray(sc.stats) && sc.stats.length) state.stats = sc.stats;
         if (Array.isArray(sc.marquee) && sc.marquee.length) state.marquee = sc.marquee;
@@ -635,14 +838,18 @@
         if (Array.isArray(sc.pillars) && sc.pillars.length) state.pillars = sc.pillars;
         if (Array.isArray(sc.process) && sc.process.length) state.process = sc.process;
         if (Array.isArray(sc.testimonials) && sc.testimonials.length) state.testimonials = sc.testimonials;
+        if (Array.isArray(sc.faq) && sc.faq.length) state.faq = sc.faq;
+        if (Array.isArray(sc.calendar) && sc.calendar.length) state.calendar = sc.calendar;
+        if (Array.isArray(sc.resources) && sc.resources.length) state.resources = sc.resources;
         if (sc.payment) state.payment = Object.assign({}, FALLBACK.payment, sc.payment);
         if (sc.footer) state.footer = Object.assign({}, FALLBACK.footer, sc.footer);
         if (Array.isArray(sc.slides) && sc.slides.length) state.slides = sc.slides;
         if (Array.isArray(sc.gallery) && sc.gallery.length) state.gallery = sc.gallery;
         if (sc.coverflow) {
           state.coverflow = {
-            intervalSec: sc.coverflow.intervalSec != null ? sc.coverflow.intervalSec : 3.5,
+            intervalSec: sc.coverflow.intervalSec != null ? sc.coverflow.intervalSec : 2.2,
             tabNames: Object.assign({}, FALLBACK.coverflow.tabNames, sc.coverflow.tabNames || {}),
+            hideOverlay: Object.assign({}, FALLBACK.coverflow.hideOverlay, sc.coverflow.hideOverlay || {}),
             features: Array.isArray(sc.coverflow.features) ? sc.coverflow.features : FALLBACK.coverflow.features,
             teachers: Array.isArray(sc.coverflow.teachers) ? sc.coverflow.teachers : FALLBACK.coverflow.teachers,
             honors: Array.isArray(sc.coverflow.honors) ? sc.coverflow.honors : FALLBACK.coverflow.honors
@@ -650,6 +857,13 @@
         }
       } catch (e) {}
       renderAllForms();
+    }
+
+    function openTextSub(id, btn) {
+      document.querySelectorAll('#tabTexts .subpanel').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('#tabTexts .subtab').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
     }
 
     function openTab(id, btn) {
@@ -777,23 +991,104 @@
     }
     function addTestimonial() { state.testimonials.push({ text: '«رأي ولي أمر جديد»', initials: 'و.أ', author: 'ولي أمر', role: 'المرحلة الابتدائية' }); renderTestimonialsEdit(); }
 
+    function renderVisibilityGrid() {
+      const items = [
+        { k: 'showcase3d', label: '01. قسم العرض التفاعلي 3D' },
+        { k: 'academics', label: '02. الدليل الأكاديمي والصفوف' },
+        { k: 'gallery', label: '03. معرض التخرج والتكريم' },
+        { k: 'pillars', label: 'قسم الهوية والمعايير التربوية' },
+        { k: 'testimonials', label: 'قسم آراء أولياء الأمور' },
+        { k: 'faq', label: 'قسم الأسئلة الشائعة (FAQ)' },
+        { k: 'calendar', label: 'التقويم المدرسي السنوي' },
+        { k: 'resources', label: 'الجداول والموارد الرسمية' },
+        { k: 'admissions', label: '04. نموذج التسجيل المبدئي' },
+        { k: 'payment', label: '05. الدفع عبر شام كاش' },
+        { k: 'careers', label: 'بوابة التوظيف (انضم لكادرنا)' },
+        { k: 'campus', label: '06. الخريطة وقنوات التواصل' }
+      ];
+      const v = Object.assign({}, FALLBACK.visibility, state.visibility || {});
+      state.visibility = v;
+      document.getElementById('visibilityGrid').innerHTML = items.map(function(it) {
+        const checked = v[it.k] !== false ? ' checked' : '';
+        return '<label class="vis-item"><span>' + esc(it.label) + '</span><input type="checkbox"' + checked + ' onchange="state.visibility['' + it.k + '']=this.checked"></label>';
+      }).join('');
+    }
+
+    function renderFaqEdit() {
+      document.getElementById('faqEditList').innerHTML = (state.faq || []).map(function(item, i) {
+        return '<div class="item-box no-img">' +
+          '<div class="field"><label>السؤال #' + (i + 1) + '</label><input value="' + esc(item.q) + '" oninput="state.faq[' + i + '].q=this.value"></div>' +
+          '<div class="field"><label>الإجابة</label><textarea rows="2" oninput="state.faq[' + i + '].a=this.value">' + esc(item.a) + '</textarea></div>' +
+          '<div class="item-actions">' +
+            '<button class="btn btn-outline btn-sm" type="button" onclick="moveArrayItem(state.faq,' + i + ',' + (i - 1) + ');renderFaqEdit();">▲</button>' +
+            '<button class="btn btn-outline btn-sm" type="button" onclick="moveArrayItem(state.faq,' + i + ',' + (i + 1) + ');renderFaqEdit();">▼</button>' +
+            '<button class="btn btn-danger btn-sm" type="button" onclick="state.faq.splice(' + i + ',1);renderFaqEdit();">حذف</button>' +
+          '</div></div>';
+      }).join('');
+    }
+    function addFaqItem() { state.faq.push({ q: 'سؤال جديد؟', a: 'الإجابة الواضحة هنا.' }); renderFaqEdit(); }
+
+    function renderCalendarEdit() {
+      const cats = ['تسجيل', 'دوام', 'امتحانات', 'عطلة', 'فعالية'];
+      document.getElementById('calendarEditList').innerHTML = (state.calendar || []).map(function(ev, i) {
+        const opts = cats.slice();
+        if (ev.category && opts.indexOf(ev.category) === -1) opts.push(ev.category);
+        return '<div class="item-box no-img"><div class="grid-3">' +
+          '<div class="field"><label>التاريخ / التوقيت</label><input value="' + esc(ev.date) + '" placeholder="مثال: 15 أيلول 2026" oninput="state.calendar[' + i + '].date=this.value"></div>' +
+          '<div class="field"><label>التصنيف</label><select onchange="state.calendar[' + i + '].category=this.value">' +
+            opts.map(function(c) { return '<option value="' + esc(c) + '"' + (c === ev.category ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') +
+          '</select></div>' +
+          '<div class="field"><label>عنوان الحدث</label><input value="' + esc(ev.title) + '" oninput="state.calendar[' + i + '].title=this.value"></div>' +
+          '<div class="field full"><label>تفاصيل مختصرة</label><input value="' + esc(ev.desc) + '" oninput="state.calendar[' + i + '].desc=this.value"></div>' +
+          '</div><div class="item-actions">' +
+            '<button class="btn btn-outline btn-sm" type="button" onclick="moveArrayItem(state.calendar,' + i + ',' + (i - 1) + ');renderCalendarEdit();">▲</button>' +
+            '<button class="btn btn-outline btn-sm" type="button" onclick="moveArrayItem(state.calendar,' + i + ',' + (i + 1) + ');renderCalendarEdit();">▼</button>' +
+            '<button class="btn btn-danger btn-sm" type="button" onclick="state.calendar.splice(' + i + ',1);renderCalendarEdit();">حذف</button>' +
+          '</div></div>';
+      }).join('');
+    }
+    function addCalendarEvent() { state.calendar.push({ date: 'قريباً', category: 'دوام', title: 'حدث دراسي جديد', desc: '' }); renderCalendarEdit(); }
+
+    function renderResourcesEdit() {
+      document.getElementById('resourcesEditList').innerHTML = (state.resources || []).map(function(r, i) {
+        return '<div class="item-box no-img"><div class="grid-3">' +
+          '<div class="field"><label>عنوان الملف أو الجدول</label><input value="' + esc(r.title) + '" oninput="state.resources[' + i + '].title=this.value"></div>' +
+          '<div class="field"><label>التصنيف</label><input value="' + esc(r.tag) + '" placeholder="مثال: جدول امتحانات، ملخصات" oninput="state.resources[' + i + '].tag=this.value"></div>' +
+          '<div class="field"><label>الرابط (Google Drive أو قسم)</label><input dir="ltr" value="' + esc(r.url) + '" placeholder="https://..." oninput="state.resources[' + i + '].url=this.value"></div>' +
+          '</div><div class="item-actions">' +
+            '<button class="btn btn-outline btn-sm" type="button" onclick="moveArrayItem(state.resources,' + i + ',' + (i - 1) + ');renderResourcesEdit();">▲</button>' +
+            '<button class="btn btn-outline btn-sm" type="button" onclick="moveArrayItem(state.resources,' + i + ',' + (i + 1) + ');renderResourcesEdit();">▼</button>' +
+            '<button class="btn btn-danger btn-sm" type="button" onclick="state.resources.splice(' + i + ',1);renderResourcesEdit();">حذف</button>' +
+          '</div></div>';
+      }).join('');
+    }
+    function addResourceItem() { state.resources.push({ title: 'جدول أو إعلان جديد', tag: 'إعلان رسمي', url: 'https://' }); renderResourcesEdit(); }
+
     function renderAllForms() {
       const s = state.settings;
-      ['orgName', 'orgNameEn', 'address', 'mapsUrl', 'workDays', 'shiftsText', 'whatsappDisplay', 'phone', 'shamCashCode', 'announcement', 'logoUrl'].forEach(function(k) {
+      ['orgName', 'orgNameEn', 'address', 'mapsUrl', 'workDays', 'shiftsText', 'whatsappDisplay', 'phone', 'shamCashCode', 'announcement', 'notifyEmail', 'enableEmailAlerts', 'logoUrl'].forEach(function(k) {
         const el = document.getElementById('s_' + k);
-        if (el) el.value = s[k] || '';
+        if (el) el.value = s[k] || (k === 'enableEmailAlerts' ? 'نعم' : '');
       });
       previewLogo(s.logoUrl || '');
       renderThemeControls();
+      renderVisibilityGrid();
       renderTextsForms();
+      renderFaqEdit();
+      renderCalendarEdit();
+      renderResourcesEdit();
       renderSlides();
       renderGalleryList();
 
       const tn = (state.coverflow && state.coverflow.tabNames) || FALLBACK.coverflow.tabNames;
+      const ho = (state.coverflow && state.coverflow.hideOverlay) || FALLBACK.coverflow.hideOverlay;
       document.getElementById('cfTabName_features').value = tn.features || 'مميزات المؤسسة';
       document.getElementById('cfTabName_teachers').value = tn.teachers || 'الكادر التعليمي';
       document.getElementById('cfTabName_honors').value = tn.honors || 'الأوائل والتفوق';
-      document.getElementById('cfIntervalSec').value = (state.coverflow && state.coverflow.intervalSec != null) ? state.coverflow.intervalSec : 3.5;
+      document.getElementById('cfIntervalSec').value = (state.coverflow && state.coverflow.intervalSec != null) ? state.coverflow.intervalSec : 2.2;
+      document.getElementById('cfHide_features').checked = Boolean(ho.features);
+      document.getElementById('cfHide_teachers').checked = Boolean(ho.teachers);
+      document.getElementById('cfHide_honors').checked = Boolean(ho.honors);
       renderCfList();
       renderGradesTab();
     }
@@ -826,7 +1121,6 @@
       const base64 = await compressImage(file);
       const out = await apiPost({
         action: 'uploadImage',
-        password: adminPassword,
         fileName: file.name,
         mimeType: 'image/jpeg',
         base64: base64
@@ -1029,7 +1323,7 @@
       }).join('');
     }
 
-    /* ==================== 6. طلبات التسجيل الواردة ==================== */
+    /* ==================== 6. طلبات التسجيل الواردة + تصدير وطباعة ==================== */
     function formatWaForParent(rawPhone) {
       let c = String(rawPhone || '').replace(/[^\d]/g, '');
       if (c.startsWith('00')) c = c.substring(2);
@@ -1038,11 +1332,33 @@
       return c;
     }
 
+    function getFilteredRegistrations() {
+      const q = (document.getElementById('regSearch').value || '').trim().toLowerCase();
+      const stF = document.getElementById('regStageFilter').value;
+      const trF = document.getElementById('regTransportFilter').value;
+      const statusF = document.getElementById('regStatusFilter').value;
+
+      return registrations.filter(function(r) {
+        if (stF && r.stage !== stF) return false;
+        if (statusF && (r.status || 'جديد') !== statusF) return false;
+        if (trF) {
+          const isNeed = (r.needsTransport || '').indexOf('نعم') !== -1 || (r.needsTransport || '').indexOf('استفسار') !== -1;
+          if (trF === 'نعم' && !isNeed) return false;
+          if (trF === 'لا' && isNeed) return false;
+        }
+        if (q) {
+          const hay = (r.id + ' ' + r.studentName + ' ' + r.guardianName + ' ' + r.phone + ' ' + r.grade + ' ' + r.addressText + ' ' + r.needsTransport).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
     async function loadRegistrations(showMsg) {
-      if (!adminPassword) return;
+      if (!adminToken) return;
       if (showMsg) showToast('جاري تحديث قائمة الطلبات...');
       try {
-        const out = await apiPost({ action: 'getRegistrations', password: adminPassword });
+        const out = await apiPost({ action: 'getRegistrations' });
         if (out && out.ok && Array.isArray(out.registrations)) {
           registrations = out.registrations;
           const newCount = registrations.filter(function(r) { return !r.status || r.status === 'جديد'; }).length;
@@ -1063,20 +1379,7 @@
     }
 
     function renderRegistrations() {
-      const q = (document.getElementById('regSearch').value || '').trim().toLowerCase();
-      const stF = document.getElementById('regStageFilter').value;
-      const statusF = document.getElementById('regStatusFilter').value;
-
-      const list = registrations.filter(function(r) {
-        if (stF && r.stage !== stF) return false;
-        if (statusF && (r.status || 'جديد') !== statusF) return false;
-        if (q) {
-          const hay = (r.studentName + ' ' + r.guardianName + ' ' + r.phone + ' ' + r.grade + ' ' + r.addressText).toLowerCase();
-          if (hay.indexOf(q) === -1) return false;
-        }
-        return true;
-      });
-
+      const list = getFilteredRegistrations();
       document.getElementById('regSummaryText').textContent = 'العدد: ' + list.length + ' من ' + registrations.length;
 
       if (!list.length) {
@@ -1088,13 +1391,21 @@
 
       document.getElementById('regsList').innerHTML = list.map(function(r) {
         const waNum = formatWaForParent(r.phone);
-        const msg = 'السلام عليكم أستاذ ' + (r.guardianName || '') + '، معكم إدارة ' + (state.settings.orgName || 'مؤسسة مرمرة التعليمية') + ' بخصوص طلب تسجيل الطالب (' + r.studentName + ') في ' + (r.grade || r.stage) + '.';
+        const msg = 'السلام عليكم أستاذ ' + (r.guardianName || '') + '، معكم إدارة ' + (state.settings.orgName || 'مؤسسة مرمرة التعليمية') + ' بخصوص طلب التسجيل رقم (' + r.id + ') للطالب (' + r.studentName + ') في ' + (r.grade || r.stage) + '.';
         const waLink = waNum ? ('https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg)) : '#';
         const hasLoc = Boolean(r.addressText || r.locationUrl);
+        const needBus = (r.needsTransport || '').indexOf('نعم') !== -1 || (r.needsTransport || '').indexOf('استفسار') !== -1;
 
         return '<div class="reg-card">' +
           '<div class="reg-top">' +
-            '<div><div class="reg-student">' + esc(r.studentName) + '</div><small style="color:var(--ink-2);">ولي الأمر: ' + esc(r.guardianName) + '</small></div>' +
+            '<div>' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                '<span class="reg-student">' + esc(r.studentName) + '</span>' +
+                '<span class="ref-pill">' + esc(r.id) + '</span>' +
+                '<span class="transport-pill' + (needBus ? '' : ' none') + '">' + (needBus ? '🚌 ' + esc(r.needsTransport) : 'بدون مواصلات') + '</span>' +
+              '</div>' +
+              '<small style="color:var(--ink-2);">ولي الأمر: ' + esc(r.guardianName) + '</small>' +
+            '</div>' +
             '<span class="reg-date">' + esc(r.date) + '</span>' +
           '</div>' +
           '<div class="reg-meta-grid">' +
@@ -1129,7 +1440,7 @@
     async function changeRegStatus(rowIndex, regId, newStatus) {
       showToast('جاري تحديث حالة الطلب...');
       try {
-        const out = await apiPost({ action: 'updateRegistrationStatus', password: adminPassword, rowIndex: rowIndex, regId: regId, status: newStatus });
+        const out = await apiPost({ action: 'updateRegistrationStatus', rowIndex: rowIndex, regId: regId, status: newStatus });
         if (!out || !out.ok) throw new Error((out && out.error) || 'فشل التحديث');
         const target = registrations.find(function(r) { return r.id === regId || r.rowIndex === rowIndex; });
         if (target) target.status = newStatus;
@@ -1141,11 +1452,153 @@
       if (!confirm('هل أنت متأكد من حذف هذا الطلب نهائياً من جدول طلبات التسجيل؟')) return;
       showToast('جاري حذف الطلب...');
       try {
-        const out = await apiPost({ action: 'deleteRegistration', password: adminPassword, rowIndex: rowIndex, regId: regId });
+        const out = await apiPost({ action: 'deleteRegistration', rowIndex: rowIndex, regId: regId });
         if (!out || !out.ok) throw new Error((out && out.error) || 'فشل الحذف');
         await loadRegistrations();
         showToast('تم حذف الطلب بنجاح');
       } catch (e) { showToast('خطأ: ' + e.message); }
+    }
+
+    function downloadCsvFile(filename, headers, rows) {
+      const csvCell = function(v) {
+        const s = String(v == null ? '' : v).replace(/"/g, '""');
+        return '"' + s + '"';
+      };
+      const lines = [headers.map(csvCell).join(',')].concat(rows.map(function(r) { return r.map(csvCell).join(','); }));
+      // UTF-8 BOM لضمان عرض الأحرف العربية بشكل سليم في Microsoft Excel
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportRegistrationsCsv() {
+      const list = getFilteredRegistrations();
+      if (!list.length) { showToast('لا توجد طلبات لتصديرها'); return; }
+      const headers = ['الرقم المرجعي', 'التاريخ', 'اسم الطالب', 'ولي الأمر', 'المرحلة', 'الصف / الفئة', 'الفوج', 'الهاتف', 'المواصلات', 'عنوان السكن', 'رابط الخريطة', 'ملاحظات', 'الحالة'];
+      const rows = list.map(function(r) {
+        return [r.id, r.date, r.studentName, r.guardianName, r.stage, r.grade, r.shift, r.phone, r.needsTransport || 'غير محدد', r.addressText, r.locationUrl, r.notes, r.status];
+      });
+      downloadCsvFile('طلبات_تسجيل_مرمرة_' + new Date().toISOString().slice(0, 10) + '.csv', headers, rows);
+      showToast('تم تصدير كشف طلبات التسجيل بنجاح');
+    }
+
+    function printRegistrationsReport() {
+      const list = getFilteredRegistrations();
+      if (!list.length) { showToast('لا توجد طلبات للطباعة'); return; }
+      const win = window.open('', '_blank');
+      if (!win) { showToast('اسمح بفتح النوافذ المنبثقة للطباعة'); return; }
+      const rowsHtml = list.map(function(r, idx) {
+        return '<tr><td>' + (idx + 1) + '</td><td dir="ltr">' + esc(r.id) + '</td><td>' + esc(r.studentName) + '</td><td>' + esc(r.guardianName) + '</td><td>' + esc(r.grade || r.stage) + '</td><td>' + esc(r.shift) + '</td><td dir="ltr">' + esc(r.phone) + '</td><td>' + esc(r.needsTransport || 'لا') + '</td><td>' + esc(r.addressText || '-') + '</td><td>' + esc(r.status) + '</td></tr>';
+      }).join('');
+      win.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>كشف طلبات التسجيل</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:20px;color:#0F172A}h2{color:#0A192F;margin-bottom:4px}p{color:#475569;font-size:13px;margin-bottom:16px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #CBD5E1;padding:7px 8px;text-align:right}th{background:#0A192F;color:#fff}</style></head><body><h2>' + esc(state.settings.orgName) + ' — كشف طلبات التسجيل المبدئي</h2><p>تاريخ الطباعة: ' + new Date().toLocaleDateString('ar-SY') + ' | العدد: ' + list.length + '</p><table><thead><tr><th>#</th><th>المرجع</th><th>اسم الطالب</th><th>ولي الأمر</th><th>الصف</th><th>الفوج</th><th>الهاتف</th><th>المواصلات</th><th>السكن</th><th>الحالة</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></body></html>');
+      win.document.close();
+      win.focus();
+      setTimeout(function(){ win.print(); }, 250);
+    }
+
+    /* ==================== 7. طلبات التوظيف (انضم لكادرنا) ==================== */
+    function getFilteredJobs() {
+      const q = (document.getElementById('jobSearch').value || '').trim().toLowerCase();
+      const stF = document.getElementById('jobStatusFilter').value;
+      return jobApps.filter(function(j) {
+        if (stF && (j.status || 'جديد') !== stF) return false;
+        if (q) {
+          const hay = (j.id + ' ' + j.fullName + ' ' + j.specialty + ' ' + j.degree + ' ' + j.phone + ' ' + j.notes).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    async function loadJobs(showMsg) {
+      if (!adminToken) return;
+      if (showMsg) showToast('جاري تحديث طلبات التوظيف...');
+      try {
+        const out = await apiPost({ action: 'getJobApplications' });
+        if (out && out.ok && Array.isArray(out.jobs)) {
+          jobApps = out.jobs;
+          const newCount = jobApps.filter(function(j) { return !j.status || j.status === 'جديد'; }).length;
+          document.getElementById('jobCountBadge').textContent = newCount || jobApps.length;
+          renderJobs();
+        }
+      } catch (e) {
+        if (showMsg) showToast('تعذر جلب طلبات التوظيف');
+      }
+    }
+
+    function renderJobs() {
+      const list = getFilteredJobs();
+      document.getElementById('jobSummaryText').textContent = 'العدد: ' + list.length + ' من ' + jobApps.length;
+      if (!list.length) {
+        document.getElementById('jobsList').innerHTML = '<div style="text-align:center;padding:30px;color:var(--ink-2);">لا توجد طلبات توظيف حالياً.</div>';
+        return;
+      }
+      const statuses = ['جديد', 'تمت المراجعة', 'مقابلة', 'مقبول', 'معتذر'];
+      document.getElementById('jobsList').innerHTML = list.map(function(j) {
+        const waNum = formatWaForParent(j.phone);
+        const msg = 'السلام عليكم أستاذ ' + j.fullName + '، معكم إدارة ' + (state.settings.orgName || 'مؤسسة مرمرة التعليمية') + ' بخصوص طلب الانضمام للكادر في تخصص (' + j.specialty + ').';
+        const waLink = waNum ? ('https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg)) : '#';
+        return '<div class="reg-card">' +
+          '<div class="reg-top">' +
+            '<div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="reg-student">' + esc(j.fullName) + '</span><span class="ref-pill">' + esc(j.id) + '</span></div>' +
+            '<small style="color:var(--turq-700);font-weight:700;">التخصص: ' + esc(j.specialty) + '</small></div>' +
+            '<span class="reg-date">' + esc(j.date) + '</span>' +
+          '</div>' +
+          '<div class="reg-meta-grid">' +
+            '<div class="reg-meta-item"><small>الشهادة الجامعية</small><strong>' + esc(j.degree || '-') + '</strong></div>' +
+            '<div class="reg-meta-item"><small>سنوات الخبرة</small><strong>' + esc(j.experience || '-') + '</strong></div>' +
+            '<div class="reg-meta-item"><small>الهاتف / واتساب</small><strong style="direction:ltr;display:inline-block;">' + esc(j.phone) + '</strong></div>' +
+          '</div>' +
+          (j.notes ? '<div style="font-size:13px;color:var(--ink-2);margin-bottom:12px;"><strong>ملاحظات / سيرة ذاتية:</strong> ' + esc(j.notes) + '</div>' : '') +
+          '<div class="reg-actions">' +
+            '<div class="reg-btn-group">' +
+              (waNum ? '<a class="btn btn-turq btn-sm" href="' + waLink + '" target="_blank" rel="noopener">💬 واتساب</a>' : '') +
+              (j.phone ? '<a class="btn btn-navy btn-sm" href="tel:' + esc(j.phone) + '">📞 اتصال</a>' : '') +
+              '<button class="btn btn-danger btn-sm" type="button" onclick="deleteJob(' + j.rowIndex + ', \'' + esc(j.id) + '\')">حذف</button>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:8px;">' +
+              '<label style="font-size:12px;margin:0;">الحالة:</label>' +
+              '<select style="width:auto;padding:6px 10px;font-size:12.5px;" onchange="changeJobStatus(' + j.rowIndex + ', \'' + esc(j.id) + '\', this.value)">' +
+                statuses.map(function(st) { return '<option value="' + st + '"' + ((j.status || 'جديد') === st ? ' selected' : '') + '>' + st + '</option>'; }).join('') +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    async function changeJobStatus(rowIndex, jobId, newStatus) {
+      showToast('جاري تحديث الحالة...');
+      try {
+        const out = await apiPost({ action: 'updateJobStatus', rowIndex: rowIndex, jobId: jobId, status: newStatus });
+        if (!out || !out.ok) throw new Error((out && out.error) || 'فشل التحديث');
+        const t = jobApps.find(function(j) { return j.id === jobId || j.rowIndex === rowIndex; });
+        if (t) t.status = newStatus;
+        showToast('تم تحديث الحالة إلى: ' + newStatus);
+      } catch (e) { showToast('خطأ: ' + e.message); }
+    }
+
+    async function deleteJob(rowIndex, jobId) {
+      if (!confirm('هل أنت متأكد من حذف طلب التوظيف هذا؟')) return;
+      showToast('جاري الحذف...');
+      try {
+        const out = await apiPost({ action: 'deleteJobApplication', rowIndex: rowIndex, jobId: jobId });
+        if (!out || !out.ok) throw new Error((out && out.error) || 'فشل الحذف');
+        await loadJobs();
+        showToast('تم حذف الطلب');
+      } catch (e) { showToast('خطأ: ' + e.message); }
+    }
+
+    function exportJobsCsv() {
+      const list = getFilteredJobs();
+      if (!list.length) { showToast('لا توجد طلبات توظيف لتصديرها'); return; }
+      const headers = ['المرجع', 'التاريخ', 'الاسم الكامل', 'التخصص', 'الشهادة', 'الخبرة', 'الهاتف', 'ملاحظات', 'الحالة'];
+      const rows = list.map(function(j) { return [j.id, j.date, j.fullName, j.specialty, j.degree, j.experience, j.phone, j.notes, j.status]; });
+      downloadCsvFile('طلبات_توظيف_مرمرة_' + new Date().toISOString().slice(0, 10) + '.csv', headers, rows);
+      showToast('تم تصدير كشف طلبات التوظيف');
     }
 
     /* ==================== حفظ ونشر جميع التعديلات ==================== */
@@ -1153,7 +1606,7 @@
       const btn = document.getElementById('saveAllBtn');
       const st = document.getElementById('saveStatus');
 
-      ['orgName', 'orgNameEn', 'address', 'mapsUrl', 'workDays', 'shiftsText', 'whatsappDisplay', 'phone', 'shamCashCode', 'announcement', 'logoUrl'].forEach(function(k) {
+      ['orgName', 'orgNameEn', 'address', 'mapsUrl', 'workDays', 'shiftsText', 'whatsappDisplay', 'phone', 'shamCashCode', 'announcement', 'notifyEmail', 'enableEmailAlerts', 'logoUrl'].forEach(function(k) {
         const el = document.getElementById('s_' + k);
         if (el) state.settings[k] = el.value.trim();
       });
@@ -1194,16 +1647,21 @@
         honors: document.getElementById('cfTabName_honors').value.trim() || 'الأوائل والتفوق'
       };
       state.coverflow.intervalSec = parseFloat(document.getElementById('cfIntervalSec').value) || 0;
+      state.coverflow.hideOverlay = {
+        features: document.getElementById('cfHide_features').checked,
+        teachers: document.getElementById('cfHide_teachers').checked,
+        honors: document.getElementById('cfHide_honors').checked
+      };
 
       btn.disabled = true; btn.textContent = 'جاري الحفظ والنشر...';
       try {
         const out = await apiPost({
           action: 'saveSiteContent',
-          password: adminPassword,
-          settings: state.settings,
+            settings: state.settings,
           grades: state.grades,
           siteContent: {
             theme: state.theme,
+            visibility: state.visibility,
             hero: state.hero,
             stats: state.stats,
             marquee: state.marquee,
@@ -1211,6 +1669,9 @@
             pillars: state.pillars,
             process: state.process,
             testimonials: state.testimonials,
+            faq: state.faq,
+            calendar: state.calendar,
+            resources: state.resources,
             payment: state.payment,
             footer: state.footer,
             slides: state.slides,
@@ -1230,13 +1691,15 @@
     }
 
     document.addEventListener('DOMContentLoaded', async function() {
-      const saved = sessionStorage.getItem('marmara_adm');
+      const saved = sessionStorage.getItem('marmara_token');
       if (saved) {
-        adminPassword = saved;
+        adminToken = saved;
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('adminApp').classList.add('active');
         await loadAdminData();
-        await loadRegistrations();
+        if (adminToken) {
+          await Promise.all([loadRegistrations(), loadJobs()]);
+        }
       }
     });
   </script>
