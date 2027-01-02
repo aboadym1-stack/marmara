@@ -1402,7 +1402,7 @@
     };
 
     const CACHE_KEY = 'marmara_live_cms_v4';
-    let lastUpdatedAt = '', modalList = [], modalIdx = 0, modalTouchX = 0;
+    let lastContentSig = '', modalList = [], modalIdx = 0, modalTouchX = 0;
     let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
     let content = JSON.parse(JSON.stringify(DEFAULT_CONTENT));
     let activeStage = '', activeGradeId = '', isLiveSynced = false;
@@ -2001,10 +2001,11 @@
 
     function openCoverflowLightbox(realIdx) {
       const list = getCfList(cfMode)
-        .map(function(item) { return { title: item.title || 'معاينة', src: normalizeImgUrl(item.photo), orig: item.photo }; })
+        .map(function(item, i) { return { origIdx: i, title: item.title || 'معاينة', src: normalizeImgUrl(item.photo), orig: item.photo }; })
         .filter(function(x) { return Boolean(x.src); });
       if (!list.length) return;
-      openLightboxList(list, Math.min(realIdx, list.length - 1));
+      const found = list.findIndex(function(x) { return x.origIdx === realIdx; });
+      openLightboxList(list, found >= 0 ? found : 0);
     }
 
     function renderFaq() {
@@ -2013,7 +2014,7 @@
       if (!el) return;
       el.innerHTML = list.map(function(item, i) {
         return '<div class="faq-item' + (i === 0 ? ' open' : '') + '">' +
-          '<button class="faq-q" type="button" onclick="this.parentNode.classList.toggle('open')">' +
+          '<button class="faq-q" type="button" onclick="this.parentNode.classList.toggle(\'open\')">' +
             '<span>' + esc(item.q) + '</span>' +
             '<span class="faq-icon">+</span>' +
           '</button>' +
@@ -2405,7 +2406,7 @@
           '<strong>تم تسجيل طلبك في سجل شؤون الطلاب بنجاح!</strong>' +
           (refId ? (
             '<div class="ref-box"><span>رقم الطلب المرجعي:</span><code>' + esc(refId) + '</code>' +
-            '<button class="btn btn-outline-navy" type="button" style="padding:5px 12px;font-size:12px;" onclick="copyTextDirect('' + esc(refId) + '', 'تم نسخ رقم الطلب المرجعي')">نسخ الرقم</button></div>'
+            '<button class="btn btn-outline-navy" type="button" style="padding:5px 12px;font-size:12px;" onclick="copyTextDirect(\'' + esc(refId) + '\', \'تم نسخ رقم الطلب المرجعي\')">نسخ الرقم</button></div>'
           ) : '') +
           '<a href="' + waUrl + '" target="_blank" rel="noopener" style="font-weight:700;color:#0F766E;text-decoration:underline;">إرسال نسخة تأكيد فورية عبر واتساب الإدارة ←</a>';
         box.classList.add('show');
@@ -2514,13 +2515,13 @@
         .then(function(r) { return r.json(); })
         .then(function(remote) {
           if (!remote) return;
-          const remoteStamp = remote.updatedAt || (remote.siteContent && remote.siteContent._updatedAt) || '';
-          const changed = !lastUpdatedAt || !remoteStamp || (remoteStamp !== lastUpdatedAt);
+          const remoteSig = JSON.stringify(remote.siteContent || {});
+          const changed = !lastContentSig || (remoteSig !== lastContentSig);
           if (remote.settings) appData.settings = Object.assign({}, DEFAULT_DATA.settings, remote.settings);
           if (Array.isArray(remote.grades) && remote.grades.length) appData.grades = remote.grades;
           if (remote.siteContent) mergeSiteContent(remote.siteContent);
           isLiveSynced = true;
-          lastUpdatedAt = remoteStamp;
+          lastContentSig = remoteSig;
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(remote)); } catch (e) {}
           applySettings();
           if (changed) renderAllContent();
@@ -2538,7 +2539,7 @@
         if (p && p.settings) appData.settings = Object.assign({}, DEFAULT_DATA.settings, p.settings);
         if (p && Array.isArray(p.grades) && p.grades.length) appData.grades = p.grades;
         if (p && p.siteContent) mergeSiteContent(p.siteContent);
-        lastUpdatedAt = (p && (p.updatedAt || (p.siteContent && p.siteContent._updatedAt))) || '';
+        lastContentSig = p && p.siteContent ? JSON.stringify(p.siteContent) : '';
       } catch (e) {}
     }
 
