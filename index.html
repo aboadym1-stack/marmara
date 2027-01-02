@@ -738,9 +738,9 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#academics">01. الدليل</a></li>
-        <li><a href="#showcase-3d">3D الكادر</a></li>
-        <li><a href="#gallery">02. المعرض</a></li>
+        <li><a href="#showcase-3d">01. التميّز والكادر</a></li>
+        <li><a href="#academics">02. الدليل</a></li>
+        <li><a href="#gallery">03. المعرض</a></li>
         <li><a href="#admissions">04. التسجيل</a></li>
         <li><a href="#payment">05. شام كاش</a></li>
         <li><a href="#campus">06. التواصل</a></li>
@@ -756,10 +756,10 @@
 
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="قائمة الجوال">
       <ul>
-        <li><a href="#academics" onclick="closeMobileMenu()">01. الدليل الأكاديمي والصفوف</a></li>
-        <li><a href="#showcase-3d" onclick="closeMobileMenu()">3D. المميزات والكادر والأوائل</a></li>
-        <li><a href="#gallery" onclick="closeMobileMenu()">02. معرض حياة المدرسة</a></li>
-        <li><a href="#pillars" onclick="closeMobileMenu()">03. معايير المؤسسة</a></li>
+        <li><a href="#showcase-3d" onclick="closeMobileMenu()">01. المميزات والكادر والأوائل</a></li>
+        <li><a href="#academics" onclick="closeMobileMenu()">02. الدليل الأكاديمي والصفوف</a></li>
+        <li><a href="#gallery" onclick="closeMobileMenu()">03. معرض حياة المدرسة</a></li>
+        <li><a href="#pillars" onclick="closeMobileMenu()">هوية ومعايير المؤسسة</a></li>
         <li><a href="#admissions" onclick="closeMobileMenu()">04. القبول والتسجيل المبدئي</a></li>
         <li><a href="#payment" onclick="closeMobileMenu()">05. الدفع الإلكتروني (شام كاش)</a></li>
         <li><a href="#campus" onclick="closeMobileMenu()">06. الموقع والتواصل</a></li>
@@ -833,28 +833,10 @@
   </div>
 
   <main>
-    <section class="section" id="academics">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="section-num"><span>01</span> <em style="font-style:normal;" id="sec01Tag">الدليل الأكاديمي الشامل</em></div>
-          <h2 id="sec01Title">تفاصيل المراحل الدراسية والصفوف والبرامج</h2>
-          <p id="sec01Desc">اختر المرحلة ثم الصف المطلوب للاطلاع على جدول المواليد المعتمد، المواد الدراسية، أوقات الفوجين الصباحي والمسائي، الأقساط، والأوراق المطلوبة.</p>
-        </div>
-        <div class="stage-nav-grid reveal" id="stageNavGrid" role="tablist"></div>
-        <div class="prospectus-shell reveal">
-          <aside class="grade-sidebar">
-            <div class="sidebar-caption" id="sidebarCaption">الصفوف المتاحة</div>
-            <div class="grade-menu" id="gradeMenu"></div>
-          </aside>
-          <div class="prospectus-body" id="gradeProfile"></div>
-        </div>
-      </div>
-    </section>
-
     <section class="section showcase-3d-section" id="showcase-3d">
       <div class="container">
         <div class="section-head reveal">
-          <div class="section-num"><span>3D</span> <em style="font-style:normal;" id="sec3dTag">المميزات والكادر والأوائل</em></div>
+          <div class="section-num"><span>01</span> <em style="font-style:normal;" id="sec3dTag">المميزات والكادر والأوائل</em></div>
           <h2 id="sec3dTitle">عرض تفاعلي لبرامج المؤسسة ومعلميها ومتفوقيها</h2>
           <p id="sec3dDesc">دوران ثلاثي الأبعاد مستمر وانسيابي — انقر على البطاقة الوسطى لتكبيرها أو اسحب للتنقل.</p>
         </div>
@@ -874,10 +856,28 @@
       </div>
     </section>
 
-    <section class="section" id="gallery">
+    <section class="section" id="academics">
       <div class="container">
         <div class="section-head reveal">
-          <div class="section-num"><span>02</span> <em style="font-style:normal;" id="sec02Tag">البيئة التعليمية</em></div>
+          <div class="section-num"><span>02</span> <em style="font-style:normal;" id="sec01Tag">الدليل الأكاديمي الشامل</em></div>
+          <h2 id="sec01Title">تفاصيل المراحل الدراسية والصفوف والبرامج</h2>
+          <p id="sec01Desc">اختر المرحلة ثم الصف المطلوب للاطلاع على جدول المواليد المعتمد، المواد الدراسية، أوقات الفوجين الصباحي والمسائي، الأقساط، والأوراق المطلوبة.</p>
+        </div>
+        <div class="stage-nav-grid reveal" id="stageNavGrid" role="tablist"></div>
+        <div class="prospectus-shell reveal">
+          <aside class="grade-sidebar">
+            <div class="sidebar-caption" id="sidebarCaption">الصفوف المتاحة</div>
+            <div class="grade-menu" id="gradeMenu"></div>
+          </aside>
+          <div class="prospectus-body" id="gradeProfile"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-num"><span>03</span> <em style="font-style:normal;" id="sec02Tag">البيئة التعليمية</em></div>
           <h2 id="sec02Title">لمحات من حفلات التخرج والتكريم</h2>
           <p id="sec02Desc">اضغط على أي صورة لعرضها مكبّرة.</p>
         </div>
@@ -888,21 +888,11 @@
     <section class="section section-navy" id="pillars">
       <div class="container">
         <div class="section-head reveal">
-          <div class="section-num"><span>03</span> <em style="font-style:normal;" id="sec03Tag">الهوية التربوية</em></div>
+          <div class="section-num"><span>هويتنا</span> <em style="font-style:normal;" id="sec03Tag">الهوية التربوية</em></div>
           <h2 id="sec03Title">منظومة عمل مؤسسية تضع الطالب أولاً</h2>
           <p id="sec03Desc">نعتمد معايير واضحة في التدريس والمتابعة والتواصل مع الأسر لضمان أعلى مستويات التحصيل والانضباط.</p>
         </div>
         <div class="pillars-grid" id="pillarsGrid"></div>
-      </div>
-    </section>
-
-    <section class="section section-surface">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="section-num"><span>منهجية القبول</span> <em style="font-style:normal;" id="secProcTag">من الاستفسار إلى القيد</em></div>
-          <h2 id="secProcTitle">كيف يتم تسجيل الطالب؟</h2>
-        </div>
-        <div class="process-grid reveal" id="processGrid"></div>
       </div>
     </section>
 
@@ -916,16 +906,13 @@
       </div>
     </section>
 
-    <section class="cta-band">
-      <div class="container cta-row">
-        <div>
-          <h3 id="ctaTitle">جاهز لحجز مقعد دراسي للعام 2026 – 2027م؟</h3>
-          <p id="ctaDesc">تواصل مباشرة مع إدارة مؤسسة مرمرة التعليمية أو ابدأ التسجيل المبدئي الآن.</p>
+    <section class="section section-surface" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-num"><span>منهجية القبول</span> <em style="font-style:normal;" id="secProcTag">من الاستفسار إلى القيد</em></div>
+          <h2 id="secProcTitle">كيف يتم تسجيل الطالب؟</h2>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn btn-turq" href="#admissions">ابدأ التسجيل</a>
-          <a class="btn btn-outline-light" id="ctaWaLink" href="https://wa.me/905526999650" target="_blank" rel="noopener">واتساب الإدارة</a>
-        </div>
+        <div class="process-grid reveal" id="processGrid"></div>
       </div>
     </section>
 
@@ -988,6 +975,19 @@
       </div>
     </section>
 
+    <section class="cta-band">
+      <div class="container cta-row">
+        <div>
+          <h3 id="ctaTitle">جاهز لحجز مقعد دراسي للعام 2026 – 2027م؟</h3>
+          <p id="ctaDesc">تواصل مباشرة مع إدارة مؤسسة مرمرة التعليمية أو ابدأ التسجيل المبدئي الآن.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-turq" href="#admissions">ابدأ التسجيل</a>
+          <a class="btn btn-outline-light" id="ctaWaLink" href="https://wa.me/905526999650" target="_blank" rel="noopener">واتساب الإدارة</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-surface" id="payment">
       <div class="container">
         <div class="finance-card reveal">
@@ -1034,7 +1034,7 @@
       <div class="footer-grid">
         <div class="footer-col"><h4 id="footerOrgName">مؤسسة مرمرة التعليمية</h4><p id="footerDesc">مؤسسة تعليمية وتربوية متكاملة تقدم التعليم النظامي من رياض الأطفال وحتى البكالوريا، إضافة إلى دورات تقوية الشهادتين وتعليم اللغات.</p><p style="margin-top:10px;color:#E2E8F0;" id="footerAddress">مارع – مقابل حديقة الخطيب</p></div>
         <div class="footer-col"><h4>المراحل الأكاديمية</h4><ul><li><a href="#academics" onclick="jumpToStage('رياض الأطفال')">رياض الأطفال (3 فئات)</a></li><li><a href="#academics" onclick="jumpToStage('المرحلة الابتدائية')">المرحلة الابتدائية (1 – 6)</a></li><li><a href="#academics" onclick="jumpToStage('المرحلة الإعدادية')">المرحلة الإعدادية (7 – 9)</a></li><li><a href="#academics" onclick="jumpToStage('المرحلة الثانوية')">المرحلة الثانوية (10 – بكالوريا)</a></li><li><a href="#academics" onclick="jumpToStage('دورات التقوية واللغات')">دورات التقوية وتعليم اللغات</a></li></ul></div>
-        <div class="footer-col"><h4>روابط رسمية</h4><ul><li><a href="#admissions">القبول والتسجيل المبدئي</a></li><li><a href="#payment">الدفع الإلكتروني (شام كاش)</a></li><li><a href="#showcase-3d">3D المميزات والكادر والأوائل</a></li><li><a href="#campus">الخريطة وقنوات التواصل</a></li></ul></div>
+        <div class="footer-col"><h4>روابط رسمية</h4><ul><li><a href="#showcase-3d">01. المميزات والكادر والأوائل</a></li><li><a href="#admissions">04. القبول والتسجيل المبدئي</a></li><li><a href="#payment">05. الدفع الإلكتروني (شام كاش)</a></li><li><a href="#campus">06. الخريطة وقنوات التواصل</a></li></ul></div>
       </div>
       <div class="footer-bottom"><span id="footerCopy">© 2027 مؤسسة مرمرة التعليمية — جميع الحقوق محفوظة.</span><span id="footerOrgEn">MARMARA EDUCATIONAL INSTITUTION</span></div>
     </div>
