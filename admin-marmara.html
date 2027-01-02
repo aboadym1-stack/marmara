@@ -26,7 +26,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'IBM Plex Sans Arabic', sans-serif; background: var(--surface); color: var(--ink); line-height: 1.65; }
 
-    /* شاشة الدخول */
     .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(155deg, var(--navy-950), var(--navy-800)); }
     .login-box { background: var(--white); border-radius: 18px; padding: 34px 28px; width: 100%; max-width: 400px; box-shadow: 0 24px 60px rgba(0,0,0,0.28); text-align: center; }
     .login-box h1 { font-size: 20px; color: var(--navy-900); margin-bottom: 6px; }
@@ -34,19 +33,19 @@
     .login-error { display: none; background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; padding: 9px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; }
     .login-error.show { display: block; }
 
-    /* واجهة الإدارة */
-    .admin-app { display: none; padding-bottom: 96px; }
+    .admin-app { display: none; padding-bottom: 104px; }
     .admin-app.active { display: block; }
     .admin-header { position: sticky; top: 0; z-index: 40; background: var(--navy-900); color: var(--white); padding: 14px 20px; border-bottom: 3px solid var(--turq-500); }
-    .header-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .header-inner { max-width: 1140px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .header-inner h2 { font-size: 17px; }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .container { max-width: 1120px; margin: 22px auto; padding: 0 16px; }
+    .container { max-width: 1140px; margin: 20px auto; padding: 0 16px; }
 
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-    .tab-btn { background: var(--white); border: 1.5px solid var(--border); color: var(--navy-900); padding: 10px 16px; border-radius: 10px; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .tab-btn { background: var(--white); border: 1.5px solid var(--border); color: var(--navy-900); padding: 10px 15px; border-radius: 10px; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .tab-btn.active { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+    .badge-count { background: var(--turq-600); color: var(--white); font-size: 11px; padding: 1px 7px; border-radius: 999px; }
     .panel { display: none; }
     .panel.active { display: block; }
 
@@ -54,11 +53,16 @@
     .card h3 { font-size: 16.5px; color: var(--navy-900); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
     .field.full { grid-column: 1 / -1; }
     label { font-size: 13px; font-weight: 600; color: var(--navy-900); }
     input, textarea, select { width: 100%; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 9px; font-family: inherit; font-size: 14px; color: var(--ink); background: var(--white); }
+    input[type="color"] { height: 42px; padding: 4px; cursor: pointer; }
     input:focus, textarea:focus, select:focus { outline: none; border-color: var(--turq-600); }
+
+    .color-row { display: flex; gap: 8px; align-items: center; }
+    .color-row input[type="color"] { width: 52px; flex-shrink: 0; }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; border-radius: 9px; font-family: inherit; font-size: 13.5px; font-weight: 600; border: none; cursor: pointer; text-decoration: none; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -67,21 +71,20 @@
     .btn-light { background: rgba(255,255,255,0.12); color: var(--white); border: 1px solid rgba(255,255,255,0.25); }
     .btn-outline { background: var(--white); color: var(--navy-900); border: 1.5px solid var(--border); }
     .btn-danger { background: #FEF2F2; color: var(--danger); border: 1px solid #FECACA; }
+    .btn-wa { background: #16A34A; color: var(--white); }
 
-    /* بطاقة عنصر صورة أو كارت */
-    .item-box { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #FAFCFF; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .item-box { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #FAFCFF; display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 16px; align-items: start; }
     .thumb-wrap { display: flex; flex-direction: column; gap: 8px; }
-    .thumb-preview { width: 100%; height: 120px; border-radius: 10px; background: var(--navy-900); overflow: hidden; display: flex; align-items: center; justify-content: center; color: #5EEAD4; font-size: 12px; border: 1px solid var(--border); }
+    .thumb-preview { width: 100%; height: 126px; border-radius: 10px; background: var(--navy-900); overflow: hidden; display: flex; align-items: center; justify-content: center; color: #5EEAD4; font-size: 12px; border: 1px solid var(--border); }
     .thumb-preview img { width: 100%; height: 100%; object-fit: contain; }
     .upload-label { display: block; text-align: center; background: var(--turq-50); color: var(--turq-700); border: 1.5px dashed var(--turq-500); padding: 7px 8px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .upload-label input { display: none; }
-    .item-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    .item-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 
     .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .subtab { background: var(--surface); border: 1px solid var(--border); color: var(--navy-900); padding: 7px 14px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
     .subtab.active { background: var(--turq-600); border-color: var(--turq-600); color: var(--white); }
 
-    /* بطاقات الصفوف القابلة للطي */
     .grade-acc { border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 12px; background: var(--white); overflow: hidden; }
     .grade-acc.open { border-color: var(--turq-500); box-shadow: 0 6px 18px rgba(10,25,47,0.06); }
     .grade-acc-head { width: 100%; background: #FAFCFF; border: none; padding: 14px 16px; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: right; }
@@ -96,16 +99,25 @@
     .grade-acc-body { display: none; padding: 18px 16px; }
     .grade-acc.open .grade-acc-body { display: block; }
 
-    /* شريط الحفظ الثابت أسفل الشاشة */
-    .save-bar { position: fixed; inset: auto 0 0 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 12px 18px; box-shadow: 0 -8px 24px rgba(10,25,47,0.08); }
-    .save-bar-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .save-status { font-size: 13px; color: var(--ink-2); }
+    /* بطاقات طلبات التسجيل */
+    .reg-card { border: 1.5px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #FAFCFF; }
+    .reg-card.is-new { border-right: 4px solid var(--turq-600); background: var(--white); }
+    .reg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .reg-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 13.5px; margin-bottom: 12px; }
+    .reg-meta div { background: var(--surface); padding: 8px 10px; border-radius: 8px; }
+    .reg-meta small { display: block; font-size: 11.5px; color: var(--ink-2); }
+    .reg-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border); }
+
+    .save-bar { position: fixed; inset: auto 0 0 0; z-index: 50; background: rgba(255,255,255,0.97); backdrop-filter: blur(10px); border-top: 2px solid var(--border); padding: 12px 18px; box-shadow: 0 -8px 24px rgba(10,25,47,0.08); }
+    .save-bar.dirty { border-top-color: var(--turq-500); background: #F0FDFA; }
+    .save-bar-inner { max-width: 1140px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .save-status { font-size: 13px; color: var(--ink-2); font-weight: 600; }
 
     .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: var(--navy-900); color: var(--white); padding: 10px 20px; border-radius: 8px; font-size: 13.5px; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .toast.show { opacity: 1; }
 
-    @media (max-width: 720px) {
-      .grid-2, .item-box { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+      .grid-2, .grid-3, .item-box, .reg-meta { grid-template-columns: 1fr; }
       .thumb-preview { height: 160px; }
       .save-bar-inner { flex-direction: column; align-items: stretch; text-align: center; }
     }
@@ -117,7 +129,7 @@
   <section class="login-wrap" id="loginScreen">
     <form class="login-box" onsubmit="handleLogin(event)">
       <h1>لوحة إدارة مؤسسة مرمرة</h1>
-      <p>هذه الصفحة مخصصة لمدير المؤسسة فقط لتعديل النصوص والصور وتفاصيل الصفوف مباشرة.</p>
+      <p>تحكم كامل بالنصوص، الصور، الألوان، الخطوط، الصفوف، وطلبات التسجيل.</p>
       <div class="login-error" id="loginError"></div>
       <div class="field" style="text-align:right;margin-bottom:16px;">
         <label for="adminPass">كلمة مرور المدير</label>
@@ -142,30 +154,32 @@
     <div class="container">
       <div class="tabs">
         <button class="tab-btn active" type="button" onclick="openTab('tabGeneral', this)">1. النصوص والإعدادات</button>
-        <button class="tab-btn" type="button" onclick="openTab('tabSlides', this)">2. شرائح الواجهة</button>
-        <button class="tab-btn" type="button" onclick="openTab('tabCoverflow', this)">3. بطاقات 3D</button>
-        <button class="tab-btn" type="button" onclick="openTab('tabGallery', this)">4. معرض الصور</button>
-        <button class="tab-btn" type="button" onclick="openTab('tabGrades', this)">5. الصفوف والأقساط والأوقات</button>
+        <button class="tab-btn" type="button" onclick="openTab('tabTheme', this)">2. الألوان والخطوط</button>
+        <button class="tab-btn" type="button" onclick="openTab('tabMedia', this)">3. الشرائح والمعرض</button>
+        <button class="tab-btn" type="button" onclick="openTab('tabCoverflow', this)">4. بطاقات 3D</button>
+        <button class="tab-btn" type="button" onclick="openTab('tabGrades', this)">5. الصفوف والأقساط</button>
+        <button class="tab-btn" type="button" onclick="openTab('tabRegs', this); loadRegistrations();">6. طلبات التسجيل <span class="badge-count" id="regNewCount">0</span></button>
       </div>
 
       <!-- 1. النصوص والإعدادات -->
       <section class="panel active" id="tabGeneral">
         <div class="card">
-          <h3>بيانات المؤسسة والشعار</h3>
+          <h3>بيانات المؤسسة والشعار والتواصل</h3>
           <div class="grid-2">
-            <div class="field"><label>اسم المؤسسة</label><input id="s_orgName"></div>
-            <div class="field"><label>الاسم بالإنجليزية</label><input id="s_orgNameEn" dir="ltr"></div>
-            <div class="field"><label>العنوان</label><input id="s_address"></div>
-            <div class="field"><label>أيام الدوام</label><input id="s_workDays"></div>
-            <div class="field"><label>رقم الواتساب (دولي)</label><input id="s_whatsappDisplay" dir="ltr"></div>
-            <div class="field"><label>رقم الهاتف المباشر</label><input id="s_phone" dir="ltr"></div>
-            <div class="field full"><label>رمز حساب شام كاش</label><input id="s_shamCashCode" dir="ltr"></div>
-            <div class="field full"><label>شريط الإعلان العاجل (اتركه فارغاً لإخفائه)</label><input id="s_announcement" placeholder="مثال: بدأ التسجيل للعام الدراسي الجديد..."></div>
+            <div class="field"><label>اسم المؤسسة</label><input id="s_orgName" oninput="markDirty()"></div>
+            <div class="field"><label>الاسم بالإنجليزية</label><input id="s_orgNameEn" dir="ltr" oninput="markDirty()"></div>
+            <div class="field"><label>العنوان</label><input id="s_address" oninput="markDirty()"></div>
+            <div class="field"><label>أيام الدوام</label><input id="s_workDays" oninput="markDirty()"></div>
+            <div class="field"><label>رقم الواتساب (دولي)</label><input id="s_whatsappDisplay" dir="ltr" oninput="markDirty()"></div>
+            <div class="field"><label>رقم الهاتف المباشر</label><input id="s_phone" dir="ltr" oninput="markDirty()"></div>
+            <div class="field full"><label>رابط خريطة مقر المؤسسة على خرائط جوجل</label><input id="s_mapsUrl" dir="ltr" oninput="markDirty()"></div>
+            <div class="field full"><label>رمز حساب شام كاش</label><input id="s_shamCashCode" dir="ltr" oninput="markDirty()"></div>
+            <div class="field full"><label>شريط الإعلان العاجل أعلى الموقع (اتركه فارغاً لإخفائه)</label><input id="s_announcement" placeholder="مثال: بدأ التسجيل للعام الدراسي الجديد..." oninput="markDirty()"></div>
             <div class="field full">
               <label>الشعار الرسمي للمؤسسة</label>
               <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-                <img id="logoPreview" style="width:58px;height:58px;border-radius:10px;background:#0A192F;object-fit:contain;padding:3px;">
-                <input id="s_logoUrl" dir="ltr" style="flex:1;min-width:220px;" oninput="document.getElementById('logoPreview').src=this.value">
+                <img id="logoPreview" style="width:62px;height:62px;border-radius:10px;background:#0A192F;object-fit:contain;padding:3px;">
+                <input id="s_logoUrl" dir="ltr" style="flex:1;min-width:220px;" oninput="document.getElementById('logoPreview').src=normImg(this.value);markDirty()">
                 <label class="upload-label" style="padding:10px 14px;">رفع شعار من الجهاز<input type="file" accept="image/*" onchange="uploadLogo(this)"></label>
               </div>
             </div>
@@ -173,28 +187,140 @@
         </div>
 
         <div class="card">
-          <h3>نصوص الواجهة الرئيسية (Hero)</h3>
+          <h3>نصوص الواجهة الرئيسية والشريط المتحرك والإحصاءات</h3>
           <div class="grid-2">
-            <div class="field"><label>الشارة العلوية (العام الدراسي)</label><input id="h_kicker"></div>
-            <div class="field"><label>العنوان الرئيسي</label><input id="h_title"></div>
-            <div class="field full"><label>النص التعريفي أسفل العنوان</label><textarea id="h_lead" rows="3"></textarea></div>
-            <div class="field full"><label>الكلمات المتبدّلة في الرئيسية (اكتب كل عبارة في سطر مستقل)</label><textarea id="h_words" rows="4"></textarea></div>
+            <div class="field"><label>الشارة العلوية (العام الدراسي)</label><input id="h_kicker" oninput="markDirty()"></div>
+            <div class="field"><label>العنوان الرئيسي</label><input id="h_title" oninput="markDirty()"></div>
+            <div class="field full"><label>النص التعريفي أسفل العنوان</label><textarea id="h_lead" rows="3" oninput="markDirty()"></textarea></div>
+            <div class="field full"><label>الكلمات المتبدّلة في الرئيسية (كل عبارة في سطر)</label><textarea id="h_words" rows="4" oninput="markDirty()"></textarea></div>
+            <div class="field full"><label>عبارات الشريط المتحرك (Marquee) — كل عبارة في سطر</label><textarea id="m_items" rows="4" oninput="markDirty()"></textarea></div>
+          </div>
+          <div class="grid-3" style="margin-top:8px;">
+            <div class="field"><label>إحصائية 1 (الرقم/النص)</label><input id="st1_v" oninput="markDirty()"><input id="st1_l" style="margin-top:4px;" placeholder="الوصف" oninput="markDirty()"></div>
+            <div class="field"><label>إحصائية 2</label><input id="st2_v" oninput="markDirty()"><input id="st2_l" style="margin-top:4px;" placeholder="الوصف" oninput="markDirty()"></div>
+            <div class="field"><label>إحصائية 3</label><input id="st3_v" oninput="markDirty()"><input id="st3_l" style="margin-top:4px;" placeholder="الوصف" oninput="markDirty()"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>عناوين الأقسام وشريط الدعوة للتسجيل والتذييل</h3>
+          <div class="grid-2">
+            <div class="field"><label>عنوان الدليل الأكاديمي</label><input id="sec_acadTitle" oninput="markDirty()"></div>
+            <div class="field"><label>وصف الدليل الأكاديمي</label><input id="sec_acadSub" oninput="markDirty()"></div>
+            <div class="field"><label>عنوان قسم 3D</label><input id="sec_cfTitle" oninput="markDirty()"></div>
+            <div class="field"><label>وصف قسم 3D</label><input id="sec_cfSub" oninput="markDirty()"></div>
+            <div class="field"><label>عنوان معرض الصور</label><input id="sec_galTitle" oninput="markDirty()"></div>
+            <div class="field"><label>وصف معرض الصور</label><input id="sec_galSub" oninput="markDirty()"></div>
+            <div class="field"><label>عنوان قسم المعايير التربوية</label><input id="sec_pilTitle" oninput="markDirty()"></div>
+            <div class="field"><label>وصف قسم المعايير التربوية</label><input id="sec_pilSub" oninput="markDirty()"></div>
+            <div class="field"><label>عنوان شريط الدعوة للتسجيل (CTA)</label><input id="sec_ctaTitle" oninput="markDirty()"></div>
+            <div class="field"><label>وصف شريط الدعوة للتسجيل (CTA)</label><input id="sec_ctaSub" oninput="markDirty()"></div>
+            <div class="field full"><label>وصف المؤسسة في التذييل السفلي (Footer)</label><textarea id="sec_footerDesc" rows="2" oninput="markDirty()"></textarea></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="border:none;margin:0;padding:0;">بطاقات المعايير التربوية (الهوية)</h3>
+            <button class="btn btn-turq" type="button" onclick="addPillar()">+ إضافة معيار</button>
+          </div>
+          <div id="pillarsList"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="border:none;margin:0;padding:0;">انطباعات وآراء أولياء الأمور</h3>
+            <button class="btn btn-turq" type="button" onclick="addTestimonial()">+ إضافة رأي جديد</button>
+          </div>
+          <div id="testimonialsList"></div>
+        </div>
+      </section>
+
+      <!-- 2. الألوان والخطوط -->
+      <section class="panel" id="tabTheme">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="border:none;margin:0;padding:0;">تخصيص الألوان والخطوط للموقع بالكامل</h3>
+            <button class="btn btn-outline" type="button" onclick="resetTheme()">استعادة ألوان وخطوط مرمرة الأصلية</button>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>اللون الأساسي الداكن (الكحلي)</label>
+              <div class="color-row"><input type="color" id="t_primary_c" oninput="syncColor('t_primary',this.value)"><input id="t_primary" dir="ltr" oninput="syncColor('t_primary',this.value,true)"></div>
+            </div>
+            <div class="field">
+              <label>اللون الثانوي المميز (التركواز)</label>
+              <div class="color-row"><input type="color" id="t_accent_c" oninput="syncColor('t_accent',this.value)"><input id="t_accent" dir="ltr" oninput="syncColor('t_accent',this.value,true)"></div>
+            </div>
+            <div class="field">
+              <label>لون الإضاءة والزخارف الفاتح</label>
+              <div class="color-row"><input type="color" id="t_accentLight_c" oninput="syncColor('t_accentLight',this.value)"><input id="t_accentLight" dir="ltr" oninput="syncColor('t_accentLight',this.value,true)"></div>
+            </div>
+            <div class="field">
+              <label>خلفية الصفحة الرئيسية</label>
+              <div class="color-row"><input type="color" id="t_pageBg_c" oninput="syncColor('t_pageBg',this.value)"><input id="t_pageBg" dir="ltr" oninput="syncColor('t_pageBg',this.value,true)"></div>
+            </div>
+            <div class="field">
+              <label>خلفية الأقسام الثانوية والبطاقات</label>
+              <div class="color-row"><input type="color" id="t_surfaceBg_c" oninput="syncColor('t_surfaceBg',this.value)"><input id="t_surfaceBg" dir="ltr" oninput="syncColor('t_surfaceBg',this.value,true)"></div>
+            </div>
+            <div class="field">
+              <label>لون النص الرئيسي</label>
+              <div class="color-row"><input type="color" id="t_inkColor_c" oninput="syncColor('t_inkColor',this.value)"><input id="t_inkColor" dir="ltr" oninput="syncColor('t_inkColor',this.value,true)"></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="field">
+              <label>نوع الخط العربي للموقع</label>
+              <select id="t_fontFamily" onchange="markDirty()">
+                <option value="IBM Plex Sans Arabic">IBM Plex Sans Arabic (رسمي وأنيق — الافتراضي)</option>
+                <option value="Cairo">Cairo (عصري وواضح)</option>
+                <option value="Tajawal">Tajawal (ناعم ومريح للقراءة)</option>
+                <option value="Almarai">Almarai (مؤسسي وهندسي)</option>
+                <option value="Readex Pro">Readex Pro (حديث وممتاز للعناوين)</option>
+                <option value="Noto Kufi Arabic">Noto Kufi Arabic (كوفي رسمي)</option>
+                <option value="Changa">Changa (عريض وملفت)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>حجم الخط الأساسي (<span id="fontSizeVal">16</span>px)</label>
+              <input type="range" id="t_fontSize" min="14" max="19" step="1" value="16" oninput="document.getElementById('fontSizeVal').textContent=this.value;markDirty()">
+            </div>
+            <div class="field">
+              <label>سرعة دوران بطاقات 3D التلقائي (بالثواني)</label>
+              <select id="t_cfSpeed" onchange="markDirty()">
+                <option value="2500">سريع (2.5 ثانية)</option>
+                <option value="3000">متوسط (3 ثوانٍ — الافتراضي)</option>
+                <option value="4500">هادئ (4.5 ثوانٍ)</option>
+                <option value="6000">بطيء (6 ثوانٍ)</option>
+                <option value="0">إيقاف الدوران التلقائي</option>
+              </select>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 2. شرائح الواجهة -->
-      <section class="panel" id="tabSlides">
+      <!-- 3. الشرائح والمعرض -->
+      <section class="panel" id="tabMedia">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-            <h3 style="border:none;margin:0;padding:0;">شرائح الخلفية المتحركة في الرئيسية</h3>
+            <h3 style="border:none;margin:0;padding:0;">شرائح الخلفية المتحركة في الواجهة الرئيسية</h3>
             <button class="btn btn-turq" type="button" onclick="addSlide()">+ إضافة شريحة جديدة</button>
           </div>
           <div id="slidesList"></div>
         </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="border:none;margin:0;padding:0;">معرض صور حفلات التخرج والتكريم</h3>
+            <button class="btn btn-turq" type="button" onclick="addGalleryItem()">+ إضافة صورة للمعرض</button>
+          </div>
+          <div id="galleryList"></div>
+        </div>
       </section>
 
-      <!-- 3. بطاقات 3D -->
+      <!-- 4. بطاقات 3D -->
       <section class="panel" id="tabCoverflow">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
@@ -210,17 +336,6 @@
         </div>
       </section>
 
-      <!-- 4. معرض الصور -->
-      <section class="panel" id="tabGallery">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-            <h3 style="border:none;margin:0;padding:0;">معرض حفلات التخرج والأنشطة</h3>
-            <button class="btn btn-turq" type="button" onclick="addGalleryItem()">+ إضافة صورة للمعرض</button>
-          </div>
-          <div id="galleryList"></div>
-        </div>
-      </section>
-
       <!-- 5. الصفوف والأقساط والأوقات -->
       <section class="panel" id="tabGrades">
         <div class="card">
@@ -228,16 +343,36 @@
             <h3 style="border:none;margin:0;padding:0;">تعديل تفاصيل الصفوف والأقساط والأوقات</h3>
             <button class="btn btn-turq" type="button" onclick="addNewGrade()">+ إضافة صف أو دورة جديدة</button>
           </div>
-          <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px;">اختر المرحلة لتصفية القائمة، ثم اضغط على أي صف لفتح بطاقته وتعديل الأقساط والأوقات والمواليد والمواد.</p>
           <div class="subtabs" id="gradeStageFilter"></div>
           <div id="gradesList"></div>
         </div>
       </section>
+
+      <!-- 6. طلبات التسجيل الواردة -->
+      <section class="panel" id="tabRegs">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="border:none;margin:0;padding:0;">طلبات التسجيل المبدئي الواردة من الموقع</h3>
+            <button class="btn btn-navy" type="button" onclick="loadRegistrations()">تحديث القائمة</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <input id="regSearch" placeholder="بحث باسم الطالب أو ولي الأمر أو الهاتف..." oninput="renderRegistrations()">
+            <select id="regStatusFilter" onchange="renderRegistrations()">
+              <option value="الكل">عرض جميع الحالات</option>
+              <option value="جديد">جديد فقط</option>
+              <option value="تم التواصل">تم التواصل</option>
+              <option value="تم التثبيت">تم التثبيت</option>
+              <option value="مؤرشف">مؤرشف</option>
+            </select>
+          </div>
+          <div id="regsList">جاري تحميل الطلبات...</div>
+        </div>
+      </section>
     </div>
 
-    <div class="save-bar">
+    <div class="save-bar" id="saveBar">
       <div class="save-bar-inner">
-        <span class="save-status" id="saveStatus">اضغط «حفظ ونشر التعديلات» لتطبيق التغييرات فوراً على الموقع وجدول البيانات.</span>
+        <span class="save-status" id="saveStatus">اضغط «حفظ ونشر التعديلات» بعد أي تعديل أو رفع صورة لتظهر فوراً في الموقع.</span>
         <button class="btn btn-turq" id="saveAllBtn" type="button" onclick="saveAllChanges()" style="padding:12px 26px;">حفظ ونشر التعديلات على الموقع</button>
       </div>
     </div>
@@ -247,33 +382,69 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbx13kOpMi270QTBrzgD9sDLFbjO3OS0SXWCBRX5WnXGE_-iwxT7tVMP4AkxiAqRYKM/exec';
+    const DEFAULT_STAGES = ['رياض الأطفال', 'المرحلة الابتدائية', 'المرحلة الإعدادية', 'المرحلة الثانوية', 'دورات التقوية واللغات'];
 
-    const DEFAULT_STAGES = [
-      'رياض الأطفال',
-      'المرحلة الابتدائية',
-      'المرحلة الإعدادية',
-      'المرحلة الثانوية',
-      'دورات التقوية واللغات'
-    ];
+    const DEFAULT_THEME = {
+      primary: '#0A192F',
+      accent: '#0D9488',
+      accentLight: '#14B8A6',
+      pageBg: '#FFFFFF',
+      surfaceBg: '#F5F8FA',
+      inkColor: '#0F172A',
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontSize: 16,
+      cfSpeed: 3000
+    };
 
     const FALLBACK = {
       settings: {
         orgName: 'مؤسسة مرمرة التعليمية',
         orgNameEn: 'MARMARA EDUCATIONAL INSTITUTION',
         address: 'مارع – مقابل حديقة الخطيب',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A7%D8%B1%D8%B9+%D8%AD%D8%AF%D9%8A%D9%82%D8%A9+%D8%A7%D9%84%D8%AE%D8%B7%D9%8A%D8%A8',
         workDays: 'السبت – الخميس',
         whatsappDisplay: '00905526999650',
         phone: '0980298183',
         shamCashCode: '014e4fd42f8001b28b3286c7621b1508',
-        logoUrl: 'https://drive.google.com/thumbnail?id=1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24&sz=w1000',
+        logoUrl: 'https://lh3.googleusercontent.com/d/1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24=w1000',
         announcement: ''
       },
+      theme: Object.assign({}, DEFAULT_THEME),
       hero: {
         kicker: 'العام الدراسي 2026 – 2027م',
         title: 'مسار تعليمي متكامل من الروضة وحتى البكالوريا',
         lead: 'نجمع بين المنهج الأكاديمي المنضبط، الكادر التدريسي المختص، والشفافية الكاملة مع أولياء الأمور في تفاصيل كل مرحلة وصف.',
-        rotatingWords: ['تُبني الأساس', 'تُلهم المتفوقين', 'تُعدّ للشهادتين', 'تُعزّز اللغات']
+        rotatingWords: ['تُبني الأساس', 'تُلهم المتفوقين', 'تُعدّ للشهادتين', 'تُعزّز اللغات'],
+        stats: [
+          { v: '15+', l: 'صفاً وفئة منظّمة' },
+          { v: 'فوجان', l: 'صباحي ومسائي' },
+          { v: 'شام كاش', l: 'تحويل مباشر' }
+        ]
       },
+      sections: {
+        acadTitle: 'تفاصيل المراحل الدراسية والصفوف والبرامج',
+        acadSub: 'اختر المرحلة ثم الصف المطلوب للاطلاع على جدول المواليد المعتمد، المواد الدراسية، أوقات الفوجين، والأقساط.',
+        cfTitle: 'عرض تفاعلي لبرامج المؤسسة ومعلميها ومتفوقيها',
+        cfSub: 'تدور البطاقات تلقائياً (ويتوقف الدوران عند اللمس). انقر على أي صورة لتكبيرها.',
+        galTitle: 'لمحات من حفلات التخرج والتكريم',
+        galSub: 'اضغط على أي صورة لعرضها مكبّرة.',
+        pilTitle: 'منظومة عمل مؤسسية تضع الطالب أولاً',
+        pilSub: 'نعتمد معايير واضحة في التدريس والمتابعة والتواصل مع الأسر لضمان أعلى مستويات التحصيل والانضباط.',
+        ctaTitle: 'جاهز لحجز مقعد دراسي للعام 2026 – 2027م؟',
+        ctaSub: 'تواصل مباشرة مع إدارة مؤسسة مرمرة التعليمية أو ابدأ التسجيل المبدئي الآن.',
+        footerDesc: 'مؤسسة تعليمية وتربوية متكاملة تقدم التعليم النظامي من رياض الأطفال وحتى البكالوريا، إضافة إلى دورات تقوية الشهادتين وتعليم اللغات.'
+      },
+      marquee: ['رياض الأطفال (3 فئات)', 'المرحلة الابتدائية (1 – 6)', 'المرحلة الإعدادية (7 – 9)', 'المرحلة الثانوية (10 – بكالوريا)', 'دورات تقوية الشهادتين', 'تعليم اللغات', 'مارع – مقابل حديقة الخطيب'],
+      pillars: [
+        { num: '01 / المنهج والتأسيس', title: 'تدرّج أكاديمي مترابط', desc: 'مسار متكامل يبدأ بتأسيس الطفل تربوياً في فئات الروضة الثلاث، ويبني مهاراته العلمية حتى اجتياز الشهادتين بتفوق.', tags: 'الروضة,الابتدائية,الإعدادية,الثانوية' },
+        { num: '02 / التقييم المستمر', title: 'قياس دوري وتحليل للمستوى', desc: 'اختبارات ومذاكرات منتظمة، إلى جانب سبر وزاري مخصّص لصفوف الشهادتين لمعالجة نقاط الضعف وتعزيز الثقة.', tags: 'سبر دوري,تقوية الشهادتين,لغات' },
+        { num: '03 / الشراكة مع الأسرة', title: 'شفافية وتواصل مباشر', desc: 'قنوات واضحة لمتابعة الحضور والمستوى الدراسي، ونظام إداري ومالي موثّق يتيح لأولياء الأمور إنجاز التسجيل بيسر.', tags: 'فوج صباحي,فوج مسائي,شام كاش' }
+      ],
+      testimonials: [
+        { text: 'وضوح المواليد والأقساط وتقسيم الأفواج الصباحي والمسائي وفّر علينا أسئلة كثيرة قبل التوجه للمدرسة.', author: 'ولي أمر طالب', role: 'المرحلة الابتدائية' },
+        { text: 'متابعة دورات التقوية والنماذج الامتحانية للشهادتين ساعدت الطالب على تنظيم وقته ومراجعة نقاط الضعف.', author: 'أسرة طالب شهادة', role: 'التاسع والبكالوريا' },
+        { text: 'إمكانية نسخ رمز شام كاش أو إرسال الإيصال مباشرة عبر واتساب جعلت إجراءات الدفع أسرع وأوضح.', author: 'ولي أمر', role: 'فئات الروضة' }
+      ],
       slides: [
         { url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80', caption: 'بيئة تعليمية منضبطة من الروضة حتى البكالوريا' },
         { url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80', caption: 'متابعة صفية وتكريم للمتفوقين' }
@@ -282,58 +453,50 @@
         { title: 'تكريم الطلاب والشهادات', tag: 'حفلات التكريم', url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=75' }
       ],
       coverflow: {
-        features: [
-          { badge: '01 • نظام الدوام', title: 'فوجان صباحي ومسائي', desc: 'تنظيم دقيق للشُعب الدراسية لتناسب ظروف الأسر.', foot: 'السبت – الخميس', photo: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=75' }
-        ],
-        teachers: [
-          { badge: 'اللغة الإنكليزية', title: 'مبدعو اللغة الإنكليزية', desc: 'بأقلامهم تضاء دروب العلم وتُفتح آفاق المستقبل.', foot: 'ثانوية مرمرة الخاصة', photo: '' }
-        ],
-        honors: [
-          { badge: 'القبولات الطبية', title: 'قبولات الطب والصيدلة والأسنان', desc: 'إنجازات طلاب مؤسسة مرمرة التعليمية.', foot: 'لوحة الشرف', photo: '' }
-        ]
+        features: [{ badge: '01 • نظام الدوام', title: 'فوجان صباحي ومسائي', desc: 'تنظيم دقيق للشُعب الدراسية لتناسب ظروف الأسر.', foot: 'السبت – الخميس', photo: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=75' }],
+        teachers: [{ badge: 'اللغة الإنكليزية', title: 'مبدعو اللغة الإنكليزية', desc: 'بأقلامهم تضاء دروب العلم وتُفتح آفاق المستقبل.', foot: 'ثانوية مرمرة الخاصة', photo: '' }],
+        honors: [{ badge: 'القبولات الطبية', title: 'قبولات الطب والصيدلة والأسنان', desc: 'إنجازات طلاب مؤسسة مرمرة التعليمية.', foot: 'لوحة الشرف', photo: '' }]
       },
-      grades: [
-        { id: 'kg-1', stage: 'رياض الأطفال', title: 'الفئة الأولى', status: 'متاح للتسجيل', eligibility: '', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'kg-2', stage: 'رياض الأطفال', title: 'الفئة الثانية', status: 'متاح للتسجيل', eligibility: '', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'kg-3', stage: 'رياض الأطفال', title: 'الفئة الثالثة (تمهيدي)', status: 'متاح للتسجيل', eligibility: '', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'p-1', stage: 'المرحلة الابتدائية', title: 'الصف الأول', status: 'متاح للتسجيل', eligibility: 'من مواليد 2018 وحتى 31/1/2021 (فئة أ).\n• استثناء: مواليد 2021م من أبناء أعضاء نقابة المعلمين كمستمعين.\n• ملاحظة: التسجيل الجديد من مواليد 2018م هم تلاميذ فئة (ب) حكماً، أما المعيد من ذات المواليد فهو من تلاميذ الفئة (أ).', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'p-2', stage: 'المرحلة الابتدائية', title: 'الصف الثاني', status: 'متاح للتسجيل', eligibility: 'من مواليد 2017 وحتى 31/1/2020 (فئة أ).', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'p-3', stage: 'المرحلة الابتدائية', title: 'الصف الثالث', status: 'متاح للتسجيل', eligibility: 'من مواليد 2016 وحتى 31/1/2019 (فئة أ).', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'p-4', stage: 'المرحلة الابتدائية', title: 'الصف الرابع', status: 'متاح للتسجيل', eligibility: 'من مواليد 2015 وحتى 31/1/2018 (فئة أ).\n• استثناء: مواليد 2018م ممن تم ترفيعهم بموجب القرار رقم 2631/943 تاريخ 17/9/2024م.', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'p-5', stage: 'المرحلة الابتدائية', title: 'الصف الخامس', status: 'متاح للتسجيل', eligibility: 'من مواليد 2014 وحتى 31/1/2017 (فئة أ).\n• استثناء: مواليد 2017م بموجب نجاح بسبر المتميزين.', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'p-6', stage: 'المرحلة الابتدائية', title: 'الصف السادس', status: 'متاح للتسجيل', eligibility: 'من مواليد 2013 وحتى 31/1/2016 (فئة أ).\n• استثناء: مواليد 2016م بموجب نجاح بسبر المتميزين.', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'm-7', stage: 'المرحلة الإعدادية', title: 'الصف السابع', status: 'متاح للتسجيل', eligibility: 'من مواليد 2011 وحتى 31/1/2015 (فئة أ).\n• استثناء: مواليد 2015م بموجب نجاح بسبر المتميزين.', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'm-8', stage: 'المرحلة الإعدادية', title: 'الصف الثامن', status: 'متاح للتسجيل', eligibility: 'من مواليد 2010 وحتى 31/1/2014 (فئة أ).\n• استثناء: مواليد 2014م بموجب نجاح بسبر المتميزين.', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'm-9', stage: 'المرحلة الإعدادية', title: 'الصف التاسع (الشهادة الإعدادية)', status: 'متاح للتسجيل', eligibility: 'من مواليد 2009 وحتى 31/1/2013 (فئة أ).\n• استثناء: مواليد 2013م بموجب نجاح بسبر المتميزين.\n• ملاحظة: يمكن قبول تلاميذ الصف التاسع المتسربين قديماً من مواليد 2009م مع بداية الفصل الدراسي الأول للعام 2026–2027م فقط.', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'h-10', stage: 'المرحلة الثانوية', title: 'الصف العاشر', status: 'متاح للتسجيل', eligibility: '', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'h-11', stage: 'المرحلة الثانوية', title: 'الصف الحادي عشر', status: 'متاح للتسجيل', eligibility: '', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'h-12', stage: 'المرحلة الثانوية', title: 'البكالوريا (الشهادة الثانوية)', status: 'متاح للتسجيل', eligibility: '', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'c-9', stage: 'دورات التقوية واللغات', title: 'دورة تقوية الصف التاسع', status: 'متاح للتسجيل', eligibility: '', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'c-12', stage: 'دورات التقوية واللغات', title: 'دورة تقوية البكالوريا', status: 'متاح للتسجيل', eligibility: '', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' },
-        { id: 'c-lang', stage: 'دورات التقوية واللغات', title: 'دورات تعليم اللغات', status: 'متاح للتسجيل', eligibility: '', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' }
-      ]
+      grades: []
     };
 
     let adminPassword = '';
     let state = JSON.parse(JSON.stringify(FALLBACK));
+    let registrations = [];
     let activeCfCat = 'features';
     let activeGradeStageFilter = 'الكل';
     let openGradeIds = new Set();
 
     function esc(s) {
-      return String(s || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function extractDriveId(url) {
+      const s = String(url || '').trim();
+      const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m1) return m1[1];
+      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m2) return m2[1];
+      const m3 = s.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+      if (m3) return m3[1];
+      return '';
+    }
+
+    function normImg(url) {
+      const id = extractDriveId(url);
+      return id ? ('https://lh3.googleusercontent.com/d/' + id + '=w1400') : String(url || '').trim();
+    }
+
+    function markDirty() {
+      document.getElementById('saveBar').classList.add('dirty');
+      document.getElementById('saveStatus').textContent = 'يوجد تعديلات جديدة غير منشورة — اضغط «حفظ ونشر التعديلات على الموقع».';
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg; t.classList.add('show');
       clearTimeout(window._tt);
-      window._tt = setTimeout(function() { t.classList.remove('show'); }, 2600);
+      window._tt = setTimeout(function() { t.classList.remove('show'); }, 2800);
     }
 
     async function apiPost(payload) {
@@ -363,6 +526,7 @@
         adminPassword = pass;
         sessionStorage.setItem('marmara_adm', pass);
         await loadAdminData();
+        loadRegistrations();
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('adminApp').classList.add('active');
       } catch (ex) {
@@ -373,10 +537,7 @@
       }
     }
 
-    function logout() {
-      sessionStorage.removeItem('marmara_adm');
-      location.reload();
-    }
+    function logout() { sessionStorage.removeItem('marmara_adm'); location.reload(); }
 
     async function loadAdminData() {
       showToast('جاري تحميل بيانات الموقع...');
@@ -386,7 +547,12 @@
         if (remote && remote.settings) state.settings = Object.assign({}, FALLBACK.settings, remote.settings);
         if (remote && Array.isArray(remote.grades) && remote.grades.length) state.grades = remote.grades;
         const sc = (remote && remote.siteContent) || {};
+        if (sc.theme) state.theme = Object.assign({}, DEFAULT_THEME, sc.theme);
         if (sc.hero) state.hero = Object.assign({}, FALLBACK.hero, sc.hero);
+        if (sc.sections) state.sections = Object.assign({}, FALLBACK.sections, sc.sections);
+        if (Array.isArray(sc.marquee) && sc.marquee.length) state.marquee = sc.marquee;
+        if (Array.isArray(sc.pillars) && sc.pillars.length) state.pillars = sc.pillars;
+        if (Array.isArray(sc.testimonials) && sc.testimonials.length) state.testimonials = sc.testimonials;
         if (Array.isArray(sc.slides) && sc.slides.length) state.slides = sc.slides;
         if (Array.isArray(sc.gallery) && sc.gallery.length) state.gallery = sc.gallery;
         if (sc.coverflow) {
@@ -402,20 +568,64 @@
 
     function renderAllForms() {
       const s = state.settings;
-      ['orgName', 'orgNameEn', 'address', 'workDays', 'whatsappDisplay', 'phone', 'shamCashCode', 'announcement', 'logoUrl'].forEach(function(k) {
+      ['orgName', 'orgNameEn', 'address', 'mapsUrl', 'workDays', 'whatsappDisplay', 'phone', 'shamCashCode', 'announcement', 'logoUrl'].forEach(function(k) {
         document.getElementById('s_' + k).value = s[k] || '';
       });
-      document.getElementById('logoPreview').src = s.logoUrl || '';
+      document.getElementById('logoPreview').src = normImg(s.logoUrl || '');
 
       document.getElementById('h_kicker').value = state.hero.kicker || '';
       document.getElementById('h_title').value = state.hero.title || '';
       document.getElementById('h_lead').value = state.hero.lead || '';
       document.getElementById('h_words').value = (state.hero.rotatingWords || []).join('\n');
+      document.getElementById('m_items').value = (state.marquee || []).join('\n');
 
+      const st = state.hero.stats || FALLBACK.hero.stats;
+      [0, 1, 2].forEach(function(i) {
+        document.getElementById('st' + (i + 1) + '_v').value = (st[i] && st[i].v) || '';
+        document.getElementById('st' + (i + 1) + '_l').value = (st[i] && st[i].l) || '';
+      });
+
+      Object.keys(FALLBACK.sections).forEach(function(k) {
+        const el = document.getElementById('sec_' + k);
+        if (el) el.value = state.sections[k] || '';
+      });
+
+      renderThemeFields();
+      renderPillars();
+      renderTestimonials();
       renderSlides();
-      renderCfList();
       renderGalleryList();
+      renderCfList();
       renderGradesTab();
+    }
+
+    function renderThemeFields() {
+      const t = state.theme;
+      ['primary', 'accent', 'accentLight', 'pageBg', 'surfaceBg', 'inkColor'].forEach(function(k) {
+        const val = t[k] || DEFAULT_THEME[k];
+        document.getElementById('t_' + k).value = val;
+        document.getElementById('t_' + k + '_c').value = /^#[0-9A-Fa-f]{6}$/.test(val) ? val : DEFAULT_THEME[k];
+      });
+      document.getElementById('t_fontFamily').value = t.fontFamily || DEFAULT_THEME.fontFamily;
+      document.getElementById('t_fontSize').value = t.fontSize || 16;
+      document.getElementById('fontSizeVal').textContent = t.fontSize || 16;
+      document.getElementById('t_cfSpeed').value = String(t.cfSpeed != null ? t.cfSpeed : 3000);
+    }
+
+    function syncColor(id, val, fromText) {
+      if (fromText) {
+        if (/^#[0-9A-Fa-f]{6}$/.test(val)) document.getElementById(id + '_c').value = val;
+      } else {
+        document.getElementById(id).value = val;
+      }
+      markDirty();
+    }
+
+    function resetTheme() {
+      state.theme = Object.assign({}, DEFAULT_THEME);
+      renderThemeFields();
+      markDirty();
+      showToast('تمت استعادة الألوان والخطوط الافتراضية — اضغط حفظ ونشر');
     }
 
     function openTab(id, btn) {
@@ -458,8 +668,9 @@
         base64: base64
       });
       if (!out || !out.ok || !out.url) throw new Error((out && out.error) || 'فشل رفع الصورة');
-      showToast('تم رفع الصورة بنجاح');
-      return out.url;
+      markDirty();
+      showToast('تم رفع الصورة بنجاح — اضغط «حفظ ونشر» لتظهر في الموقع');
+      return normImg(out.url);
     }
 
     async function uploadLogo(input) {
@@ -472,32 +683,69 @@
       input.value = '';
     }
 
-    /* 2. شرائح الواجهة */
-    function renderSlides() {
-      document.getElementById('slidesList').innerHTML = state.slides.map(function(item, i) {
-        return (
-          '<div class="item-box">' +
-            '<div class="thumb-wrap">' +
-              '<div class="thumb-preview">' + (item.url ? '<img src="' + esc(item.url) + '">' : 'بدون صورة') + '</div>' +
-              '<label class="upload-label">اختيار صورة من الجهاز<input type="file" accept="image/*" onchange="uploadSlideImg(' + i + ', this)"></label>' +
-            '</div>' +
-            '<div>' +
-              '<div class="field"><label>وصف الشريحة</label><input value="' + esc(item.caption) + '" oninput="state.slides[' + i + '].caption=this.value"></div>' +
-              '<div class="field"><label>رابط الصورة</label><input dir="ltr" value="' + esc(item.url) + '" oninput="state.slides[' + i + '].url=this.value"></div>' +
-              '<div class="item-actions"><button class="btn btn-danger" type="button" onclick="state.slides.splice(' + i + ',1);renderSlides();">حذف</button></div>' +
-            '</div>' +
-          '</div>'
-        );
+    /* المعايير التربوية */
+    function renderPillars() {
+      document.getElementById('pillarsList').innerHTML = state.pillars.map(function(p, i) {
+        return '<div class="reg-card"><div class="grid-2">' +
+          '<div class="field"><label>الرقم / الشارة</label><input value="' + esc(p.num) + '" oninput="state.pillars[' + i + '].num=this.value;markDirty()"></div>' +
+          '<div class="field"><label>العنوان</label><input value="' + esc(p.title) + '" oninput="state.pillars[' + i + '].title=this.value;markDirty()"></div>' +
+          '<div class="field full"><label>الوصف</label><textarea rows="2" oninput="state.pillars[' + i + '].desc=this.value;markDirty()">' + esc(p.desc) + '</textarea></div>' +
+          '<div class="field full"><label>الوسوم (مفصولة بفاصلة ,)</label><input value="' + esc(p.tags) + '" oninput="state.pillars[' + i + '].tags=this.value;markDirty()"></div>' +
+          '</div><div class="item-actions"><button class="btn btn-danger" type="button" onclick="state.pillars.splice(' + i + ',1);renderPillars();markDirty()">حذف</button></div></div>';
       }).join('');
     }
-    function addSlide() { state.slides.push({ url: '', caption: 'عنوان الشريحة الجديدة' }); renderSlides(); }
+    function addPillar() { state.pillars.push({ num: '04 / معيار جديد', title: 'عنوان المعيار', desc: 'تفاصيل المعيار التربوي.', tags: 'مرمرة' }); renderPillars(); markDirty(); }
+
+    /* آراء الأهالي */
+    function renderTestimonials() {
+      document.getElementById('testimonialsList').innerHTML = state.testimonials.map(function(q, i) {
+        return '<div class="reg-card"><div class="grid-2">' +
+          '<div class="field full"><label>نص الرأي</label><textarea rows="2" oninput="state.testimonials[' + i + '].text=this.value;markDirty()">' + esc(q.text) + '</textarea></div>' +
+          '<div class="field"><label>الاسم / الصفة</label><input value="' + esc(q.author) + '" oninput="state.testimonials[' + i + '].author=this.value;markDirty()"></div>' +
+          '<div class="field"><label>المرحلة</label><input value="' + esc(q.role) + '" oninput="state.testimonials[' + i + '].role=this.value;markDirty()"></div>' +
+          '</div><div class="item-actions"><button class="btn btn-danger" type="button" onclick="state.testimonials.splice(' + i + ',1);renderTestimonials();markDirty()">حذف</button></div></div>';
+      }).join('');
+    }
+    function addTestimonial() { state.testimonials.unshift({ text: 'تجربة ممتازة ومتابعة رائعة للطلاب.', author: 'ولي أمر', role: 'مؤسسة مرمرة' }); renderTestimonials(); markDirty(); }
+
+    /* الشرائح */
+    function renderSlides() {
+      document.getElementById('slidesList').innerHTML = state.slides.map(function(item, i) {
+        const src = normImg(item.url);
+        return '<div class="item-box"><div class="thumb-wrap"><div class="thumb-preview">' + (src ? '<img src="' + esc(src) + '">' : 'بدون صورة') + '</div>' +
+          '<label class="upload-label">رفع صورة من الجهاز<input type="file" accept="image/*" onchange="uploadSlideImg(' + i + ', this)"></label></div>' +
+          '<div><div class="field"><label>وصف الشريحة</label><input value="' + esc(item.caption) + '" oninput="state.slides[' + i + '].caption=this.value;markDirty()"></div>' +
+          '<div class="field"><label>رابط الصورة</label><input dir="ltr" value="' + esc(item.url) + '" oninput="state.slides[' + i + '].url=this.value;markDirty()"></div>' +
+          '<div class="item-actions"><button class="btn btn-danger" type="button" onclick="state.slides.splice(' + i + ',1);renderSlides();markDirty()">حذف</button></div></div></div>';
+      }).join('');
+    }
+    function addSlide() { state.slides.unshift({ url: '', caption: 'عنوان الشريحة الجديدة' }); renderSlides(); markDirty(); }
     async function uploadSlideImg(i, input) {
       if (!input.files || !input.files[0]) return;
       try { state.slides[i].url = await uploadFileToDrive(input.files[0]); renderSlides(); }
       catch (e) { showToast('خطأ: ' + e.message); }
     }
 
-    /* 3. بطاقات 3D */
+    /* معرض الصور */
+    function renderGalleryList() {
+      document.getElementById('galleryList').innerHTML = state.gallery.map(function(item, i) {
+        const src = normImg(item.url);
+        return '<div class="item-box"><div class="thumb-wrap"><div class="thumb-preview">' + (src ? '<img src="' + esc(src) + '">' : 'بدون صورة') + '</div>' +
+          '<label class="upload-label">رفع صورة من الجهاز<input type="file" accept="image/*" onchange="uploadGalleryImg(' + i + ', this)"></label></div>' +
+          '<div><div class="grid-2"><div class="field"><label>عنوان الصورة</label><input value="' + esc(item.title) + '" oninput="state.gallery[' + i + '].title=this.value;markDirty()"></div>' +
+          '<div class="field"><label>التصنيف</label><input value="' + esc(item.tag) + '" oninput="state.gallery[' + i + '].tag=this.value;markDirty()"></div>' +
+          '<div class="field full"><label>رابط الصورة</label><input dir="ltr" value="' + esc(item.url) + '" oninput="state.gallery[' + i + '].url=this.value;markDirty()"></div></div>' +
+          '<div class="item-actions"><button class="btn btn-danger" type="button" onclick="state.gallery.splice(' + i + ',1);renderGalleryList();markDirty()">حذف</button></div></div></div>';
+      }).join('');
+    }
+    function addGalleryItem() { state.gallery.unshift({ title: 'نشاط جديد', tag: 'حفلات التكريم', url: '' }); renderGalleryList(); markDirty(); }
+    async function uploadGalleryImg(i, input) {
+      if (!input.files || !input.files[0]) return;
+      try { state.gallery[i].url = await uploadFileToDrive(input.files[0]); renderGalleryList(); }
+      catch (e) { showToast('خطأ: ' + e.message); }
+    }
+
+    /* بطاقات 3D */
     function switchCfCategory(cat, btn) {
       activeCfCat = cat;
       document.querySelectorAll('#tabCoverflow .subtab').forEach(function(b) { b.classList.remove('active'); });
@@ -507,29 +755,21 @@
     function renderCfList() {
       const list = state.coverflow[activeCfCat] || [];
       document.getElementById('cfList').innerHTML = list.map(function(item, i) {
-        return (
-          '<div class="item-box">' +
-            '<div class="thumb-wrap">' +
-              '<div class="thumb-preview">' + (item.photo ? '<img src="' + esc(item.photo) + '">' : 'بدون صورة') + '</div>' +
-              '<label class="upload-label">رفع صورة من الجهاز<input type="file" accept="image/*" onchange="uploadCfImg(' + i + ', this)"></label>' +
-            '</div>' +
-            '<div>' +
-              '<div class="grid-2">' +
-                '<div class="field"><label>الشارة العلوية (التخصص/الرقم)</label><input value="' + esc(item.badge) + '" oninput="state.coverflow[activeCfCat][' + i + '].badge=this.value"></div>' +
-                '<div class="field"><label>العنوان</label><input value="' + esc(item.title) + '" oninput="state.coverflow[activeCfCat][' + i + '].title=this.value"></div>' +
-                '<div class="field full"><label>الوصف المختصر</label><textarea rows="2" oninput="state.coverflow[activeCfCat][' + i + '].desc=this.value">' + esc(item.desc) + '</textarea></div>' +
-                '<div class="field"><label>التذييل أسفل البطاقة</label><input value="' + esc(item.foot) + '" oninput="state.coverflow[activeCfCat][' + i + '].foot=this.value"></div>' +
-                '<div class="field"><label>رابط الصورة</label><input dir="ltr" value="' + esc(item.photo) + '" oninput="state.coverflow[activeCfCat][' + i + '].photo=this.value"></div>' +
-              '</div>' +
-              '<div class="item-actions"><button class="btn btn-danger" type="button" onclick="state.coverflow[activeCfCat].splice(' + i + ',1);renderCfList();">حذف البطاقة</button></div>' +
-            '</div>' +
-          '</div>'
-        );
+        const src = normImg(item.photo);
+        return '<div class="item-box"><div class="thumb-wrap"><div class="thumb-preview">' + (src ? '<img src="' + esc(src) + '">' : 'بدون صورة') + '</div>' +
+          '<label class="upload-label">رفع صورة من الجهاز<input type="file" accept="image/*" onchange="uploadCfImg(' + i + ', this)"></label></div>' +
+          '<div><div class="grid-2">' +
+          '<div class="field"><label>الشارة العلوية</label><input value="' + esc(item.badge) + '" oninput="state.coverflow[activeCfCat][' + i + '].badge=this.value;markDirty()"></div>' +
+          '<div class="field"><label>العنوان</label><input value="' + esc(item.title) + '" oninput="state.coverflow[activeCfCat][' + i + '].title=this.value;markDirty()"></div>' +
+          '<div class="field full"><label>الوصف المختصر</label><textarea rows="2" oninput="state.coverflow[activeCfCat][' + i + '].desc=this.value;markDirty()">' + esc(item.desc) + '</textarea></div>' +
+          '<div class="field"><label>التذييل</label><input value="' + esc(item.foot) + '" oninput="state.coverflow[activeCfCat][' + i + '].foot=this.value;markDirty()"></div>' +
+          '<div class="field"><label>رابط الصورة</label><input dir="ltr" value="' + esc(item.photo) + '" oninput="state.coverflow[activeCfCat][' + i + '].photo=this.value;markDirty()"></div>' +
+          '</div><div class="item-actions"><button class="btn btn-danger" type="button" onclick="state.coverflow[activeCfCat].splice(' + i + ',1);renderCfList();markDirty()">حذف البطاقة</button></div></div></div>';
       }).join('');
     }
     function addCfCard() {
       state.coverflow[activeCfCat].unshift({ badge: 'جديد', title: 'عنوان البطاقة', desc: 'وصف مختصر يظهر أسفل الصورة.', foot: 'مؤسسة مرمرة التعليمية', photo: '' });
-      renderCfList();
+      renderCfList(); markDirty();
     }
     async function uploadCfImg(i, input) {
       if (!input.files || !input.files[0]) return;
@@ -537,183 +777,208 @@
       catch (e) { showToast('خطأ: ' + e.message); }
     }
 
-    /* 4. معرض الصور */
-    function renderGalleryList() {
-      document.getElementById('galleryList').innerHTML = state.gallery.map(function(item, i) {
-        return (
-          '<div class="item-box">' +
-            '<div class="thumb-wrap">' +
-              '<div class="thumb-preview">' + (item.url ? '<img src="' + esc(item.url) + '">' : 'بدون صورة') + '</div>' +
-              '<label class="upload-label">رفع صورة من الجهاز<input type="file" accept="image/*" onchange="uploadGalleryImg(' + i + ', this)"></label>' +
-            '</div>' +
-            '<div>' +
-              '<div class="grid-2">' +
-                '<div class="field"><label>عنوان الصورة</label><input value="' + esc(item.title) + '" oninput="state.gallery[' + i + '].title=this.value"></div>' +
-                '<div class="field"><label>التصنيف</label><input value="' + esc(item.tag) + '" oninput="state.gallery[' + i + '].tag=this.value"></div>' +
-                '<div class="field full"><label>رابط الصورة</label><input dir="ltr" value="' + esc(item.url) + '" oninput="state.gallery[' + i + '].url=this.value"></div>' +
-              '</div>' +
-              '<div class="item-actions"><button class="btn btn-danger" type="button" onclick="state.gallery.splice(' + i + ',1);renderGalleryList();">حذف</button></div>' +
-            '</div>' +
-          '</div>'
-        );
-      }).join('');
-    }
-    function addGalleryItem() { state.gallery.unshift({ title: 'نشاط جديد', tag: 'حفلات التكريم', url: '' }); renderGalleryList(); }
-    async function uploadGalleryImg(i, input) {
-      if (!input.files || !input.files[0]) return;
-      try { state.gallery[i].url = await uploadFileToDrive(input.files[0]); renderGalleryList(); }
-      catch (e) { showToast('خطأ: ' + e.message); }
-    }
-
-    /* 5. الصفوف والأقساط والأوقات */
+    /* الصفوف والأقساط */
     function getAllStageNames() {
       const set = new Set(DEFAULT_STAGES);
       state.grades.forEach(function(g) { if (g.stage) set.add(g.stage); });
       return Array.from(set);
     }
-
-    function setGradeStageFilter(stageName) {
-      activeGradeStageFilter = stageName;
-      renderGradesTab();
-    }
-
-    function toggleGradeAcc(id) {
-      if (openGradeIds.has(id)) openGradeIds.delete(id);
-      else openGradeIds.add(id);
-      renderGradesTab();
-    }
-
+    function setGradeStageFilter(st) { activeGradeStageFilter = st; renderGradesTab(); }
+    function toggleGradeAcc(id) { if (openGradeIds.has(id)) openGradeIds.delete(id); else openGradeIds.add(id); renderGradesTab(); }
     function updateGradeField(id, field, value) {
       const g = state.grades.find(function(item) { return item.id === id; });
       if (!g) return;
       g[field] = value;
-      if (field === 'title' || field === 'stage' || field === 'status') {
-        const card = document.querySelector('.grade-acc[data-gid="' + id.replace(/"/g, '') + '"]');
-        if (card) {
-          const strong = card.querySelector('.grade-acc-title strong');
-          const small = card.querySelector('.grade-acc-title small');
-          const pill = card.querySelector('.pill');
-          if (strong) strong.textContent = g.title || 'بدون عنوان';
-          if (small) small.textContent = g.stage || '';
-          if (pill) {
-            pill.textContent = g.status || 'متاح للتسجيل';
-            pill.className = 'pill' + ((g.status || '').indexOf('محدودة') !== -1 ? ' limited' : ((g.status || '').indexOf('مغلق') !== -1 ? ' closed' : ''));
-          }
-        }
-      }
+      markDirty();
     }
-
     function addNewGrade() {
-      const stage = activeGradeStageFilter !== 'الكل' ? activeGradeStageFilter : DEFAULT_STAGES[0];
+      const st = activeGradeStageFilter !== 'الكل' ? activeGradeStageFilter : DEFAULT_STAGES[0];
       const newId = 'g-' + Date.now();
-      state.grades.push({
-        id: newId,
-        stage: stage,
-        title: 'صف أو دورة جديدة',
-        status: 'متاح للتسجيل',
-        eligibility: '',
-        subjects: '',
-        tuition: '',
-        morningHours: '',
-        eveningHours: '',
-        documents: '',
-        followUp: '',
-        notes: ''
-      });
-      openGradeIds.add(newId);
-      renderGradesTab();
-      showToast('تمت إضافة البطاقة الجديدة في نهاية القائمة');
+      state.grades.push({ id: newId, stage: st, title: 'صف أو دورة جديدة', status: 'متاح للتسجيل', eligibility: '', subjects: '', tuition: '', morningHours: '', eveningHours: '', documents: '', followUp: '', notes: '' });
+      openGradeIds.add(newId); renderGradesTab(); markDirty();
     }
-
     function deleteGrade(id) {
-      if (!confirm('هل أنت متأكد من حذف هذا الصف من الموقع والجدول؟')) return;
+      if (!confirm('هل أنت متأكد من حذف هذا الصف؟')) return;
       state.grades = state.grades.filter(function(g) { return g.id !== id; });
-      openGradeIds.delete(id);
-      renderGradesTab();
+      openGradeIds.delete(id); renderGradesTab(); markDirty();
     }
-
     function renderGradesTab() {
       const stages = getAllStageNames();
-      const filterBar = document.getElementById('gradeStageFilter');
-      filterBar.innerHTML = ['الكل'].concat(stages).map(function(st) {
-        const active = st === activeGradeStageFilter;
-        return '<button class="subtab' + (active ? ' active' : '') + '" type="button" onclick="setGradeStageFilter(\'' + esc(st) + '\')">' + esc(st) + '</button>';
+      document.getElementById('gradeStageFilter').innerHTML = ['الكل'].concat(stages).map(function(st) {
+        return '<button class="subtab' + (st === activeGradeStageFilter ? ' active' : '') + '" type="button" onclick="setGradeStageFilter(\'' + esc(st) + '\')">' + esc(st) + '</button>';
       }).join('');
-
-      const visible = state.grades.filter(function(g) {
-        return activeGradeStageFilter === 'الكل' || g.stage === activeGradeStageFilter;
-      });
-
-      const stageOptionsHtml = function(selected) {
-        return stages.map(function(st) {
-          return '<option value="' + esc(st) + '"' + (st === selected ? ' selected' : '') + '>' + esc(st) + '</option>';
-        }).join('');
+      const visible = state.grades.filter(function(g) { return activeGradeStageFilter === 'الكل' || g.stage === activeGradeStageFilter; });
+      const stageOpts = function(sel) { return stages.map(function(st) { return '<option value="' + esc(st) + '"' + (st === sel ? ' selected' : '') + '>' + esc(st) + '</option>'; }).join(''); };
+      const statusOpts = function(sel) {
+        const list = ['متاح للتسجيل', 'مقاعد محدودة', 'مغلق حالياً'];
+        if (sel && list.indexOf(sel) === -1) list.push(sel);
+        return list.map(function(st) { return '<option value="' + esc(st) + '"' + (st === sel ? ' selected' : '') + '>' + esc(st) + '</option>'; }).join('');
       };
-
-      const statusList = ['متاح للتسجيل', 'مقاعد محدودة', 'مغلق حالياً'];
-      const statusOptionsHtml = function(selected) {
-        const opts = statusList.slice();
-        if (selected && opts.indexOf(selected) === -1) opts.push(selected);
-        return opts.map(function(st) {
-          return '<option value="' + esc(st) + '"' + (st === selected ? ' selected' : '') + '>' + esc(st) + '</option>';
-        }).join('');
-      };
-
       document.getElementById('gradesList').innerHTML = visible.map(function(g) {
-        const isOpen = openGradeIds.has(g.id);
+        const isOpen = openGradeIds.has(g.id), safeId = esc(g.id);
         let pillCls = 'pill';
         if ((g.status || '').indexOf('محدودة') !== -1) pillCls += ' limited';
         if ((g.status || '').indexOf('مغلق') !== -1) pillCls += ' closed';
-        const safeId = esc(g.id);
-
-        return (
-          '<div class="grade-acc' + (isOpen ? ' open' : '') + '" data-gid="' + safeId + '">' +
-            '<button class="grade-acc-head" type="button" onclick="toggleGradeAcc(\'' + safeId + '\')">' +
-              '<span class="grade-acc-title">' +
-                '<strong>' + esc(g.title || 'بدون عنوان') + '</strong>' +
-                '<small>' + esc(g.stage) + (g.tuition ? ' • ' + esc(g.tuition.split('\n')[0]) : '') + '</small>' +
-              '</span>' +
-              '<span class="grade-acc-meta">' +
-                '<span class="' + pillCls + '">' + esc(g.status || 'متاح للتسجيل') + '</span>' +
-                '<span style="font-size:13px;color:var(--navy-900);font-weight:700;">' + (isOpen ? '▲ إغلاق' : '▼ تعديل') + '</span>' +
-              '</span>' +
-            '</button>' +
-            '<div class="grade-acc-body">' +
-              '<div class="grid-2">' +
-                '<div class="field"><label>المرحلة</label><select onchange="updateGradeField(\'' + safeId + '\', \'stage\', this.value)">' + stageOptionsHtml(g.stage) + '</select></div>' +
-                '<div class="field"><label>اسم الصف / الفئة</label><input value="' + esc(g.title) + '" oninput="updateGradeField(\'' + safeId + '\', \'title\', this.value)"></div>' +
-                '<div class="field"><label>حالة التسجيل</label><select onchange="updateGradeField(\'' + safeId + '\', \'status\', this.value)">' + statusOptionsHtml(g.status) + '</select></div>' +
-                '<div class="field"><label>القسط وآلية الدفع</label><input value="' + esc(g.tuition) + '" placeholder="مثال: القسط السنوي ... يُدفع على دفعات" oninput="updateGradeField(\'' + safeId + '\', \'tuition\', this.value)"></div>' +
-                '<div class="field"><label>أوقات الفوج الصباحي</label><input value="' + esc(g.morningHours) + '" placeholder="مثال: 8:00 صباحاً – 12:30 ظهراً" oninput="updateGradeField(\'' + safeId + '\', \'morningHours\', this.value)"></div>' +
-                '<div class="field"><label>أوقات الفوج المسائي</label><input value="' + esc(g.eveningHours) + '" placeholder="مثال: 1:00 ظهراً – 5:30 مساءً" oninput="updateGradeField(\'' + safeId + '\', \'eveningHours\', this.value)"></div>' +
-                '<div class="field full"><label>المواليد وشرط القبول المعتمد</label><textarea rows="3" oninput="updateGradeField(\'' + safeId + '\', \'eligibility\', this.value)">' + esc(g.eligibility) + '</textarea></div>' +
-                '<div class="field full"><label>المواد والمناهج الدراسية</label><textarea rows="2" placeholder="مثال: عربي، رياضيات، علوم، فيزياء وكيمياء، إنكليزي..." oninput="updateGradeField(\'' + safeId + '\', \'subjects\', this.value)">' + esc(g.subjects) + '</textarea></div>' +
-                '<div class="field"><label>الأوراق المطلوبة للتسجيل</label><textarea rows="2" placeholder="مثال: صورة دفتر العائلة، صور شخصية، جلاء سابق..." oninput="updateGradeField(\'' + safeId + '\', \'documents\', this.value)">' + esc(g.documents) + '</textarea></div>' +
-                '<div class="field"><label>نظام المتابعة والتقييم</label><textarea rows="2" placeholder="مثال: مذاكرات دورية وتقارير شهرية لأولياء الأمور" oninput="updateGradeField(\'' + safeId + '\', \'followUp\', this.value)">' + esc(g.followUp) + '</textarea></div>' +
-                '<div class="field full"><label>ملاحظات إدارية إضافية</label><textarea rows="2" oninput="updateGradeField(\'' + safeId + '\', \'notes\', this.value)">' + esc(g.notes) + '</textarea></div>' +
-              '</div>' +
-              '<div class="item-actions">' +
-                '<button class="btn btn-danger" type="button" onclick="deleteGrade(\'' + safeId + '\')">حذف هذا الصف</button>' +
-              '</div>' +
-            '</div>' +
-          '</div>'
-        );
+        return '<div class="grade-acc' + (isOpen ? ' open' : '') + '"><button class="grade-acc-head" type="button" onclick="toggleGradeAcc(\'' + safeId + '\')">' +
+          '<span class="grade-acc-title"><strong>' + esc(g.title || 'بدون عنوان') + '</strong><small>' + esc(g.stage) + (g.tuition ? ' • ' + esc(g.tuition.split('\n')[0]) : '') + '</small></span>' +
+          '<span class="grade-acc-meta"><span class="' + pillCls + '">' + esc(g.status || 'متاح للتسجيل') + '</span><span style="font-size:13px;font-weight:700;">' + (isOpen ? '▲ إغلاق' : '▼ تعديل') + '</span></span></button>' +
+          '<div class="grade-acc-body"><div class="grid-2">' +
+          '<div class="field"><label>المرحلة</label><select onchange="updateGradeField(\'' + safeId + '\',\'stage\',this.value)">' + stageOpts(g.stage) + '</select></div>' +
+          '<div class="field"><label>الصف / الفئة</label><input value="' + esc(g.title) + '" oninput="updateGradeField(\'' + safeId + '\',\'title\',this.value)"></div>' +
+          '<div class="field"><label>حالة التسجيل</label><select onchange="updateGradeField(\'' + safeId + '\',\'status\',this.value)">' + statusOpts(g.status) + '</select></div>' +
+          '<div class="field"><label>القسط وآلية الدفع</label><input value="' + esc(g.tuition) + '" oninput="updateGradeField(\'' + safeId + '\',\'tuition\',this.value)"></div>' +
+          '<div class="field"><label>أوقات الفوج الصباحي</label><input value="' + esc(g.morningHours) + '" oninput="updateGradeField(\'' + safeId + '\',\'morningHours\',this.value)"></div>' +
+          '<div class="field"><label>أوقات الفوج المسائي</label><input value="' + esc(g.eveningHours) + '" oninput="updateGradeField(\'' + safeId + '\',\'eveningHours\',this.value)"></div>' +
+          '<div class="field full"><label>المواليد وشرط القبول</label><textarea rows="3" oninput="updateGradeField(\'' + safeId + '\',\'eligibility\',this.value)">' + esc(g.eligibility) + '</textarea></div>' +
+          '<div class="field full"><label>المواد الدراسية</label><textarea rows="2" oninput="updateGradeField(\'' + safeId + '\',\'subjects\',this.value)">' + esc(g.subjects) + '</textarea></div>' +
+          '<div class="field"><label>الأوراق المطلوبة</label><textarea rows="2" oninput="updateGradeField(\'' + safeId + '\',\'documents\',this.value)">' + esc(g.documents) + '</textarea></div>' +
+          '<div class="field"><label>نظام المتابعة والتقييم</label><textarea rows="2" oninput="updateGradeField(\'' + safeId + '\',\'followUp\',this.value)">' + esc(g.followUp) + '</textarea></div>' +
+          '<div class="field full"><label>ملاحظات إضافية</label><textarea rows="2" oninput="updateGradeField(\'' + safeId + '\',\'notes\',this.value)">' + esc(g.notes) + '</textarea></div>' +
+          '</div><div class="item-actions"><button class="btn btn-danger" type="button" onclick="deleteGrade(\'' + safeId + '\')">حذف هذا الصف</button></div></div></div>';
       }).join('');
     }
 
-    /* حفظ ونشر الكل */
+    /* 6. طلبات التسجيل الواردة */
+    function formatParentWa(phone) {
+      let c = String(phone || '').replace(/[^\d]/g, '');
+      if (c.startsWith('00')) c = c.substring(2);
+      if (c.startsWith('09') && c.length === 10) c = '963' + c.substring(1);
+      else if (c.startsWith('05') && c.length === 11) c = '90' + c.substring(1);
+      return c;
+    }
+
+    async function loadRegistrations() {
+      const box = document.getElementById('regsList');
+      box.innerHTML = 'جاري تحميل طلبات التسجيل...';
+      try {
+        const out = await apiPost({ action: 'getRegistrations', password: adminPassword });
+        if (!out || !out.ok) throw new Error((out && out.error) || 'فشل الجلب');
+        registrations = out.registrations || [];
+        const newCnt = registrations.filter(function(r) { return !r.status || r.status === 'جديد'; }).length;
+        document.getElementById('regNewCount').textContent = newCnt;
+        renderRegistrations();
+      } catch (e) {
+        box.innerHTML = 'تعذر تحميل الطلبات: ' + esc(e.message);
+      }
+    }
+
+    function renderRegistrations() {
+      const q = (document.getElementById('regSearch').value || '').trim().toLowerCase();
+      const sf = document.getElementById('regStatusFilter').value;
+      const list = registrations.filter(function(r) {
+        const matchStatus = sf === 'الكل' || (r.status || 'جديد') === sf;
+        const text = (r.studentName + ' ' + r.guardianName + ' ' + r.phone + ' ' + r.grade + ' ' + r.residenceAddress).toLowerCase();
+        return matchStatus && (!q || text.indexOf(q) !== -1);
+      });
+
+      const box = document.getElementById('regsList');
+      if (!list.length) {
+        box.innerHTML = '<div style="padding:24px;text-align:center;color:var(--ink-2);">لا توجد طلبات تسجيل مطابقة حالياً.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(function(r) {
+        const waNum = formatParentWa(r.phone);
+        const waText = encodeURIComponent('السلام عليكم ورحمة الله، معكم إدارة ' + (state.settings.orgName || 'مؤسسة مرمرة التعليمية') + ' بخصوص طلب التسجيل المبدئي للطالب (' + r.studentName + ') في (' + r.grade + ').');
+        const isNew = !r.status || r.status === 'جديد';
+        const statusSel = ['جديد', 'تم التواصل', 'تم التثبيت', 'مؤرشف'].map(function(st) {
+          return '<option value="' + st + '"' + ((r.status || 'جديد') === st ? ' selected' : '') + '>' + st + '</option>';
+        }).join('');
+
+        return '<div class="reg-card' + (isNew ? ' is-new' : '') + '">' +
+          '<div class="reg-head">' +
+            '<div><strong style="font-size:16px;color:var(--navy-900);">' + esc(r.studentName) + '</strong> <span class="pill" style="margin-right:6px;">' + esc(r.status || 'جديد') + '</span><div style="font-size:12.5px;color:var(--ink-2);">ولي الأمر: ' + esc(r.guardianName) + ' • ' + esc(r.date) + '</div></div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              (waNum ? '<a class="btn btn-wa" href="https://wa.me/' + waNum + '?text=' + waText + '" target="_blank" rel="noopener">مراسلة واتساب</a>' : '') +
+              (r.phone ? '<a class="btn btn-outline" href="tel:' + esc(r.phone) + '">اتصال</a>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="reg-meta">' +
+            '<div><small>المرحلة والصف</small><strong>' + esc(r.stage) + ' – ' + esc(r.grade) + '</strong></div>' +
+            '<div><small>الفوج المفضّل</small><strong>' + esc(r.shift) + '</strong></div>' +
+            '<div><small>رقم التواصل</small><strong dir="ltr" style="display:block;text-align:right;">' + esc(r.phone) + '</strong></div>' +
+            (r.residenceAddress ? '<div style="grid-column:span 2;"><small>عنوان السكن المكتوب</small><strong>' + esc(r.residenceAddress) + '</strong></div>' : '') +
+            (r.residenceMapUrl ? '<div><small>موقع السكن على الخريطة</small><a href="' + esc(r.residenceMapUrl) + '" target="_blank" rel="noopener" style="color:var(--turq-700);font-weight:700;">فتح موقع السكن في خرائط جوجل ↗</a></div>' : '') +
+            (r.notes ? '<div style="grid-column:1/-1;"><small>ملاحظات</small><span>' + esc(r.notes) + '</span></div>' : '') +
+          '</div>' +
+          '<div class="reg-actions">' +
+            '<div style="display:flex;align-items:center;gap:8px;"><label style="font-size:12.5px;">حالة الطلب:</label><select style="width:auto;padding:6px 10px;" onchange="changeRegStatus(' + r.rowNumber + ', this.value)">' + statusSel + '</select></div>' +
+            '<button class="btn btn-danger" type="button" style="padding:7px 12px;font-size:12.5px;" onclick="deleteReg(' + r.rowNumber + ')">حذف الطلب</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    async function changeRegStatus(rowNumber, status) {
+      showToast('جاري تحديث حالة الطلب...');
+      try {
+        const out = await apiPost({ action: 'updateRegistrationStatus', password: adminPassword, rowNumber: rowNumber, status: status });
+        if (!out || !out.ok) throw new Error((out && out.error) || 'فشل التحديث');
+        registrations = out.registrations || [];
+        document.getElementById('regNewCount').textContent = registrations.filter(function(r) { return !r.status || r.status === 'جديد'; }).length;
+        renderRegistrations();
+        showToast('تم تحديث حالة الطلب');
+      } catch (e) { showToast('خطأ: ' + e.message); }
+    }
+
+    async function deleteReg(rowNumber) {
+      if (!confirm('هل أنت متأكد من حذف طلب التسجيل نهائياً؟')) return;
+      try {
+        const out = await apiPost({ action: 'updateRegistrationStatus', password: adminPassword, rowNumber: rowNumber, deleteRow: true });
+        if (!out || !out.ok) throw new Error((out && out.error) || 'فشل الحذف');
+        registrations = out.registrations || [];
+        document.getElementById('regNewCount').textContent = registrations.filter(function(r) { return !r.status || r.status === 'جديد'; }).length;
+        renderRegistrations();
+        showToast('تم حذف الطلب');
+      } catch (e) { showToast('خطأ: ' + e.message); }
+    }
+
+    /* حفظ ونشر جميع التعديلات */
     async function saveAllChanges() {
       const btn = document.getElementById('saveAllBtn');
       const st = document.getElementById('saveStatus');
-      ['orgName', 'orgNameEn', 'address', 'workDays', 'whatsappDisplay', 'phone', 'shamCashCode', 'announcement', 'logoUrl'].forEach(function(k) {
+
+      ['orgName', 'orgNameEn', 'address', 'mapsUrl', 'workDays', 'whatsappDisplay', 'phone', 'shamCashCode', 'announcement', 'logoUrl'].forEach(function(k) {
         state.settings[k] = document.getElementById('s_' + k).value.trim();
       });
+      state.settings.logoUrl = normImg(state.settings.logoUrl);
+
+      state.theme = {
+        primary: document.getElementById('t_primary').value.trim() || DEFAULT_THEME.primary,
+        accent: document.getElementById('t_accent').value.trim() || DEFAULT_THEME.accent,
+        accentLight: document.getElementById('t_accentLight').value.trim() || DEFAULT_THEME.accentLight,
+        pageBg: document.getElementById('t_pageBg').value.trim() || DEFAULT_THEME.pageBg,
+        surfaceBg: document.getElementById('t_surfaceBg').value.trim() || DEFAULT_THEME.surfaceBg,
+        inkColor: document.getElementById('t_inkColor').value.trim() || DEFAULT_THEME.inkColor,
+        fontFamily: document.getElementById('t_fontFamily').value,
+        fontSize: parseInt(document.getElementById('t_fontSize').value, 10) || 16,
+        cfSpeed: parseInt(document.getElementById('t_cfSpeed').value, 10)
+      };
+
       state.hero = {
         kicker: document.getElementById('h_kicker').value.trim(),
         title: document.getElementById('h_title').value.trim(),
         lead: document.getElementById('h_lead').value.trim(),
-        rotatingWords: document.getElementById('h_words').value.split('\n').map(function(x) { return x.trim(); }).filter(Boolean)
+        rotatingWords: document.getElementById('h_words').value.split('\n').map(function(x) { return x.trim(); }).filter(Boolean),
+        stats: [1, 2, 3].map(function(i) {
+          return { v: document.getElementById('st' + i + '_v').value.trim(), l: document.getElementById('st' + i + '_l').value.trim() };
+        })
       };
+
+      state.marquee = document.getElementById('m_items').value.split('\n').map(function(x) { return x.trim(); }).filter(Boolean);
+      Object.keys(FALLBACK.sections).forEach(function(k) {
+        const el = document.getElementById('sec_' + k);
+        if (el) state.sections[k] = el.value.trim();
+      });
+
+      // توحيد روابط الصور قبل الحفظ
+      state.slides = state.slides.map(function(x) { return { url: normImg(x.url), caption: x.caption }; });
+      state.gallery = state.gallery.map(function(x) { return { title: x.title, tag: x.tag, url: normImg(x.url) }; });
+      ['features', 'teachers', 'honors'].forEach(function(cat) {
+        state.coverflow[cat] = (state.coverflow[cat] || []).map(function(x) {
+          return Object.assign({}, x, { photo: normImg(x.photo) });
+        });
+      });
 
       btn.disabled = true; btn.textContent = 'جاري الحفظ والنشر...';
       try {
@@ -723,15 +988,21 @@
           settings: state.settings,
           grades: state.grades,
           siteContent: {
+            theme: state.theme,
             hero: state.hero,
+            sections: state.sections,
+            marquee: state.marquee,
+            pillars: state.pillars,
+            testimonials: state.testimonials,
             slides: state.slides,
             gallery: state.gallery,
             coverflow: state.coverflow
           }
         });
         if (!out || !out.ok) throw new Error((out && out.error) || 'فشل الحفظ');
-        st.textContent = 'تم الحفظ والنشر بنجاح! تحدّث الموقع وجدول البيانات فوراً.';
-        showToast('تم حفظ جميع التعديلات وتفاصيل الصفوف');
+        document.getElementById('saveBar').classList.remove('dirty');
+        st.textContent = 'تم الحفظ والنشر بنجاح! جميع التعديلات والصور ظاهرة الآن في الموقع.';
+        showToast('تم حفظ ونشر جميع التعديلات بنجاح');
       } catch (e) {
         st.textContent = 'حدث خطأ أثناء الحفظ: ' + e.message;
         showToast('فشل الحفظ: ' + e.message);
@@ -747,6 +1018,7 @@
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('adminApp').classList.add('active');
         await loadAdminData();
+        loadRegistrations();
       }
     });
   </script>
