@@ -6,6 +6,26 @@
   <title>مؤسسة مرمرة التعليمية | MARMARA EDUCATIONAL INSTITUTION</title>
   <meta name="description" content="مؤسسة مرمرة التعليمية في مارع – مقابل حديقة الخطيب. تعليم نظامي من الروضة حتى البكالوريا، دورات تقوية للشهادتين، وتعليم اللغات.">
   <meta name="theme-color" content="#0A192F">
+  <link rel="canonical" href="https://aboadym1-stack.github.io/marmara/">
+  <script type="application/ld+json" id="seoSchema">
+  {
+    "@context": "https://schema.org",
+    "@type": "School",
+    "name": "مؤسسة مرمرة التعليمية",
+    "alternateName": "MARMARA EDUCATIONAL INSTITUTION",
+    "url": "https://aboadym1-stack.github.io/marmara/",
+    "logo": "https://lh3.googleusercontent.com/d/1bSQKfhnsDLInrU6ypa7MiO8bpayx0z24=w1000",
+    "telephone": "0980298183",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "مقابل حديقة الخطيب",
+      "addressLocality": "مارع",
+      "addressRegion": "حلب",
+      "addressCountry": "SY"
+    },
+    "openingHours": "Sa-Th 07:30-18:00"
+  }
+  </script>
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="مؤسسة مرمرة التعليمية">
@@ -672,6 +692,73 @@
     .modal-dialog h3 { font-size: 16px; color: var(--navy-900); margin-bottom: 14px; }
     .modal-dialog img { max-height: 72vh; width: auto; max-width: 100%; margin: 0 auto 16px; border-radius: 10px; object-fit: contain; }
 
+    /* إخفاء النص السفلي في بطاقات 3D عند تفعيل عرض الملصق الصافي */
+    .cf-card.clean-poster .cf-overlay,
+    .cf-card.clean-poster .cf-badge { display: none; }
+    .cf-card.clean-poster .cf-top-bar { justify-content: flex-end; }
+
+    /* قسم الأسئلة الشائعة (FAQ) */
+    .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .faq-item { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius-md); overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .faq-item.open { border-color: var(--turq-500); box-shadow: var(--shadow-sm); }
+    .faq-q { width: 100%; background: transparent; border: none; padding: 17px 20px; font-family: inherit; font-size: 15px; font-weight: 700; color: var(--navy-900); text-align: right; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .faq-icon { width: 26px; height: 26px; border-radius: 50%; background: var(--turq-50); color: var(--turq-700); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex-shrink: 0; transition: transform 0.25s var(--ease), background 0.2s ease; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--turq-600); color: #FFFFFF; }
+    .faq-a { display: none; padding: 0 20px 18px; font-size: 14.5px; color: var(--ink-2); line-height: 1.8; border-top: 1px solid var(--surface); padding-top: 12px; white-space: pre-line; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* بوابة التقويم المدرسي والجداول الرسمية */
+    .hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; align-items: start; }
+    .hub-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); }
+    .hub-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .hub-card-head h3 { font-size: 18px; font-weight: 700; color: var(--navy-900); }
+    .cal-list, .res-list { display: flex; flex-direction: column; gap: 12px; }
+    .cal-row { display: flex; align-items: flex-start; gap: 14px; padding: 13px 15px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border); }
+    .cal-date-box { min-width: 96px; padding: 6px 10px; border-radius: 9px; background: var(--navy-900); color: #5EEAD4; text-align: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+    .cal-info { flex: 1; min-width: 0; }
+    .cal-info strong { display: block; font-size: 14.5px; color: var(--navy-900); margin-bottom: 2px; }
+    .cal-info p { font-size: 13px; color: var(--ink-2); }
+    .cal-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-bottom: 4px; background: var(--turq-50); color: var(--turq-700); border: 1px solid var(--turq-100); }
+    .cal-tag.exam { background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
+    .cal-tag.holiday { background: #FEF2F2; color: #991B1B; border-color: #FECACA; }
+    .res-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border); text-decoration: none; color: inherit; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .res-item:hover { border-color: var(--turq-500); transform: translateY(-1px); }
+    .res-item strong { display: block; font-size: 14.5px; color: var(--navy-900); }
+    .res-item small { display: block; font-size: 12.5px; color: var(--ink-3); }
+    .res-badge { font-size: 12px; font-weight: 700; color: var(--turq-700); background: var(--turq-50); border: 1px solid var(--turq-100); padding: 5px 12px; border-radius: 8px; flex-shrink: 0; }
+
+    /* شريط الانضمام للكادر (التوظيف) */
+    .careers-band { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 48px 0; }
+    .careers-box { background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%); border: 1.5px solid rgba(20, 184, 166, 0.35); border-radius: var(--radius-lg); padding: 30px 32px; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap; box-shadow: var(--shadow-md); }
+    .careers-box h3 { font-size: 21px; font-weight: 700; margin-bottom: 5px; }
+    .careers-box p { font-size: 14.5px; color: #CBD5E1; max-width: 640px; }
+
+    /* شارة الرقم المرجعي وحماية Honeypot */
+    .hp-field { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+    .ref-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #FFFFFF; border: 1.5px solid var(--turq-500); border-radius: 10px; padding: 10px 14px; margin: 10px 0 12px; }
+    .ref-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; font-weight: 700; color: var(--navy-900); direction: ltr; letter-spacing: 0.6px; }
+    .form-result.error { background-color: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+
+    /* ترقية نافذة معاينة الصور (Lightbox مع أسهم التنقل) */
+    .modal-dialog { position: relative; max-width: 780px; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .modal-header h3 { margin: 0; font-size: 16px; color: var(--navy-900); text-align: right; }
+    .modal-counter { font-size: 12.5px; font-weight: 700; color: var(--turq-700); background: var(--turq-50); border: 1px solid var(--turq-100); padding: 3px 10px; border-radius: 999px; direction: ltr; }
+    .modal-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 220px; }
+    .modal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--border-2); background: rgba(255, 255, 255, 0.94); color: var(--navy-900); font-size: 20px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); z-index: 5; transition: all 0.2s ease; }
+    .modal-nav:hover { background: var(--turq-600); border-color: var(--turq-600); color: #FFFFFF; }
+    .modal-nav.prev { right: 8px; }
+    .modal-nav.next { left: 8px; }
+    .modal-nav.hidden { display: none; }
+
+    /* نافذة التوظيف */
+    .job-modal-dialog { max-width: 580px; text-align: right; max-height: 90vh; overflow-y: auto; }
+    .job-modal-dialog .form-grid { margin-top: 12px; }
+
+    @media (max-width: 900px) {
+      .faq-list, .hub-grid { grid-template-columns: 1fr; }
+    }
+
     .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background-color: var(--navy-900); color: #FFFFFF; padding: 11px 22px; border-radius: 8px; font-size: 13.5px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 120; white-space: nowrap; box-shadow: var(--shadow-lg); }
     @media (min-width: 861px) { .toast { bottom: 24px; } }
     .toast.show { opacity: 1; }
@@ -738,12 +825,13 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#showcase-3d">01. التميّز والكادر</a></li>
-        <li><a href="#academics">02. الدليل</a></li>
-        <li><a href="#gallery">03. المعرض</a></li>
-        <li><a href="#admissions">04. التسجيل</a></li>
-        <li><a href="#payment">05. شام كاش</a></li>
-        <li><a href="#campus">06. التواصل</a></li>
+        <li data-vis="showcase3d"><a href="#showcase-3d">01. التميّز والكادر</a></li>
+        <li data-vis="academics"><a href="#academics">02. الدليل</a></li>
+        <li data-vis="gallery"><a href="#gallery">03. المعرض</a></li>
+        <li data-vis="faq"><a href="#faq">الأسئلة</a></li>
+        <li data-vis="admissions"><a href="#admissions">04. التسجيل</a></li>
+        <li data-vis="payment"><a href="#payment">05. شام كاش</a></li>
+        <li data-vis="campus"><a href="#campus">06. التواصل</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -756,13 +844,16 @@
 
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="قائمة الجوال">
       <ul>
-        <li><a href="#showcase-3d" onclick="closeMobileMenu()">01. المميزات والكادر والأوائل</a></li>
-        <li><a href="#academics" onclick="closeMobileMenu()">02. الدليل الأكاديمي والصفوف</a></li>
-        <li><a href="#gallery" onclick="closeMobileMenu()">03. معرض حياة المدرسة</a></li>
-        <li><a href="#pillars" onclick="closeMobileMenu()">هوية ومعايير المؤسسة</a></li>
-        <li><a href="#admissions" onclick="closeMobileMenu()">04. القبول والتسجيل المبدئي</a></li>
-        <li><a href="#payment" onclick="closeMobileMenu()">05. الدفع الإلكتروني (شام كاش)</a></li>
-        <li><a href="#campus" onclick="closeMobileMenu()">06. الموقع والتواصل</a></li>
+        <li data-vis="showcase3d"><a href="#showcase-3d" onclick="closeMobileMenu()">01. المميزات والكادر والأوائل</a></li>
+        <li data-vis="academics"><a href="#academics" onclick="closeMobileMenu()">02. الدليل الأكاديمي والصفوف</a></li>
+        <li data-vis="gallery"><a href="#gallery" onclick="closeMobileMenu()">03. معرض حياة المدرسة</a></li>
+        <li data-vis="pillars"><a href="#pillars" onclick="closeMobileMenu()">هوية ومعايير المؤسسة</a></li>
+        <li data-vis="faq"><a href="#faq" onclick="closeMobileMenu()">الأسئلة الشائعة</a></li>
+        <li data-vis="calendarHub"><a href="#calendar-resources" onclick="closeMobileMenu()">التقويم المدرسي والجداول</a></li>
+        <li data-vis="admissions"><a href="#admissions" onclick="closeMobileMenu()">04. القبول والتسجيل المبدئي</a></li>
+        <li data-vis="payment"><a href="#payment" onclick="closeMobileMenu()">05. الدفع الإلكتروني (شام كاش)</a></li>
+        <li data-vis="careers"><a href="#careers" onclick="closeMobileMenu()">انضم لكادرنا التعليمي</a></li>
+        <li data-vis="campus"><a href="#campus" onclick="closeMobileMenu()">06. الموقع والتواصل</a></li>
       </ul>
       <a class="btn btn-navy" href="#admissions" onclick="closeMobileMenu()" style="width:100%;">تقديم طلب تسجيل</a>
     </nav>
@@ -833,7 +924,7 @@
   </div>
 
   <main>
-    <section class="section showcase-3d-section" id="showcase-3d">
+    <section class="section showcase-3d-section" id="showcase-3d" data-vis="showcase3d">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-num"><span>01</span> <em style="font-style:normal;" id="sec3dTag">المميزات والكادر والأوائل</em></div>
@@ -856,7 +947,7 @@
       </div>
     </section>
 
-    <section class="section" id="academics">
+    <section class="section" id="academics" data-vis="academics">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-num"><span>02</span> <em style="font-style:normal;" id="sec01Tag">الدليل الأكاديمي الشامل</em></div>
@@ -874,7 +965,7 @@
       </div>
     </section>
 
-    <section class="section section-surface" id="gallery">
+    <section class="section section-surface" id="gallery" data-vis="gallery">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-num"><span>03</span> <em style="font-style:normal;" id="sec02Tag">البيئة التعليمية</em></div>
@@ -885,7 +976,7 @@
       </div>
     </section>
 
-    <section class="section section-navy" id="pillars">
+    <section class="section section-navy" id="pillars" data-vis="pillars">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-num"><span>هويتنا</span> <em style="font-style:normal;" id="sec03Tag">الهوية التربوية</em></div>
@@ -896,7 +987,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="testimonials" data-vis="testimonials">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-num"><span>ثقة الأهالي</span> <em style="font-style:normal;" id="secTestTag">انطباعات أولياء الأمور</em></div>
@@ -906,7 +997,44 @@
       </div>
     </section>
 
-    <section class="section section-surface" id="process">
+    <section class="section section-surface" id="faq" data-vis="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-num"><span>الأسئلة الشائعة</span> <em style="font-style:normal;" id="secFaqTag">إجابات سريعة لأولياء الأمور</em></div>
+          <h2 id="secFaqTitle">أكثر الاستفسارات تكراراً حول التسجيل والدوام</h2>
+          <p id="secFaqDesc">معلومات واضحة حول المواصلات، الحسومات، الأقساط، والكثافة الصفية لتسهيل قراركم.</p>
+        </div>
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="calendar-resources" data-vis="calendarHub">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-num"><span>البوابة اليومية</span> <em style="font-style:normal;" id="secCalTag">التقويم المدرسي والجداول الرسمية</em></div>
+          <h2 id="secCalTitle">مواعيد العام الدراسي والموارد المعتمدة</h2>
+          <p id="secCalDesc">تابع أهم التواريخ الدراسية ومواعيد المذاكرات والامتحانات والملفات الرسمية للمؤسسة.</p>
+        </div>
+        <div class="hub-grid reveal">
+          <div class="hub-card" id="calendarCardBox" data-vis="calendar">
+            <div class="hub-card-head">
+              <h3>📅 التقويم المدرسي السنوي</h3>
+              <span class="location-badge">مُحدّث</span>
+            </div>
+            <div class="cal-list" id="calendarList"></div>
+          </div>
+          <div class="hub-card" id="resourcesCardBox" data-vis="resources">
+            <div class="hub-card-head">
+              <h3>📂 الجداول والإعلانات والموارد</h3>
+              <span class="location-badge">روابط مباشرة</span>
+            </div>
+            <div class="res-list" id="resourcesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="process" data-vis="admissions">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-num"><span>منهجية القبول</span> <em style="font-style:normal;" id="secProcTag">من الاستفسار إلى القيد</em></div>
@@ -916,7 +1044,7 @@
       </div>
     </section>
 
-    <section class="section" id="admissions">
+    <section class="section" id="admissions" data-vis="admissions">
       <div class="container admissions-grid">
         <div class="reveal">
           <div class="section-num"><span>04</span> <em style="font-style:normal;" id="sec04Tag">القبول وشؤون الطلاب</em></div>
@@ -938,6 +1066,8 @@
               <div class="field"><label for="gradeSelect">الصف / الفئة</label><select id="gradeSelect" required></select></div>
               <div class="field"><label for="shiftSelect">الفوج المفضّل</label><select id="shiftSelect"><option value="فوج صباحي">فوج صباحي</option><option value="فوج مسائي">فوج مسائي</option><option value="حسب التوفر">حسب التوفر</option></select></div>
               <div class="field"><label for="phoneInput">رقم الهاتف / واتساب</label><input type="tel" id="phoneInput" required placeholder="09xxxxxxxx" dir="ltr"></div>
+              <div class="field full"><label for="transportSelect">هل يحتاج الطالب إلى مواصلات مدرسية؟</label><select id="transportSelect"><option value="لا يحتاج لمواصلات">لا يحتاج لمواصلات مدرسية</option><option value="نعم – يحتاج لمواصلات مدرسية">نعم – يحتاج لمواصلات مدرسية</option><option value="استفسار عن التغطية والتكلفة">أرغب بالاستفسار عن تغطية المواصلات وتكلفتها</option></select></div>
+              <input type="text" id="hpWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
               <!-- قسم موقع السكن الاختياري -->
               <div class="field full">
@@ -988,7 +1118,7 @@
       </div>
     </section>
 
-    <section class="section section-surface" id="payment">
+    <section class="section section-surface" id="payment" data-vis="payment">
       <div class="container">
         <div class="finance-card reveal">
           <div class="finance-copy">
@@ -1004,7 +1134,20 @@
       </div>
     </section>
 
-    <section class="section" id="campus">
+    <section class="careers-band" id="careers" data-vis="careers">
+      <div class="container">
+        <div class="careers-box reveal">
+          <div>
+            <div class="section-num" style="color:#5EEAD4;margin-bottom:6px;"><span style="background:rgba(20,184,166,0.22);">انضم لكادرنا</span> فرص التوظيف والتدريس</div>
+            <h3 id="secCareersTitle">هل أنت معلم أو مختص تربوي متميز؟</h3>
+            <p id="secCareersDesc">ترحب مؤسسة مرمرة التعليمية بالكفاءات التدريسية في جميع الاختصاصات للانضمام إلى أسرتها التربوية.</p>
+          </div>
+          <button class="btn btn-turq" type="button" onclick="openJobModal()" style="padding:13px 26px;font-size:15px;">تقديم طلب انضمام للكادر</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="campus" data-vis="campus">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-num"><span>06</span> <em style="font-style:normal;" id="sec06Tag">المقر والتواصل الرسمي</em></div>
@@ -1044,7 +1187,43 @@
     <a href="#home">الرئيسية</a><a href="#academics">الصفوف</a><button type="button" onclick="shareSite()">مشاركة</button><a class="wa-dock" id="dockWaLink" href="https://wa.me/905526999650" target="_blank" rel="noopener">واتساب</a><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">الأعلى</button>
   </nav>
 
-  <div class="modal" id="previewModal" onclick="closeModal()"><div class="modal-dialog" onclick="event.stopPropagation()"><h3 id="modalTitle">معاينة</h3><img id="modalImg" referrerpolicy="no-referrer" alt="معاينة"><button class="btn btn-navy" type="button" onclick="closeModal()" style="width:100%;">إغلاق</button></div></div>
+  <div class="modal" id="previewModal" onclick="closeModal()">
+    <div class="modal-dialog" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modalTitle">معاينة</h3>
+        <span class="modal-counter" id="modalCounter" style="display:none;"></span>
+      </div>
+      <div class="modal-stage" id="modalStage">
+        <button class="modal-nav prev hidden" id="modalPrevBtn" type="button" aria-label="السابق" onclick="stepPreview(-1)">‹</button>
+        <img id="modalImg" referrerpolicy="no-referrer" alt="معاينة">
+        <button class="modal-nav next hidden" id="modalNextBtn" type="button" aria-label="التالي" onclick="stepPreview(1)">›</button>
+      </div>
+      <button class="btn btn-navy" type="button" onclick="closeModal()" style="width:100%;">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="modal" id="jobModal" onclick="closeJobModal()">
+    <div class="modal-dialog job-modal-dialog" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>تقديم طلب انضمام للكادر التعليمي</h3>
+        <button class="btn btn-outline-navy" type="button" onclick="closeJobModal()" style="padding:5px 12px;font-size:12.5px;">إغلاق</button>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-2);">تُرسل بياناتك مباشرة إلى إدارة المؤسسة وتُحفظ بسرية تامة في سجل التوظيف.</p>
+      <form id="jobForm" onsubmit="handleJobApplication(event)">
+        <div class="form-grid">
+          <div class="field"><label for="jobName">الاسم الثلاثي</label><input type="text" id="jobName" required placeholder="الاسم الكامل"></div>
+          <div class="field"><label for="jobSpecialty">التخصص / المادة</label><input type="text" id="jobSpecialty" required placeholder="مثال: رياضيات، فيزياء، معلم صف..."></div>
+          <div class="field"><label for="jobDegree">الشهادة الجامعية / المؤهل</label><input type="text" id="jobDegree" required placeholder="مثال: إجازة في الرياضيات"></div>
+          <div class="field"><label for="jobExp">سنوات الخبرة</label><input type="text" id="jobExp" placeholder="مثال: 5 سنوات"></div>
+          <div class="field full"><label for="jobPhone">رقم الهاتف / واتساب</label><input type="tel" id="jobPhone" required placeholder="09xxxxxxxx" dir="ltr"></div>
+          <div class="field full"><label for="jobNotes">ملاحظات إضافية أو رابط السيرة الذاتية (اختياري)</label><textarea id="jobNotes" rows="2" placeholder="المراحل التي تفضل تدريسها، أوقات التفرغ، أو رابط CV..."></textarea></div>
+          <input type="text" id="jobHpWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="field full"><button class="btn btn-turq" id="jobSubmitBtn" type="submit" style="width:100%;padding:12px;">إرسال طلب التوظيف</button></div>
+        </div>
+      </form>
+      <div class="form-result" id="jobResult"></div>
+    </div>
+  </div>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1082,11 +1261,16 @@
         btnPrimary: 'استعراض تفاصيل الصفوف',
         btnSecondary: 'حجز مقعد للعام الجديد'
       },
+      visibility: {
+        showcase3d: true, academics: true, gallery: true, pillars: true,
+        testimonials: true, faq: true, calendar: true, resources: true,
+        admissions: true, careers: true, payment: true, campus: true
+      },
       stats: [
-        { count: 4, label: 'مراحل تعليمية متكاملة' },
-        { count: 15, label: 'صفاً وفئة دراسية منظّمة' },
-        { count: 2, label: 'فوج صباحي ومسائي' },
-        { count: 3, label: 'برامج تقوية ولغات' }
+        { count: '97.5%', label: 'أعلى معدل في الشهادة الثانوية' },
+        { count: '15+', label: 'قبولاً في الكليات الطبية' },
+        { count: '4', label: 'مراحل تعليمية من الروضة للبكالوريا' },
+        { count: '2', label: 'فوجان صباحي ومسائي منظّمان' }
       ],
       marquee: [
         'رياض الأطفال (3 فئات)', 'المرحلة الابتدائية (1 – 6)', 'المرحلة الإعدادية (7 – 9)',
@@ -1102,7 +1286,10 @@
         ctaTitle: 'جاهز لحجز مقعد دراسي للعام 2026 – 2027م؟', ctaDesc: 'تواصل مباشرة مع إدارة مؤسسة مرمرة التعليمية أو ابدأ التسجيل المبدئي الآن.',
         sec04Tag: 'القبول وشؤون الطلاب', sec04Title: 'تقديم طلب تسجيل مبدئي', sec04Desc: 'تُحفظ طلبات التسجيل مباشرة في سجل الإدارة المعتمد، وسيتواصل معكم قسم شؤون الطلاب لتحديد موعد تثبيت القيد واستلام الوثائق.',
         sec05Tag: 'الخدمات المالية المعتمدة',
-        sec06Tag: 'المقر والتواصل الرسمي', sec06Title: 'زيارتنا في مقر المؤسسة أو التواصل المباشر'
+        sec06Tag: 'المقر والتواصل الرسمي', sec06Title: 'زيارتنا في مقر المؤسسة أو التواصل المباشر',
+        secFaqTag: 'إجابات سريعة لأولياء الأمور', secFaqTitle: 'أكثر الاستفسارات تكراراً حول التسجيل والدوام', secFaqDesc: 'معلومات واضحة حول المواصلات، الحسومات، الأقساط، والكثافة الصفية لتسهيل قراركم.',
+        secCalTag: 'التقويم المدرسي والجداول الرسمية', secCalTitle: 'مواعيد العام الدراسي والموارد المعتمدة', secCalDesc: 'تابع أهم التواريخ الدراسية ومواعيد المذاكرات والامتحانات والملفات الرسمية للمؤسسة.',
+        secCareersTitle: 'هل أنت معلم أو مختص تربوي متميز؟', secCareersDesc: 'ترحب مؤسسة مرمرة التعليمية بالكفاءات التدريسية في جميع الاختصاصات للانضمام إلى أسرتها التربوية.'
       },
       pillars: [
         { num: '01 / المنهج والتأسيس', title: 'تدرّج أكاديمي مترابط', desc: 'مسار متكامل يبدأ بتأسيس الطفل تربوياً في فئات الروضة الثلاث، ويبني مهاراته العلمية حتى اجتياز الشهادتين الإعدادية والثانوية بتفوق.', tags: ['الروضة', 'الابتدائية', 'الإعدادية', 'الثانوية'] },
@@ -1119,6 +1306,24 @@
         { text: '«وضوح المواليد والأقساط وتقسيم الأفواج الصباحي والمسائي وفّر علينا أسئلة كثيرة قبل التوجه للمدرسة.»', initials: 'و.أ', author: 'ولي أمر طالب', role: 'المرحلة الابتدائية' },
         { text: '«متابعة دورات التقوية والنماذج الامتحانية للشهادتين ساعدت الطالب على تنظيم وقته ومراجعة نقاط الضعف.»', initials: 'أ.م', author: 'أسرة طالب شهادة', role: 'التاسع والبكالوريا' },
         { text: '«إمكانية نسخ رمز شام كاش أو إرسال الإيصال مباشرة عبر واتساب جعلت إجراءات الدفع أسرع وأوضح.»', initials: 'م.ح', author: 'ولي أمر', role: 'فئات الروضة' }
+      ],
+      faq: [
+        { q: 'هل تتوفر خدمة المواصلات المدرسية للطلاب؟', a: 'نعم، تتوفر خطوط نقل منظّمة تغطي أحياء مدينة مارع والمناطق القريبة، ويمكنك تحديد موقع سكن الطالب اختيارياً عند التسجيل لتأكيد التغطية والتكلفة.' },
+        { q: 'هل يوجد حسومات للأخوة أو للطلاب المتفوقين؟', a: 'نعم، تعتمد إدارة المؤسسة حسومات خاصة للأخوة المسجّلين معاً، إضافة إلى منح وحسومات تشجيعية لأوائل الشهادتين الإعدادية والثانوية.' },
+        { q: 'ما هي آلية تسديد الأقساط الدراسية؟', a: 'يمكن تسديد الأقساط نقداً في الإدارة أو عبر التحويل الإلكتروني المباشر على حساب شام كاش الرسمي، على دفعات ميسّرة تُحدَّد عند تثبيت القيد.' },
+        { q: 'ما الفرق بين الفوج الصباحي والفوج المسائي؟', a: 'كلا الفوجين يتبعان نفس المنهاج والكادر التدريسي المنضبط؛ ويتيح تعدد الأفواج للأسر اختيار التوقيت الأنسب لظروفهم مع الحفاظ على كثافة صفية مريحة.' },
+        { q: 'ما هي الأوراق الأساسية المطلوبة لتثبيت القيد؟', a: 'صورة عن دفتر العائلة (صفحة الطالب)، صور شخصية حديثة، والجلاء الدراسي للعام السابق للمنقولين، وتُستكمل عند مراجعة الإدارة.' },
+        { q: 'كيف تتم متابعة مستوى الطالب خلال العام الدراسي؟', a: 'تُجرى مذاكرات دورية وسبر وزاري مستمر لصفوف الشهادتين، مع تواصل مباشر مع أولياء الأمور عبر واتساب وتقارير تقييم منتظمة.' }
+      ],
+      calendar: [
+        { date: 'مفتوح الآن', category: 'تسجيل', title: 'استقبال طلبات التسجيل للعام الدراسي 2026 – 2027م', desc: 'لجميع المراحل من الروضة حتى البكالوريا ودورات التقوية واللغات.' },
+        { date: 'بداية العام', category: 'دوام', title: 'توزيع الشُعب واستلام الجداول الدراسية', desc: 'تثبيت القيد وتحديد الفوج الصباحي أو المسائي والكتب المقررة.' },
+        { date: 'دوري شهري', category: 'امتحانات', title: 'مذاكرات وسبر وزاري تجريبي للشهادتين', desc: 'اختبارات قياس مستوى لطلاب التاسع والبكالوريا ومعالجة نقاط الضعف.' }
+      ],
+      resources: [
+        { title: 'دليل المواليد وشروط القبول 2026 – 2027م', tag: 'تعليمات رسمية', url: '#academics' },
+        { title: 'طلب تسجيل طالب جديد إلكترونياً', tag: 'خدمة إلكترونية', url: '#admissions' },
+        { title: 'بيانات التحويل المالي عبر شام كاش', tag: 'الشؤون المالية', url: '#payment' }
       ],
       payment: {
         title: 'تسديد الأقساط عبر شام كاش',
@@ -1146,6 +1351,7 @@
       coverflow: {
         intervalSec: 2.2,
         tabNames: { features: 'مميزات المؤسسة', teachers: 'الكادر التعليمي', honors: 'الأوائل والتفوق' },
+        hideOverlay: { features: false, teachers: true, honors: true },
         features: [
           { badge: '01 • نظام الدوام', title: 'فوجان صباحي ومسائي', desc: 'تنظيم دقيق للشُعب الدراسية لتناسب ظروف الأسر.', foot: 'السبت – الخميس', photo: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=75' },
           { badge: '02 • الشهادات', title: 'تقوية التاسع والبكالوريا', desc: 'متابعة مكثفة، سبر دوري، ونماذج تدريبية.', foot: 'برامج مساندة', photo: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=75' },
@@ -1195,7 +1401,8 @@
       ]
     };
 
-    const CACHE_KEY = 'marmara_live_cms_v3';
+    const CACHE_KEY = 'marmara_live_cms_v4';
+    let lastUpdatedAt = '', modalList = [], modalIdx = 0, modalTouchX = 0;
     let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
     let content = JSON.parse(JSON.stringify(DEFAULT_CONTENT));
     let activeStage = '', activeGradeId = '', isLiveSynced = false;
@@ -1376,12 +1583,16 @@
       document.getElementById('footerDesc').textContent = ft.desc;
       if (ft.copy) document.getElementById('footerCopy').textContent = ft.copy;
 
-      // Media sections
+      // Media & interactive sections
       initSlideshow();
       renderCoverflowTabs();
       renderCoverflow();
       startCoverflowAutoPlay();
       renderGallery();
+      renderFaq();
+      renderCalendarAndResources();
+      applyVisibility();
+      updateSeoSchema();
     }
 
     function initRotatingWords(words) {
@@ -1572,7 +1783,8 @@
       const dots = document.getElementById('coverflowDots');
       if (!track || !dots) return;
 
-      const sig = cfMode + '|' + JSON.stringify(realList);
+      const hideFlag = Boolean(content.coverflow && content.coverflow.hideOverlay && content.coverflow.hideOverlay[cfMode]);
+      const sig = cfMode + '|' + hideFlag + '|' + JSON.stringify(realList);
       if (sig === cfLastRenderSig && cfRingCards.length) {
         applyCoverflowTransforms();
         return;
@@ -1606,10 +1818,11 @@
           : '<div class="cf-fallback-glyph">' + esc(fallbackChar) + '</div>';
 
         const zoomBtnHtml = hasImg
-          ? '<button class="cf-zoom-btn" type="button" aria-label="تكبير الصورة" title="تكبير الصورة" onclick="event.stopPropagation();openPreview(\'' + esc(item.title) + '\',\'' + esc(src) + '\',\'' + esc(item.photo) + '\');"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>'
+          ? '<button class="cf-zoom-btn" type="button" aria-label="تكبير الصورة" title="تكبير الصورة" onclick="event.stopPropagation();openCoverflowLightbox(' + entry.realIdx + ');"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>'
           : '';
 
-        return '<article class="cf-card" data-slot="' + slotIdx + '" data-real-idx="' + entry.realIdx + '" data-title="' + esc(item.title) + '" data-src="' + esc(src) + '" data-orig="' + esc(item.photo || '') + '">' +
+        const hideOv = Boolean(content.coverflow && content.coverflow.hideOverlay && content.coverflow.hideOverlay[cfMode]);
+        return '<article class="cf-card' + (hideOv ? ' clean-poster' : '') + '" data-slot="' + slotIdx + '" data-real-idx="' + entry.realIdx + '" data-title="' + esc(item.title) + '" data-src="' + esc(src) + '" data-orig="' + esc(item.photo || '') + '">' +
           '<div class="cf-poster">' +
             posterBody +
             '<div class="cf-dim"></div>' +
@@ -1639,8 +1852,8 @@
           let d = ((slotIdx - cfPos) % total + total) % total;
           if (d > total / 2) d -= total;
           if (Math.abs(d) < 0.35) {
-            const s = card.dataset.src;
-            if (s) openPreview(card.dataset.title || 'معاينة', s, card.dataset.orig || s);
+            const rIdx = parseInt(card.dataset.realIdx || '0', 10);
+            if (card.dataset.src) openCoverflowLightbox(rIdx);
           } else {
             animateCfTo(cfPos + d, 600);
             cfHoldStart = performance.now();
@@ -1771,13 +1984,110 @@
 
     function renderGallery() {
       const list = Array.isArray(content.gallery) && content.gallery.length ? content.gallery : DEFAULT_CONTENT.gallery;
-      document.getElementById('galleryGrid').innerHTML = list.map(function(g) {
+      document.getElementById('galleryGrid').innerHTML = list.map(function(g, idx) {
         const src = normalizeImgUrl(g.url);
-        return '<article class="gallery-card" onclick="openPreview(\'' + esc(g.title) + '\', \'' + esc(src) + '\', \'' + esc(g.url) + '\')">' +
+        return '<article class="gallery-card" onclick="openGalleryLightbox(' + idx + ')">' +
           (src ? '<img src="' + esc(src) + '" data-orig-src="' + esc(g.url) + '" referrerpolicy="no-referrer" alt="' + esc(g.title) + '" loading="lazy" onerror="handleImgError(this)">' : '') +
           '<div class="gallery-cap"><span>' + esc(g.tag) + '</span><strong>' + esc(g.title) + '</strong></div>' +
         '</article>';
       }).join('');
+    }
+
+    function openGalleryLightbox(startIdx) {
+      const list = (Array.isArray(content.gallery) && content.gallery.length ? content.gallery : DEFAULT_CONTENT.gallery)
+        .map(function(g) { return { title: g.title || 'معاينة', src: normalizeImgUrl(g.url), orig: g.url }; });
+      openLightboxList(list, startIdx);
+    }
+
+    function openCoverflowLightbox(realIdx) {
+      const list = getCfList(cfMode)
+        .map(function(item) { return { title: item.title || 'معاينة', src: normalizeImgUrl(item.photo), orig: item.photo }; })
+        .filter(function(x) { return Boolean(x.src); });
+      if (!list.length) return;
+      openLightboxList(list, Math.min(realIdx, list.length - 1));
+    }
+
+    function renderFaq() {
+      const list = Array.isArray(content.faq) && content.faq.length ? content.faq : DEFAULT_CONTENT.faq;
+      const el = document.getElementById('faqList');
+      if (!el) return;
+      el.innerHTML = list.map(function(item, i) {
+        return '<div class="faq-item' + (i === 0 ? ' open' : '') + '">' +
+          '<button class="faq-q" type="button" onclick="this.parentNode.classList.toggle('open')">' +
+            '<span>' + esc(item.q) + '</span>' +
+            '<span class="faq-icon">+</span>' +
+          '</button>' +
+          '<div class="faq-a">' + esc(item.a) + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function renderCalendarAndResources() {
+      const cal = Array.isArray(content.calendar) && content.calendar.length ? content.calendar : DEFAULT_CONTENT.calendar;
+      const calEl = document.getElementById('calendarList');
+      if (calEl) {
+        calEl.innerHTML = cal.map(function(ev) {
+          let cls = 'cal-tag';
+          if ((ev.category || '').indexOf('امتحان') !== -1 || (ev.category || '').indexOf('سبر') !== -1) cls += ' exam';
+          if ((ev.category || '').indexOf('عطلة') !== -1) cls += ' holiday';
+          return '<div class="cal-row">' +
+            '<div class="cal-date-box">' + esc(ev.date || 'قريباً') + '</div>' +
+            '<div class="cal-info">' +
+              (ev.category ? '<span class="' + cls + '">' + esc(ev.category) + '</span>' : '') +
+              '<strong>' + esc(ev.title) + '</strong>' +
+              (ev.desc ? '<p>' + esc(ev.desc) + '</p>' : '') +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      const res = Array.isArray(content.resources) && content.resources.length ? content.resources : DEFAULT_CONTENT.resources;
+      const resEl = document.getElementById('resourcesList');
+      if (resEl) {
+        resEl.innerHTML = res.map(function(r) {
+          const url = String(r.url || '#').trim();
+          const isExternal = /^https?:\/\//i.test(url);
+          return '<a class="res-item" href="' + esc(url) + '"' + (isExternal ? ' target="_blank" rel="noopener"' : '') + '>' +
+            '<div><strong>' + esc(r.title) + '</strong><small>' + esc(r.tag || 'مورد رسمي') + '</small></div>' +
+            '<span class="res-badge">' + (isExternal ? 'فتح ↗' : 'عرض ←') + '</span>' +
+          '</a>';
+        }).join('');
+      }
+    }
+
+    function applyVisibility() {
+      const v = Object.assign({}, DEFAULT_CONTENT.visibility, content.visibility || {});
+      const hubVisible = (v.calendar !== false) || (v.resources !== false);
+      const map = Object.assign({}, v, { calendarHub: hubVisible });
+      document.querySelectorAll('[data-vis]').forEach(function(el) {
+        const key = el.getAttribute('data-vis');
+        const show = map[key] !== false;
+        el.style.display = show ? '' : 'none';
+      });
+    }
+
+    function updateSeoSchema() {
+      const el = document.getElementById('seoSchema');
+      if (!el) return;
+      const s = Object.assign({}, DEFAULT_DATA.settings, appData.settings || {});
+      const schema = {
+        '@context': 'https://schema.org',
+        '@type': 'School',
+        name: s.orgName,
+        alternateName: s.orgNameEn || 'MARMARA EDUCATIONAL INSTITUTION',
+        url: window.location.href.split('#')[0].split('?')[0],
+        logo: normalizeImgUrl(s.logoUrl || DEFAULT_LOGO),
+        telephone: s.phone || '',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: s.address || 'مارع – مقابل حديقة الخطيب',
+          addressLocality: 'مارع',
+          addressRegion: 'حلب',
+          addressCountry: 'SY'
+        },
+        openingHours: 'Sa-Th 07:30-18:00'
+      };
+      el.textContent = JSON.stringify(schema);
     }
 
     function animateCounters() {
@@ -1785,16 +2095,24 @@
       if (!bar) return;
       const run = function() {
         bar.querySelectorAll('[data-count]').forEach(function(el) {
-          const raw = String(el.getAttribute('data-count') || '0');
-          const target = parseInt(raw, 10);
-          if (isNaN(target)) { el.textContent = raw; return; }
-          const suffix = raw.replace(/[0-9]/g, '');
-          let cur = 0; const step = Math.max(1, Math.ceil(target / 18));
+          const raw = String(el.getAttribute('data-count') || '0').trim();
+          const m = raw.match(/^([0-9]+(?:\.[0-9]+)?)(.*)$/);
+          if (!m) { el.textContent = raw; return; }
+          const target = parseFloat(m[1]);
+          const decimals = (m[1].split('.')[1] || '').length;
+          const suffix = m[2] || '';
+          const steps = 18;
+          let frame = 0;
           const timer = setInterval(function() {
-            cur += step;
-            if (cur >= target) { el.textContent = target + suffix; clearInterval(timer); }
-            else { el.textContent = cur + suffix; }
-          }, 45);
+            frame++;
+            const val = target * (frame / steps);
+            if (frame >= steps) {
+              el.textContent = target.toFixed(decimals) + suffix;
+              clearInterval(timer);
+            } else {
+              el.textContent = val.toFixed(decimals) + suffix;
+            }
+          }, 36);
         });
       };
       if ('IntersectionObserver' in window) {
@@ -2018,52 +2336,147 @@
       showToast('تم مسح موقع الخريطة');
     }
 
-    function handleRegistration(e) {
+    function copyTextDirect(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() { showToast(msg || 'تم النسخ'); });
+      }
+    }
+
+    async function handleRegistration(e) {
       e.preventDefault();
       const btn = document.getElementById('submitBtn'), box = document.getElementById('formResult'), waNum = cleanWa(appData.settings.whatsappDisplay);
+      box.classList.remove('show', 'error');
+
+      const phoneVal = document.getElementById('phoneInput').value.trim();
+      const phoneDigits = phoneVal.replace(/[^\d]/g, '');
+      if (phoneDigits.length < 8) {
+        showToast('يرجى إدخال رقم هاتف / واتساب صحيح (8 أرقام على الأقل)');
+        document.getElementById('phoneInput').focus();
+        return;
+      }
+
       const payload = {
         action: 'register',
+        hp_website: (document.getElementById('hpWebsite') && document.getElementById('hpWebsite').value) || '',
         studentName: document.getElementById('studentName').value.trim(),
         guardianName: document.getElementById('guardianName').value.trim(),
         stage: document.getElementById('stageSelect').value,
         grade: document.getElementById('gradeSelect').value,
         shift: document.getElementById('shiftSelect').value,
-        phone: document.getElementById('phoneInput').value.trim(),
+        phone: phoneVal,
+        needsTransport: document.getElementById('transportSelect').value,
         addressText: document.getElementById('addressTextInput').value.trim(),
         locationUrl: document.getElementById('locationUrlInput').value.trim(),
         notes: document.getElementById('notesInput').value.trim()
       };
 
-      const lines = [
-        'السلام عليكم، طلب تسجيل مبدئي – ' + appData.settings.orgName + ':',
-        '• الطالب: ' + payload.studentName,
-        '• ولي الأمر: ' + payload.guardianName,
-        '• المرحلة: ' + payload.stage,
-        '• الصف / الفئة: ' + payload.grade,
-        '• الفوج: ' + payload.shift,
-        '• رقم التواصل: ' + payload.phone
-      ];
-      if (payload.addressText) lines.push('• عنوان السكن: ' + payload.addressText);
-      if (payload.locationUrl) lines.push('• موقع السكن على الخريطة: ' + payload.locationUrl);
-      if (payload.notes) lines.push('• ملاحظات: ' + payload.notes);
+      const buildWaUrl = function(refId) {
+        const lines = [
+          'السلام عليكم، طلب تسجيل مبدئي – ' + appData.settings.orgName + ':'
+        ];
+        if (refId) lines.push('• رقم الطلب المرجعي: ' + refId);
+        lines.push('• الطالب: ' + payload.studentName);
+        lines.push('• ولي الأمر: ' + payload.guardianName);
+        lines.push('• المرحلة: ' + payload.stage);
+        lines.push('• الصف / الفئة: ' + payload.grade);
+        lines.push('• الفوج: ' + payload.shift);
+        lines.push('• المواصلات: ' + payload.needsTransport);
+        lines.push('• رقم التواصل: ' + payload.phone);
+        if (payload.addressText) lines.push('• عنوان السكن: ' + payload.addressText);
+        if (payload.locationUrl) lines.push('• موقع السكن على الخريطة: ' + payload.locationUrl);
+        if (payload.notes) lines.push('• ملاحظات: ' + payload.notes);
+        return 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(lines.join('\n'));
+      };
 
-      const waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(lines.join('\n'));
-      btn.disabled = true; btn.textContent = 'جاري حفظ الطلب...';
+      btn.disabled = true; btn.textContent = 'جاري توثيق الطلب...';
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const out = await res.json();
+        if (!out || !out.ok) {
+          throw new Error((out && out.error) || 'تعذّر حفظ الطلب في السجل.');
+        }
+        const refId = out.refId || '';
+        const waUrl = buildWaUrl(refId);
+        box.innerHTML =
+          '<strong>تم تسجيل طلبك في سجل شؤون الطلاب بنجاح!</strong>' +
+          (refId ? (
+            '<div class="ref-box"><span>رقم الطلب المرجعي:</span><code>' + esc(refId) + '</code>' +
+            '<button class="btn btn-outline-navy" type="button" style="padding:5px 12px;font-size:12px;" onclick="copyTextDirect('' + esc(refId) + '', 'تم نسخ رقم الطلب المرجعي')">نسخ الرقم</button></div>'
+          ) : '') +
+          '<a href="' + waUrl + '" target="_blank" rel="noopener" style="font-weight:700;color:#0F766E;text-decoration:underline;">إرسال نسخة تأكيد فورية عبر واتساب الإدارة ←</a>';
+        box.classList.add('show');
+        document.getElementById('regForm').reset();
+        clearSelectedLocation();
+        document.getElementById('pickerMapWrap').classList.remove('open');
+        syncFormGrades();
+      } catch (err) {
+        const waUrl = buildWaUrl('');
+        box.classList.add('show', 'error');
+        box.innerHTML =
+          '<strong>تعذّر تأكيد الحفظ الإلكتروني حالياً:</strong> ' + esc(err && err.message ? err.message : 'تحقق من الاتصال بالإنترنت.') +
+          '<br><a href="' + waUrl + '" target="_blank" rel="noopener" style="font-weight:700;color:#991B1B;text-decoration:underline;">اضغط هنا لإرسال الطلب مباشرة عبر واتساب الإدارة ←</a>';
+      } finally {
+        btn.disabled = false; btn.textContent = 'تأكيد وإرسال طلب التسجيل';
+      }
+    }
 
-      fetch(API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
-        .then(function() {
-          box.innerHTML = 'تم تسجيل طلبك في سجل شؤون الطلاب بنجاح.<br><a href="' + waUrl + '" target="_blank" rel="noopener" style="font-weight:700;color:#0F766E;text-decoration:underline;">إرسال نسخة تأكيد فورية عبر واتساب الإدارة ←</a>';
-          box.classList.add('show');
-          document.getElementById('regForm').reset();
-          clearSelectedLocation();
-          document.getElementById('pickerMapWrap').classList.remove('open');
-          syncFormGrades();
-        })
-        .catch(function() {
-          box.innerHTML = 'تعذّر الإرسال المباشر.<br><a href="' + waUrl + '" target="_blank" rel="noopener" style="font-weight:700;color:#0F766E;text-decoration:underline;">إرسال الطلب عبر واتساب الإدارة ←</a>';
-          box.classList.add('show');
-        })
-        .finally(function() { btn.disabled = false; btn.textContent = 'تأكيد وإرسال طلب التسجيل'; });
+    function openJobModal() {
+      document.getElementById('jobResult').classList.remove('show', 'error');
+      document.getElementById('jobModal').classList.add('open');
+    }
+    function closeJobModal() {
+      document.getElementById('jobModal').classList.remove('open');
+    }
+
+    async function handleJobApplication(e) {
+      e.preventDefault();
+      const btn = document.getElementById('jobSubmitBtn');
+      const box = document.getElementById('jobResult');
+      box.classList.remove('show', 'error');
+
+      const phoneVal = document.getElementById('jobPhone').value.trim();
+      if (phoneVal.replace(/[^\d]/g, '').length < 8) {
+        showToast('يرجى إدخال رقم هاتف / واتساب صحيح');
+        document.getElementById('jobPhone').focus();
+        return;
+      }
+
+      const payload = {
+        action: 'applyJob',
+        hp_website: (document.getElementById('jobHpWebsite') && document.getElementById('jobHpWebsite').value) || '',
+        fullName: document.getElementById('jobName').value.trim(),
+        specialty: document.getElementById('jobSpecialty').value.trim(),
+        degree: document.getElementById('jobDegree').value.trim(),
+        experience: document.getElementById('jobExp').value.trim(),
+        phone: phoneVal,
+        notes: document.getElementById('jobNotes').value.trim()
+      };
+
+      btn.disabled = true; btn.textContent = 'جاري إرسال الطلب...';
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const out = await res.json();
+        if (!out || !out.ok) throw new Error((out && out.error) || 'فشل إرسال الطلب');
+        const refId = out.refId || '';
+        box.innerHTML = '<strong>تم استلام طلب الانضمام للكادر بنجاح!</strong>' +
+          (refId ? ('<div class="ref-box"><span>رقم الطلب:</span><code>' + esc(refId) + '</code></div>') : '') +
+          'ستتواصل معك الإدارة عند تحديد مواعيد المقابلات.';
+        box.classList.add('show');
+        document.getElementById('jobForm').reset();
+      } catch (err) {
+        box.classList.add('show', 'error');
+        box.innerHTML = 'تعذّر إرسال الطلب حالياً: ' + esc(err && err.message ? err.message : 'تحقق من الإنترنت.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'إرسال طلب التوظيف';
+      }
     }
 
     function mergeSiteContent(sc) {
@@ -2080,10 +2493,15 @@
       if (sc.footer) content.footer = Object.assign({}, DEFAULT_CONTENT.footer, sc.footer);
       if (Array.isArray(sc.slides) && sc.slides.length) content.slides = sc.slides;
       if (Array.isArray(sc.gallery) && sc.gallery.length) content.gallery = sc.gallery;
+      if (sc.visibility) content.visibility = Object.assign({}, DEFAULT_CONTENT.visibility, sc.visibility);
+      if (Array.isArray(sc.faq) && sc.faq.length) content.faq = sc.faq;
+      if (Array.isArray(sc.calendar) && sc.calendar.length) content.calendar = sc.calendar;
+      if (Array.isArray(sc.resources) && sc.resources.length) content.resources = sc.resources;
       if (sc.coverflow) {
         content.coverflow = {
           intervalSec: sc.coverflow.intervalSec != null ? sc.coverflow.intervalSec : DEFAULT_CONTENT.coverflow.intervalSec,
           tabNames: Object.assign({}, DEFAULT_CONTENT.coverflow.tabNames, sc.coverflow.tabNames || {}),
+          hideOverlay: Object.assign({}, DEFAULT_CONTENT.coverflow.hideOverlay, sc.coverflow.hideOverlay || {}),
           features: Array.isArray(sc.coverflow.features) && sc.coverflow.features.length ? sc.coverflow.features : DEFAULT_CONTENT.coverflow.features,
           teachers: Array.isArray(sc.coverflow.teachers) && sc.coverflow.teachers.length ? sc.coverflow.teachers : DEFAULT_CONTENT.coverflow.teachers,
           honors: Array.isArray(sc.coverflow.honors) && sc.coverflow.honors.length ? sc.coverflow.honors : DEFAULT_CONTENT.coverflow.honors
@@ -2096,13 +2514,16 @@
         .then(function(r) { return r.json(); })
         .then(function(remote) {
           if (!remote) return;
+          const remoteStamp = remote.updatedAt || (remote.siteContent && remote.siteContent._updatedAt) || '';
+          const changed = !lastUpdatedAt || !remoteStamp || (remoteStamp !== lastUpdatedAt);
           if (remote.settings) appData.settings = Object.assign({}, DEFAULT_DATA.settings, remote.settings);
           if (Array.isArray(remote.grades) && remote.grades.length) appData.grades = remote.grades;
           if (remote.siteContent) mergeSiteContent(remote.siteContent);
           isLiveSynced = true;
+          lastUpdatedAt = remoteStamp;
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(remote)); } catch (e) {}
           applySettings();
-          renderAllContent();
+          if (changed) renderAllContent();
           renderAcademicExplorer();
           populateFormStages();
         })
@@ -2117,6 +2538,7 @@
         if (p && p.settings) appData.settings = Object.assign({}, DEFAULT_DATA.settings, p.settings);
         if (p && Array.isArray(p.grades) && p.grades.length) appData.grades = p.grades;
         if (p && p.siteContent) mergeSiteContent(p.siteContent);
+        lastUpdatedAt = (p && (p.updatedAt || (p.siteContent && p.siteContent._updatedAt))) || '';
       } catch (e) {}
     }
 
@@ -2125,19 +2547,56 @@
     function shareSite() { const url = window.location.href.split('#')[0]; if (navigator.share) navigator.share({ title: appData.settings.orgName, url: url }).catch(function() {}); else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function() { showToast('تم نسخ رابط الموقع'); }); }
     function toggleMobileMenu() { document.getElementById('mobileDrawer').classList.toggle('open'); }
     function closeMobileMenu() { document.getElementById('mobileDrawer').classList.remove('open'); }
-    function openPreview(title, src, origSrc) {
-      document.getElementById('modalTitle').textContent = title;
-      const mImg = document.getElementById('modalImg');
-      mImg.dataset.errStep = '0';
-      mImg.dataset.origSrc = origSrc || src;
-      mImg.onerror = function() { handleImgError(mImg); };
-      mImg.style.display = 'block';
-      mImg.src = normalizeImgUrl(src);
+    function openLightboxList(items, startIdx) {
+      modalList = Array.isArray(items) ? items : [];
+      modalIdx = Math.max(0, Math.min(startIdx || 0, Math.max(0, modalList.length - 1)));
+      renderLightboxSlide();
       document.getElementById('previewModal').classList.add('open');
     }
+
+    function renderLightboxSlide() {
+      const item = modalList[modalIdx];
+      if (!item) return;
+      document.getElementById('modalTitle').textContent = item.title || 'معاينة';
+      const mImg = document.getElementById('modalImg');
+      mImg.dataset.errStep = '0';
+      mImg.dataset.origSrc = item.orig || item.src;
+      mImg.onerror = function() { handleImgError(mImg); };
+      mImg.style.display = 'block';
+      mImg.src = normalizeImgUrl(item.src);
+
+      const multi = modalList.length > 1;
+      const counter = document.getElementById('modalCounter');
+      counter.style.display = multi ? 'inline-block' : 'none';
+      if (multi) counter.textContent = (modalIdx + 1) + ' / ' + modalList.length;
+      document.getElementById('modalPrevBtn').classList.toggle('hidden', !multi);
+      document.getElementById('modalNextBtn').classList.toggle('hidden', !multi);
+    }
+
+    function stepPreview(dir) {
+      if (modalList.length < 2) return;
+      modalIdx = (modalIdx + dir + modalList.length) % modalList.length;
+      renderLightboxSlide();
+    }
+
+    function openPreview(title, src, origSrc) {
+      openLightboxList([{ title: title, src: src, orig: origSrc || src }], 0);
+    }
+
     function openPreviewFromImg(imgEl, title) {
       openPreview(title, imgEl.src, imgEl.dataset.origSrc || imgEl.src);
     }
+
+    document.addEventListener('keydown', function(ev) {
+      const pm = document.getElementById('previewModal');
+      if (pm && pm.classList.contains('open')) {
+        if (ev.key === 'Escape') closeModal();
+        else if (ev.key === 'ArrowLeft') stepPreview(1);
+        else if (ev.key === 'ArrowRight') stepPreview(-1);
+      } else if (ev.key === 'Escape') {
+        closeJobModal();
+      }
+    });
     function openQrModal() { const src = document.getElementById('shamQrImg').src; openPreview('باركود شام كاش – ' + (appData.settings.orgName || 'مؤسسة مرمرة التعليمية'), src); }
     function closeModal() { document.getElementById('previewModal').classList.remove('open'); }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(function() { t.classList.remove('show'); }, 2400); }
@@ -2158,6 +2617,16 @@
       renderAcademicExplorer();
       populateFormStages();
       initReveal();
+      const ms = document.getElementById('modalStage');
+      if (ms) {
+        ms.addEventListener('touchstart', function(ev) { if (ev.touches && ev.touches[0]) modalTouchX = ev.touches[0].clientX; }, { passive: true });
+        ms.addEventListener('touchend', function(ev) {
+          if (ev.changedTouches && ev.changedTouches[0]) {
+            const dx = ev.changedTouches[0].clientX - modalTouchX;
+            if (Math.abs(dx) > 40) stepPreview(dx > 0 ? -1 : 1);
+          }
+        }, { passive: true });
+      }
       fetchLiveData();
     });
   </script>
