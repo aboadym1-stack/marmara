@@ -767,6 +767,11 @@
 
       try {
         const out = await apiPost({ action: 'login', password: pass });
+        if (out && out.ok && !out.token) {
+          err.textContent = 'تم التحقق لكن الخادم ما زال على الإصدار القديم — انسخ كود Code-final.js إلى Code.gs وانشر إصداراً جديداً (New version).';
+          err.classList.add('show');
+          return;
+        }
         if (!out || !out.ok || !out.token) {
           err.textContent = (out && out.error) || 'كلمة المرور غير صحيحة';
           err.classList.add('show');
@@ -1010,7 +1015,7 @@
       state.visibility = v;
       document.getElementById('visibilityGrid').innerHTML = items.map(function(it) {
         const checked = v[it.k] !== false ? ' checked' : '';
-        return '<label class="vis-item"><span>' + esc(it.label) + '</span><input type="checkbox"' + checked + ' onchange="state.visibility['' + it.k + '']=this.checked"></label>';
+        return '<label class="vis-item"><span>' + esc(it.label) + '</span><input type="checkbox"' + checked + ' onchange="state.visibility[\'' + it.k + '\']=this.checked"></label>';
       }).join('');
     }
 
