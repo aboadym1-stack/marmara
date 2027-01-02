@@ -811,7 +811,7 @@
       ],
       sections: {
         sec01Tag: 'الدليل الأكاديمي الشامل', sec01Title: 'تفاصيل المراحل الدراسية والصفوف والبرامج', sec01Desc: 'اختر المرحلة ثم الصف المطلوب للاطلاع على جدول المواليد المعتمد، المواد الدراسية، أوقات الفوجين الصباحي والمسائي، الأقساط، والأوراق المطلوبة.',
-        sec3dTag: 'المميزات والكادر والأوائل', sec3dTitle: 'عرض تفاعلي لبرامج المؤسسة ومعلميها ومتفوقيها', sec3dDesc: 'تدور البطاقات تلقائياً (ويتوقف الدوران مؤقتاً عند اللمس أو الماوس). انقر على أي صورة لتكبيرها.',
+        sec3dTag: 'المميزات والكادر والأوائل', sec3dTitle: 'عرض تفاعلي لبرامج المؤسسة ومعلميها ومتفوقيها', sec3dDesc: 'عرض سينمائي ثلاثي الأبعاد يدور تلقائياً — انقر على البطاقة الوسطى لتكبيرها أو اسحب للتنقل.',
         sec02Tag: 'البيئة التعليمية', sec02Title: 'لمحات من حفلات التخرج والتكريم', sec02Desc: 'اضغط على أي صورة لعرضها مكبّرة.',
         sec03Tag: 'الهوية التربوية', sec03Title: 'منظومة عمل مؤسسية تضع الطالب أولاً', sec03Desc: 'نعتمد معايير واضحة في التدريس والمتابعة والتواصل مع الأسر لضمان أعلى مستويات التحصيل والانضباط.',
         secProcTag: 'من الاستفسار إلى القيد', secProcTitle: 'كيف يتم تسجيل الطالب؟',
@@ -976,7 +976,12 @@
         img.src = 'https://drive.google.com/uc?export=view&id=' + id;
         return;
       }
-      if (fallbackChar) {
+      if (fallbackChar && img.classList && img.classList.contains('cf-img-main')) {
+        const glyph = document.createElement('div');
+        glyph.className = 'cf-fallback-glyph';
+        glyph.textContent = fallbackChar;
+        if (img.parentNode) img.parentNode.replaceChild(glyph, img);
+      } else if (fallbackChar) {
         img.parentNode.innerHTML = '<span style="font-size:28px;font-weight:700;color:#2DD4BF;">' + esc(fallbackChar) + '</span>';
       } else {
         img.style.display = 'none';
